@@ -1,8 +1,11 @@
 package view;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
 import java.io.Serial;
-import javax.swing.JPanel;
+import javax.swing.*;
 
 /**
  * A file menu with all expected user options, for example: "New Game" , "Exit", "About", etc.
@@ -32,6 +35,53 @@ public class GuiTest extends JPanel {
     private final NextArea myNextArea;
     /**  The area to show information. */
     private final InfoArea myInfoArea;
+
+    /**
+     * Builds a file menu with options and submenus.
+     * @param theFrame the containing JFrame
+     * @return a "File" menu with assorted options
+     */
+    private JMenu buildFileMenu(final JFrame theFrame) {
+        final JMenu menu = new JMenu("File");
+
+        //adding "new game" and "about" buttons
+        menu.add(buildMenuItem("New Game", "New Game Started."));
+        menu.add(buildMenuItem("About", "Group: Group 1 \n Members: Harman Singh, Lucas Perry, Windie Lee, Shuab Ali. \n Version: Winter 2023."));
+
+        //creating an exit button to add to the file menu
+        final JMenuItem exitItem = new JMenuItem("Exit");
+        exitItem.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent theEvent) {
+                theFrame.dispatchEvent(new WindowEvent(theFrame, WindowEvent.WINDOW_CLOSING));
+            }
+        });
+        menu.add(exitItem);
+
+        return menu;
+    }
+
+    /**
+     * Helper method to build a menu item which displays a message when pressed
+     * @param theItemText the text for the button
+     * @param theMessageText the message that is displayed when pressed
+     * @return a menu item
+     */
+    private JMenuItem buildMenuItem(final String theItemText, final String theMessageText) {
+        final JMenuItem item = new JMenuItem(theItemText);
+
+        //action listener that creates a pop-up window with the messageText string
+        item.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent theEvent) {
+                JOptionPane.showMessageDialog(GuiTest.this, theMessageText);
+            }
+        });
+
+        return item;
+    }
+
     @Serial
     private static final long serialVersionUID = -3655189488492755197L;
 
