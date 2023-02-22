@@ -14,6 +14,19 @@ import javax.swing.JLabel;
  * @version Winter 2023
  */
 public class NextArea extends JLabel {
+    /** The default width value. */
+    private static final int WIDTH = 100;
+
+    /** The default height value. */
+    private static final int HEIGHT = 50;
+    /** The minimum size this component should be. */
+    private static final Dimension MIN_SIZE = new Dimension(WIDTH, HEIGHT);
     @Serial
     private static final long serialVersionUID = 8554307508894522324L;
+    public NextArea(final Color theColor) {
+        super();
+        setBackground(theColor);
+        setOpaque(true);
+        setBorder(BorderFactory.createLineBorder(Color.black));
+    }
 }
