@@ -8,6 +8,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowEvent;
+import java.io.Serial;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
@@ -49,4 +50,6 @@ import javax.swing.event.MouseInputAdapter;
 public class GuiTest extends JPanel {
 
 
+    @Serial
+    private static final long serialVersionUID = -3655189488492755197L;
 }
