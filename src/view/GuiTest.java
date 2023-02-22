@@ -36,6 +36,42 @@ public class GuiTest extends JPanel {
     /**  The area to show information. */
     private final InfoArea myInfoArea;
 
+    public GuiTest() {
+        super(new GridLayout(0,1));
+
+        myBoardArea = new BoardArea(Color.RED);
+        myNextArea = new NextArea(Color.BLUE);
+        myInfoArea = new InfoArea(Color.GREEN);
+
+        //setUpComponents();
+    }
+    public final void setUpComponents() {
+
+    }
+
+    private JMenuBar buildMenu(final JFrame theFrame) {
+        final JMenuBar menu = new JMenuBar();
+
+        menu.add(buildFileMenu(theFrame));
+
+        return menu;
+    }
+
+    private static void createAndShowGUI() {
+        //Create and set up the window.
+        final JFrame frame = new JFrame("Tetris GUI Test Demo");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        //Create and set up the content pane.
+        final GuiTest newContentPane = new GuiTest();
+        newContentPane.setOpaque(true); //content panes must be opaque
+        frame.setContentPane(newContentPane);
+        frame.setJMenuBar(newContentPane.buildMenu(frame));
+
+        //Display the window.
+        frame.pack();
+        frame.setVisible(true);
+    }
     /**
      * Builds a file menu with options and submenus.
      * @param theFrame the containing JFrame
@@ -85,16 +121,27 @@ public class GuiTest extends JPanel {
     @Serial
     private static final long serialVersionUID = -3655189488492755197L;
 
-    public GuiTest() {
-        super(new GridBagLayout());
 
-        myBoardArea = new BoardArea(Color.RED);
-        myNextArea = new NextArea(Color.BLUE);
-        myInfoArea = new InfoArea(Color.GREEN);
 
-        setUpComponents();
+    public static void main(final String[] theArgs) {
+        try {
+            UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
+        } catch (final UnsupportedLookAndFeelException ex) {
+            ex.printStackTrace();
+        } catch (final IllegalAccessException ex) {
+            ex.printStackTrace();
+        } catch (final InstantiationException ex) {
+            ex.printStackTrace();
+        } catch (final ClassNotFoundException ex) {
+            ex.printStackTrace();
+        }
+
+        javax.swing.SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                createAndShowGUI();
+            }
+        });
+
     }
-    public final void setUpComponents() {
 
-    }
 }
