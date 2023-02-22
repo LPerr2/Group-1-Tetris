@@ -10,19 +10,23 @@ import javax.swing.JLabel;
  * @author Harman Singh
  *         Lucas Perry
  *         Windie Lee
- *         Shuab Ali
+ *         Shuaib Ali
  * @version Winter 2023
  */
 public class NextArea extends JLabel {
+    @Serial
+    private static final long serialVersionUID = 8554307508894522324L;
     /** The default width value. */
     private static final int WIDTH = 100;
-
     /** The default height value. */
     private static final int HEIGHT = 50;
     /** The minimum size this component should be. */
     private static final Dimension MIN_SIZE = new Dimension(WIDTH, HEIGHT);
-    @Serial
-    private static final long serialVersionUID = 8554307508894522324L;
+
+    /**
+     *
+     * @param theColor the color of the area that contains the next piece.
+     */
     public NextArea(final Color theColor) {
         super();
         setBackground(theColor);

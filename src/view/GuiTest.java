@@ -28,7 +28,8 @@ import javax.swing.*;
  * @version Winter 2023
  */
 public class GuiTest extends JPanel {
-
+    @Serial
+    private static final long serialVersionUID = -3655189488492755197L;
     /**  The area for the main board. */
     private final BoardArea myBoardArea;
     /**  The area to show the next piece. */
@@ -36,16 +37,44 @@ public class GuiTest extends JPanel {
     /**  The area to show information. */
     private final InfoArea myInfoArea;
 
+    /**
+     * Creates the layout of the GUI.
+     */
     public GuiTest() {
+
+        /*super(new GridBagLayout());
+
+        myBoardArea = new BoardArea(Color.RED);
+        myNextArea = new NextArea(Color.BLUE);
+        myInfoArea = new InfoArea(Color.GREEN);*/
+
         super(new GridBagLayout());
 
         myBoardArea = new BoardArea(Color.RED);
         myNextArea = new NextArea(Color.BLUE);
         myInfoArea = new InfoArea(Color.GREEN);
 
-        setUpComponents();
+        setLayout(new GridBagLayout());
+
+        // http://bit.ly/3SnmJG1
+        final GridBagConstraints pos = new GridBagConstraints();
+        pos.gridx = 5;
+        pos.gridy = 0;
+        add(new BoardArea(Color.RED), pos);
+        pos.gridx = 0;
+        pos.gridy = 5;
+        add(new NextArea(Color.BLUE), pos);
+        pos.gridx = 2;
+        pos.gridy = 4;
+        add(new BoardArea(Color.GREEN), pos);
+
+        //setUpComponents();
     }
 
+    /**
+     * Sets up components,
+     * we may not even need this method
+     */
     public final void setUpComponents() {
 
     }
@@ -95,10 +124,5 @@ public class GuiTest extends JPanel {
 
         return item;
     }
-
-    @Serial
-    private static final long serialVersionUID = -3655189488492755197L;
-
-
 
 }
