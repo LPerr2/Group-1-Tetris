@@ -39,6 +39,12 @@ import javax.swing.event.MouseInputAdapter;
  *  Region for other information
  *      Smaller than the board itself
  *      Color: Green
+ *
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Lee
+ *         Shuab Ali
+ * @version Winter 2023
  */
 public class GuiTest extends JPanel {
 
