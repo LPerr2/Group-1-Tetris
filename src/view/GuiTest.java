@@ -36,6 +36,20 @@ public class GuiTest extends JPanel {
     /**  The area to show information. */
     private final InfoArea myInfoArea;
 
+    public GuiTest() {
+        super(new GridBagLayout());
+
+        myBoardArea = new BoardArea(Color.RED);
+        myNextArea = new NextArea(Color.BLUE);
+        myInfoArea = new InfoArea(Color.GREEN);
+
+        setUpComponents();
+    }
+
+    public final void setUpComponents() {
+
+    }
+
     /**
      * Builds a file menu with options and submenus.
      * @param theFrame the containing JFrame
@@ -85,16 +99,6 @@ public class GuiTest extends JPanel {
     @Serial
     private static final long serialVersionUID = -3655189488492755197L;
 
-    public GuiTest() {
-        super(new GridBagLayout());
 
-        myBoardArea = new BoardArea(Color.RED);
-        myNextArea = new NextArea(Color.BLUE);
-        myInfoArea = new InfoArea(Color.GREEN);
 
-        setUpComponents();
-    }
-    public final void setUpComponents() {
-
-    }
 }
