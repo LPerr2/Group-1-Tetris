@@ -1,8 +1,11 @@
 import model.Board;
 
+import java.awt.*;
+
 public class SandBox {
 
     public static void main(final String[] theArgs) {
+        Frame frame = new gui.Frame();
         Board b = new Board();
         b.newGame();
         System.out.println(b);
