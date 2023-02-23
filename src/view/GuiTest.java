@@ -43,27 +43,6 @@ public class GuiTest extends JPanel {
         myNextArea = new NextArea(Color.BLUE);
         myInfoArea = new InfoArea(Color.GREEN);
 
-        /*super(new GridBagLayout());
-
-        myBoardArea = new BoardArea(Color.RED);
-        myNextArea = new NextArea(Color.BLUE);
-        myInfoArea = new InfoArea(Color.GREEN);
-
-        setLayout(new GridBagLayout());
-
-        // http://bit.ly/3SnmJG1
-        final GridBagConstraints pos = new GridBagConstraints();
-        pos.gridx = 50;
-        pos.gridy = 0;
-        add(new BoardArea(Color.RED), pos);
-        pos.gridx = 0;
-        pos.gridy = 50;
-        add(new NextArea(Color.BLUE), pos);
-        pos.gridx = 20;
-        pos.gridy = 40;
-        add(new BoardArea(Color.GREEN), pos);*/
-
-        //setUpComponents();
     }
     public final void setUpComponents() {
 
