@@ -28,56 +28,86 @@ import static java.awt.GridBagConstraints.RELATIVE;
  *         Windie Lee
  *         Shuaib Ali
  * @version Winter 2023
+ * @noinspection checkstyle:Indentation
  */
 public class GuiTest extends JPanel {
 
     /**  The area for the main board. */
-    private final BoardArea myBoardArea;
-    /**  The area to show the next piece. */
-    private final NextArea myNextArea;
-    /**  The area to show information. */
-    private final InfoArea myInfoArea;
+
+
+
+        private JPanel boardArea;
+        private JPanel nextArea;
+        private JPanel infoArea;
 
     public GuiTest() {
-        super(new GridBagLayout());
-
-        myBoardArea = new BoardArea(Color.RED);
-        myNextArea = new NextArea(Color.BLUE);
-        myInfoArea = new InfoArea(Color.GREEN);
-
-        setUpComponents();
 
 
-    }
+            BorderLayout layout = new BorderLayout();
+            layout.setHgap(-10); // set the horizontal gap between components
+            layout.setVgap(-10); // set the vertical gap between components
+        boardArea = new JPanel();
+        nextArea = new JPanel();
+        infoArea = new JPanel();
+        createBoardArea();
+        createNextArea();
+        createInfoArea();
+            setLayout(layout);
+
+            add(boardArea, BorderLayout.CENTER);
+            add(nextArea, BorderLayout.EAST);
+        }
+        private void createBoardArea () {
+            boardArea.setBackground(Color.RED);
+            boardArea.setPreferredSize(new Dimension(200, 200));
+            boardArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        }
+        private void createNextArea () {
+
+            nextArea.setBackground(Color.GREEN);
+            nextArea.setPreferredSize(new Dimension(50, 150));
+            nextArea.add(infoArea);
+        }
+
+        private void createInfoArea () {
+            infoArea.setBackground(Color.BLUE);
+            infoArea.setPreferredSize(new Dimension(50, 50));
+            infoArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+
+        }
+
 
     private void setUpComponents() {
-        GridBagConstraints cons = new GridBagConstraints();
-        //updating constraints for the board area label
-        cons.gridx = 0;
-        cons.gridy = 0;
-        //vertical component
-        cons.gridheight = 5;
-        //horizontal component
-        cons.gridwidth = 1;
-        this.add(myBoardArea, cons);
+//        GridBagConstraints cons = new GridBagConstraints();
+//        //updating constraints for the board area label
+//        cons.gridx = 0;
+//        cons.gridy = 0;
+//        //vertical component
+//        cons.gridheight = 5;
+//        //horizontal component
+//        cons.gridwidth = 1;
+//
+//        this.add(myBoardArea, cons);
+//
+//        //updating constraints for the next area label
+//        cons.gridx = RELATIVE;
+//        cons.gridy = 2;
+//        cons.gridheight = 1;
+//        cons.gridwidth = 1;
+//        this.add(myNextArea, cons);
+//
+//        //updating constraints for the info area label
+//        cons.gridx = 1;
+//        cons.gridy = RELATIVE;
+//        cons.gridheight = 1;
+//        cons.gridwidth = 1;
+//        this.add(myInfoArea, cons);
+//
+//        setBorder(BorderFactory.createEmptyBorder(
+//                20, 20, 20, 20));
 
-        //updating constraints for the next area label
-        cons.gridx = RELATIVE;
-        cons.gridy = 1;
-        cons.gridheight = 1;
-        cons.gridwidth = 1;
-        this.add(myNextArea, cons);
-
-        //updating constraints for the info area label
-        cons.gridx = 1;
-        cons.gridy = RELATIVE;
-        cons.gridheight = 1;
-        cons.gridwidth = 1;
-        this.add(myInfoArea, cons);
-
-        setBorder(BorderFactory.createEmptyBorder(
-                20, 20, 20, 20));
-    }
+}
 
     private JMenuBar buildMenu(final JFrame theFrame) {
         final JMenuBar menu = new JMenuBar();
