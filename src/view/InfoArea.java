@@ -17,10 +17,10 @@ import javax.swing.JLabel;
  */
 public class InfoArea extends JLabel {
     /** The default width value. */
-    private static final int WIDTH = 100;
+    private static final int WIDTH = 50;
 
     /** The default height value. */
-    private static final int HEIGHT = 50;
+    private static final int HEIGHT = 450;
     /** The minimum size this component should be. */
     private static final Dimension MIN_SIZE = new Dimension(WIDTH, HEIGHT);
     @Serial
@@ -31,4 +31,10 @@ public class InfoArea extends JLabel {
         setOpaque(true);
         setBorder(BorderFactory.createLineBorder(Color.black));
     }
+
+    @Override
+    public Dimension getMinimumSize() { return MIN_SIZE; }
+
+    @Override
+    public Dimension getPreferredSize() { return  MIN_SIZE; }
 }

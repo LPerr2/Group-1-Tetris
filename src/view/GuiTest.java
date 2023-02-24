@@ -7,6 +7,8 @@ import java.awt.event.WindowEvent;
 import java.io.Serial;
 import javax.swing.*;
 
+import static java.awt.GridBagConstraints.RELATIVE;
+
 /**
  * A file menu with all expected user options, for example: "New Game" , "Exit", "About", etc.
  *
@@ -37,15 +39,44 @@ public class GuiTest extends JPanel {
     private final InfoArea myInfoArea;
 
     public GuiTest() {
-        super(new GridLayout(0,1));
+        super(new GridBagLayout());
 
         myBoardArea = new BoardArea(Color.RED);
         myNextArea = new NextArea(Color.BLUE);
         myInfoArea = new InfoArea(Color.GREEN);
 
-    }
-    public final void setUpComponents() {
+        setUpComponents();
 
+
+    }
+
+    private void setUpComponents() {
+        GridBagConstraints cons = new GridBagConstraints();
+        //updating constraints for the board area label
+        cons.gridx = 0;
+        cons.gridy = 0;
+        //vertical component
+        cons.gridheight = 5;
+        //horizontal component
+        cons.gridwidth = 1;
+        this.add(myBoardArea, cons);
+
+        //updating constraints for the next area label
+        cons.gridx = RELATIVE;
+        cons.gridy = 1;
+        cons.gridheight = 1;
+        cons.gridwidth = 1;
+        this.add(myNextArea, cons);
+
+        //updating constraints for the info area label
+        cons.gridx = 1;
+        cons.gridy = RELATIVE;
+        cons.gridheight = 1;
+        cons.gridwidth = 1;
+        this.add(myInfoArea, cons);
+
+        setBorder(BorderFactory.createEmptyBorder(
+                20, 20, 20, 20));
     }
 
     private JMenuBar buildMenu(final JFrame theFrame) {
@@ -56,9 +87,13 @@ public class GuiTest extends JPanel {
         return menu;
     }
 
+
     private static void createAndShowGUI() {
         //Create and set up the window.
         final JFrame frame = new JFrame("Tetris GUI Test Demo");
+
+        frame.setLayout(new GridLayout(0, 1));
+
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         //Create and set up the content pane.

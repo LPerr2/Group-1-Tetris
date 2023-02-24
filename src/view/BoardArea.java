@@ -21,7 +21,7 @@ public class BoardArea extends JLabel {
     private static final int WIDTH = 100;
 
     /** The default height value. */
-    private static final int HEIGHT = 50;
+    private static final int HEIGHT = 500;
     /** The minimum size this component should be. */
     private static final Dimension MIN_SIZE = new Dimension(WIDTH, HEIGHT);
     @Serial
@@ -33,4 +33,10 @@ public class BoardArea extends JLabel {
         setOpaque(true);
         setBorder(BorderFactory.createLineBorder(Color.black));
     }
+
+    @Override
+    public Dimension getMinimumSize() { return MIN_SIZE; }
+
+    @Override
+    public Dimension getPreferredSize() { return  MIN_SIZE; }
 }
