@@ -11,8 +11,8 @@ import javax.swing.JLabel;
  *
  * @author Harman Singh
  *         Lucas Perry
- *         Windie Lee
- *         Shuab Ali
+ *         Windie Le
+ *         Shuaib Ali
  * @version Winter 2023
  */
 public class BoardArea extends JLabel {

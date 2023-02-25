@@ -4,8 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
 import java.io.Serial;
 import javax.swing.BorderFactory;
@@ -31,10 +29,9 @@ import javax.swing.UnsupportedLookAndFeelException;
  *      Color: Green
  * @author Harman Singh
  *         Lucas Perry
- *         Windie Lee
+ *         Windie Le
  *         Shuaib Ali
  * @version Winter 2023
- * @noinspection checkstyle:Indentation, checkstyle:JavadocType
  */
 public class GuiTest extends JPanel {
     @Serial
@@ -124,7 +121,6 @@ public class GuiTest extends JPanel {
         return menu;
     }
 
-
     private static void createAndShowGUI() {
         //Create and set up the window.
         final JFrame frame = new JFrame("Tetris GUI Test Demo");
@@ -143,6 +139,7 @@ public class GuiTest extends JPanel {
         frame.pack();
         frame.setVisible(true);
     }
+
     /**
      * Builds a file menu with options and submenus.
      * @param theFrame the containing JFrame
@@ -153,19 +150,15 @@ public class GuiTest extends JPanel {
 
         //adding "new game" and "about" buttons
         menu.add(buildMenuItem("New Game", "New Game Started."));
-        menu.add(buildMenuItem("About", "Group: Group 1 \n Members: "
-                                       + "Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali."
-                                       + " \n Version: Winter 2023."));
+        menu.add(buildMenuItem("About", """
+                 Group: Group 1\s
+                 Members: Harman Singh, Lucas Perry, Windie Le, Shuaib Ali.\s
+                 Version: Winter 2023."""));
 
         //creating an exit button to add to the file menu
         final JMenuItem exitItem = new JMenuItem("Exit");
-        exitItem.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent theEvent) {
-                theFrame.dispatchEvent(new WindowEvent(theFrame, WindowEvent.WINDOW_CLOSING));
-            }
-        });
+        exitItem.addActionListener(theEvent -> theFrame.dispatchEvent(
+                               new WindowEvent(theFrame, WindowEvent.WINDOW_CLOSING)));
         menu.add(exitItem);
 
         return menu;
@@ -181,33 +174,21 @@ public class GuiTest extends JPanel {
         final JMenuItem item = new JMenuItem(theItemText);
 
         //action listener that creates a pop-up window with the messageText string
-        item.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent theEvent) {
-                JOptionPane.showMessageDialog(GuiTest.this, theMessageText);
-            }
-        });
+        item.addActionListener(theEvent -> JOptionPane.showMessageDialog(
+                GuiTest.this, theMessageText));
 
         return item;
     }
+
     public static void main(final String[] theArgs) {
         try {
             UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
-        } catch (final UnsupportedLookAndFeelException ex) {
-            ex.printStackTrace();
-        } catch (final IllegalAccessException ex) {
-            ex.printStackTrace();
-        } catch (final InstantiationException ex) {
-            ex.printStackTrace();
-        } catch (final ClassNotFoundException ex) {
+        } catch (final UnsupportedLookAndFeelException | IllegalAccessException
+                              | InstantiationException | ClassNotFoundException ex) {
             ex.printStackTrace();
         }
 
-        javax.swing.SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                createAndShowGUI();
-            }
-        });
+        javax.swing.SwingUtilities.invokeLater(GuiTest::createAndShowGUI);
 
     }
 
