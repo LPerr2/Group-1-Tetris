@@ -1,15 +1,20 @@
 package gui;
 
-import javax.swing.*;
-import java.awt.*;
+import java.io.Serial;
+import javax.swing.JFrame;
 
 public class Frame extends JFrame {
-    public Frame(){
+    @Serial
+    private static final long serialVersionUID = 5702522255821307328L;
+
+    public Frame() {
+        final int width = 900;
+        final int height = 800;
         this.setTitle("Tetris");
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(null);
-        this.setSize(900,800);
+        this.setSize(width, height);
         this.add(new TetrisBoard());
         this.add(new TetrisPiece());
         this.add(new OtherInformation());
@@ -18,7 +23,7 @@ public class Frame extends JFrame {
         this.setVisible(true);
     }
 
-    public static void main (String[] theArgs){
-        Frame frame = new Frame();
+    public static void main(final String[] theArgs) {
+        final Frame frame = new Frame();
     }
 }

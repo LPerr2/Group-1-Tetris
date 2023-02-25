@@ -1,29 +1,30 @@
 package gui;
 
-import javax.swing.*;
 import java.awt.event.KeyEvent;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
 
 public class MenuBar {
-    private JMenuBar menu = new JMenuBar();
-    public MenuBar(){
-
-        JMenu fileMenu = new JMenu("File");
-        JMenu aboutMenu = new JMenu("About");
-        JMenu helpMenu = new JMenu("Help");
-        JMenu exitMenu = new JMenu("Exit");
+    /** The JMenuBar to display the fileMenu, aboutMenu, helpMenu and exitMenu. */
+    private final JMenuBar myMenu = new JMenuBar();
+    public MenuBar() {
+        final JMenu fileMenu = new JMenu("File");
+        final JMenu aboutMenu = new JMenu("About");
+        final JMenu helpMenu = new JMenu("Help");
+        final JMenu exitMenu = new JMenu("Exit");
 
         fileMenu.setMnemonic(KeyEvent.VK_F);
         aboutMenu.setMnemonic(KeyEvent.VK_A);
         helpMenu.setMnemonic(KeyEvent.VK_H);
         exitMenu.setMnemonic(KeyEvent.VK_E);
 
-        menu.add(fileMenu);
-        menu.add(aboutMenu);
-        menu.add(helpMenu);
-        menu.add(exitMenu);
+        myMenu.add(fileMenu);
+        myMenu.add(aboutMenu);
+        myMenu.add(helpMenu);
+        myMenu.add(exitMenu);
     }
 
     public JMenuBar getMenu() {
-        return menu;
+        return myMenu;
     }
 }
