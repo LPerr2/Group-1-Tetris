@@ -69,6 +69,8 @@ public class GuiTest extends JPanel {
         myBoardArea.setBackground(Color.RED);
         myBoardArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
         myBoardArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        // "Board Area" JLabel
         final JLabel boardLabel = new JLabel("Board Area");
         boardLabel.setFont(new Font(textStyle, Font.BOLD, textSize));
         myBoardArea.add(boardLabel);
@@ -82,6 +84,8 @@ public class GuiTest extends JPanel {
         myNextArea.setBackground(Color.GREEN);
         myNextArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
         myNextArea.add(myInfoArea);
+
+        // "Next Area" JLabel
         final JLabel nextLabel = new JLabel("Next Area");
         nextLabel.setFont(new Font(textStyle, Font.BOLD, textSize));
         myNextArea.add(nextLabel);
@@ -96,6 +100,8 @@ public class GuiTest extends JPanel {
         myInfoArea.setBackground(Color.BLUE);
         myInfoArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
         myInfoArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        // "Info Area" JLabel
         final JLabel infoLabel = new JLabel("Info Area");
         infoLabel.setFont(new Font(textStyle, Font.BOLD, textSize));
         myInfoArea.add(infoLabel);
