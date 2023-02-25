@@ -15,4 +15,8 @@ public class Frame extends JFrame {
         this.add(new TetrisPiece());
         this.add(new OtherInformation());
     }
+
+    public static void main (String[] theArgs){
+        Frame frame = new Frame();
+    }
 }
