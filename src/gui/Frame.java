@@ -5,6 +5,8 @@ import java.awt.*;
 
 public class Frame extends JFrame {
     public Frame(){
+        this.setTitle("Tetris");
+        this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(null);
         this.setSize(900,800);
