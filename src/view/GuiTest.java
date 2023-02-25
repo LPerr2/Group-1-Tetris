@@ -3,11 +3,13 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.WindowEvent;
 import java.io.Serial;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -15,7 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-
+import javax.swing.border.LineBorder;
 
 /**
  * A file menu with all expected user options, for example: "New Game" , "Exit", "About", etc.
@@ -62,25 +64,42 @@ public class GuiTest extends JPanel {
     private void createBoardArea() {
         final int preferredWidth = 200;
         final int preferredHeight = 200;
+        final String textStyle = "Lucida Sans";
+        final int textSize = 20;
         myBoardArea.setBackground(Color.RED);
         myBoardArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
         myBoardArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        final JLabel boardLabel = new JLabel("Board Area");
+        boardLabel.setFont(new Font(textStyle, Font.BOLD, textSize));
+        myBoardArea.add(boardLabel);
+        boardLabel.setBorder(new LineBorder(Color.BLACK)); // make it easy to see
     }
     private void createNextArea() {
         final int preferredWidth = 50;
         final int preferredHeight = 150;
+        final String textStyle = "Lucida Sans";
+        final int textSize = 7;
         myNextArea.setBackground(Color.GREEN);
         myNextArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
         myNextArea.add(myInfoArea);
+        final JLabel nextLabel = new JLabel("Next Area");
+        nextLabel.setFont(new Font(textStyle, Font.BOLD, textSize));
+        myNextArea.add(nextLabel);
+        nextLabel.setBorder(new LineBorder(Color.BLACK)); // make it easier to see
     }
 
     private void createInfoArea() {
         final int preferredWidth = 50;
         final int preferredHeight = 50;
+        final String textStyle = "Lucida Sans";
+        final int textSize = 7;
         myInfoArea.setBackground(Color.BLUE);
         myInfoArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
         myInfoArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-
+        final JLabel infoLabel = new JLabel("Info Area");
+        infoLabel.setFont(new Font(textStyle, Font.BOLD, textSize));
+        myInfoArea.add(infoLabel);
+        infoLabel.setBorder(new LineBorder(Color.BLACK)); // make it easier to see
 
     }
 //  private void setUpComponents() {
