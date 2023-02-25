@@ -31,8 +31,10 @@ public class NextArea extends JLabel {
     }
 
     @Override
-    public Dimension getMinimumSize() { return MIN_SIZE; }
+    public Dimension getMinimumSize() {
+        return MIN_SIZE; }
 
     @Override
-    public Dimension getPreferredSize() { return  MIN_SIZE; }
+    public Dimension getPreferredSize() {
+        return  MIN_SIZE; }
 }

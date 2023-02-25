@@ -1,19 +1,26 @@
 package view;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
 import java.io.Serial;
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 
-import static java.awt.GridBagConstraints.RELATIVE;
 
 /**
  * A file menu with all expected user options, for example: "New Game" , "Exit", "About", etc.
- *
- *
- *
  * GUI Regions:
  *  Region for the board
  *      Color: Red
@@ -22,63 +29,64 @@ import static java.awt.GridBagConstraints.RELATIVE;
  *  Region for other information
  *      Smaller than the board itself
  *      Color: Green
- *
  * @author Harman Singh
  *         Lucas Perry
  *         Windie Lee
  *         Shuaib Ali
  * @version Winter 2023
- * @noinspection checkstyle:Indentation
+ * @noinspection checkstyle:Indentation, checkstyle:JavadocType
  */
 public class GuiTest extends JPanel {
-
+    @Serial
+    private static final long serialVersionUID = -3655189488492755197L;
     /**  The area for the main board. */
-
-
-
-        private JPanel boardArea;
-        private JPanel nextArea;
-        private JPanel infoArea;
-
+    private final JPanel myBoardArea;
+    /**  The area for the next piece area. */
+    private final JPanel myNextArea;
+    /**  The area for game information. */
+    private final JPanel myInfoArea;
     public GuiTest() {
-
-
-            BorderLayout layout = new BorderLayout();
-            layout.setHgap(-10); // set the horizontal gap between components
-            layout.setVgap(-10); // set the vertical gap between components
-        boardArea = new JPanel();
-        nextArea = new JPanel();
-        infoArea = new JPanel();
+        final int horizontalGap = -10;
+        final int verticalGap = -10;
+        final BorderLayout layout = new BorderLayout();
+        layout.setHgap(horizontalGap); // set the horizontal gap between components
+        layout.setVgap(verticalGap); // set the vertical gap between components
+        myBoardArea = new JPanel();
+        myNextArea = new JPanel();
+        myInfoArea = new JPanel();
         createBoardArea();
         createNextArea();
         createInfoArea();
-            setLayout(layout);
+        setLayout(layout);
 
-            add(boardArea, BorderLayout.CENTER);
-            add(nextArea, BorderLayout.EAST);
-        }
-        private void createBoardArea () {
-            boardArea.setBackground(Color.RED);
-            boardArea.setPreferredSize(new Dimension(200, 200));
-            boardArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        }
-        private void createNextArea () {
+        add(myBoardArea, BorderLayout.CENTER);
+        add(myNextArea, BorderLayout.EAST);
+    }
+    private void createBoardArea() {
+        final int preferredWidth = 200;
+        final int preferredHeight = 200;
+        myBoardArea.setBackground(Color.RED);
+        myBoardArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
+        myBoardArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+    }
+    private void createNextArea() {
+        final int preferredWidth = 50;
+        final int preferredHeight = 150;
+        myNextArea.setBackground(Color.GREEN);
+        myNextArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
+        myNextArea.add(myInfoArea);
+    }
 
-            nextArea.setBackground(Color.GREEN);
-            nextArea.setPreferredSize(new Dimension(50, 150));
-            nextArea.add(infoArea);
-        }
-
-        private void createInfoArea () {
-            infoArea.setBackground(Color.BLUE);
-            infoArea.setPreferredSize(new Dimension(50, 50));
-            infoArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+    private void createInfoArea() {
+        final int preferredWidth = 50;
+        final int preferredHeight = 50;
+        myInfoArea.setBackground(Color.BLUE);
+        myInfoArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
+        myInfoArea.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
 
-        }
-
-
-    private void setUpComponents() {
+    }
+//  private void setUpComponents() {
 //        GridBagConstraints cons = new GridBagConstraints();
 //        //updating constraints for the board area label
 //        cons.gridx = 0;
@@ -107,8 +115,7 @@ public class GuiTest extends JPanel {
 //        setBorder(BorderFactory.createEmptyBorder(
 //                20, 20, 20, 20));
 
-}
-
+//  }
     private JMenuBar buildMenu(final JFrame theFrame) {
         final JMenuBar menu = new JMenuBar();
 
@@ -146,7 +153,9 @@ public class GuiTest extends JPanel {
 
         //adding "new game" and "about" buttons
         menu.add(buildMenuItem("New Game", "New Game Started."));
-        menu.add(buildMenuItem("About", "Group: Group 1 \n Members: Harman Singh, Lucas Perry, Windie Lee, Shuab Ali. \n Version: Winter 2023."));
+        menu.add(buildMenuItem("About", "Group: Group 1 \n Members: "
+                                       + "Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali."
+                                       + " \n Version: Winter 2023."));
 
         //creating an exit button to add to the file menu
         final JMenuItem exitItem = new JMenuItem("Exit");
@@ -163,7 +172,7 @@ public class GuiTest extends JPanel {
     }
 
     /**
-     * Helper method to build a menu item which displays a message when pressed
+     * Helper method to build a menu item which displays a message when pressed.
      * @param theItemText the text for the button
      * @param theMessageText the message that is displayed when pressed
      * @return a menu item
@@ -181,12 +190,6 @@ public class GuiTest extends JPanel {
 
         return item;
     }
-
-    @Serial
-    private static final long serialVersionUID = -3655189488492755197L;
-
-
-
     public static void main(final String[] theArgs) {
         try {
             UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
