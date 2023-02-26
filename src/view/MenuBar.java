@@ -7,11 +7,19 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+/**
+ * Provides ability to start a new game, access thr about page,
+ * and to exit the program.
+ */
 public class MenuBar extends JPanel {
     @Serial
     private static final long serialVersionUID = -8340223118855585654L;
     /** The main JMenuBar. */
     private final JMenuBar myMenu = new JMenuBar();
+
+    /**
+     * Creates the dropdown file menu in the gui.
+     */
     public MenuBar() {
         final JMenu fileMenu;
         fileMenu = new JMenu("File");
@@ -38,7 +46,7 @@ public class MenuBar extends JPanel {
                 MenuBar.this,
                 """
                         Group: Group 1\s
-                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuab Ali.\s
+                        Members: Harman Singh, Lucas Perry, Windie Le, Shuaib Ali.\s
                         Version: Winter 2023.""",
                 about, JOptionPane.INFORMATION_MESSAGE));
 
