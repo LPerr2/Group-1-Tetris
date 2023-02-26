@@ -1,5 +1,7 @@
 import model.Board;
 
+import java.awt.*;
+
 public class SandBox {
 
     public static void main(final String[] theArgs) {
