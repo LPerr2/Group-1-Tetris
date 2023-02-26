@@ -1,47 +1,51 @@
 package gui;
 
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.io.Serial;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 public class MenuBar extends JPanel {
-    private JMenuBar myMenu = new JMenuBar();
-    private JMenu myFileMenu;
-    public MenuBar(){
+    @Serial
+    private static final long serialVersionUID = -8340223118855585654L;
+    /** The main JMenuBar. */
+    private final JMenuBar myMenu = new JMenuBar();
+    public MenuBar() {
+        final JMenu fileMenu;
+        fileMenu = new JMenu("File");
 
-        myFileMenu = new JMenu("File");
+        // Avoid String literals by only having one instance of it
+        // This is basically the "avoid magic numbers" warning solution for strings
+        final String newGame = "New Game";
+        final String about = "About";
+        final String exit = "Exit";
 
-        JMenuItem newGameItem = new JMenuItem("New Game");
-        JMenuItem aboutItem = new JMenuItem("About");
-        JMenuItem exitItem = new JMenuItem("Exit");
+        final JMenuItem newGameItem = new JMenuItem(newGame);
+        final JMenuItem aboutItem = new JMenuItem(about);
+        final JMenuItem exitItem = new JMenuItem(exit);
 
-        myFileMenu.add(newGameItem);
-        myFileMenu.add(aboutItem);
-        myFileMenu.add(exitItem);
+        fileMenu.add(newGameItem);
+        fileMenu.add(aboutItem);
+        fileMenu.add(exitItem);
 
-        newGameItem.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JOptionPane.showMessageDialog(MenuBar.this,"New Game Started.","New Game",JOptionPane.INFORMATION_MESSAGE);
-            }
-        });
+        newGameItem.addActionListener(e -> JOptionPane.showMessageDialog(
+                MenuBar.this, "New Game Started.",
+                newGame, JOptionPane.INFORMATION_MESSAGE));
 
-        aboutItem.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JOptionPane.showMessageDialog(MenuBar.this,"Group: Group 1 \nMembers: Harman Singh, Lucas Perry, Windie Lee, Shuab Ali. \nVersion: Winter 2023.","About",JOptionPane.INFORMATION_MESSAGE);
-            }
-        });
+        aboutItem.addActionListener(e -> JOptionPane.showMessageDialog(
+                MenuBar.this,
+                """
+                        Group: Group 1\s
+                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuab Ali.\s
+                        Version: Winter 2023.""",
+                about, JOptionPane.INFORMATION_MESSAGE));
 
 
-        exitItem.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.exit(0);
-            }
-        });
+        exitItem.addActionListener(e -> System.exit(0));
 
-        myMenu.add(myFileMenu);
+        myMenu.add(fileMenu);
 
     }
 

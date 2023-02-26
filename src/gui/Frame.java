@@ -6,15 +6,16 @@ import javax.swing.JFrame;
 public class Frame extends JFrame {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
-    public Frame(){
-
+    public Frame() {
+        // Avoid magic numbers
         final int width = 450;
         final int height = 425;
+
         this.setTitle("Tetris GUI Test Demo");
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(null);
-        this.setSize(width,height);
+        this.setSize(width, height);
 
         this.add(new TetrisBoard());
         this.add(new TetrisPiece());

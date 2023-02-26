@@ -1,13 +1,24 @@
 package gui;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.io.Serial;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 public class TetrisPiece extends JPanel {
-    public TetrisPiece(){
+    @Serial
+    private static final long serialVersionUID = 5958912779252169944L;
+
+    public TetrisPiece() {
+        // Avoid magic numbers
+        final int setX = 310;
+        final int setY = 20;
+        final int width = 130;
+        final int height = 100;
+
         this.setBackground(Color.blue);
-        this.setBounds(310,20,130,100);
-        JLabel label = new JLabel("Next Piece");
+        this.setBounds(setX, setY, width, height);
+        final JLabel label = new JLabel("Next Piece");
         this.add(label);
     }
 }
