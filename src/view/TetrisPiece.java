@@ -7,6 +7,11 @@ import javax.swing.JPanel;
 
 /**
  * Contains the next tetris piece.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
  */
 public class TetrisPiece extends JPanel {
     @Serial

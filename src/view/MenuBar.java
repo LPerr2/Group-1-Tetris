@@ -10,6 +10,11 @@ import javax.swing.JPanel;
 /**
  * Provides ability to start a new game, access thr about page,
  * and to exit the program.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
  */
 public class MenuBar extends JPanel {
     @Serial
