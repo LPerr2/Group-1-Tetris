@@ -1,11 +1,9 @@
-package view;
-
+package archive;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.io.Serial;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
-
 /**
  *
  *
@@ -15,9 +13,9 @@ import javax.swing.JLabel;
  *         Shuaib Ali
  * @version Winter 2023
  */
-public class InfoArea extends JLabel {
+public class NextArea extends JLabel {
     @Serial
-    private static final long serialVersionUID = 64340280164006567L;
+    private static final long serialVersionUID = 8554307508894522324L;
     /** The default width value. */
     private static final int WIDTH = 100;
     /** The default height value. */
@@ -27,9 +25,9 @@ public class InfoArea extends JLabel {
 
     /**
      *
-     * @param theColor the color of the area that contains relevant information.
+     * @param theColor the color of the area that contains the next piece.
      */
-    public InfoArea(final Color theColor) {
+    public NextArea(final Color theColor) {
         super();
         setBackground(theColor);
         setOpaque(true);

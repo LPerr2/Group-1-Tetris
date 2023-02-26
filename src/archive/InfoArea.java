@@ -1,4 +1,4 @@
-package view;
+package archive;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -15,9 +15,9 @@ import javax.swing.JLabel;
  *         Shuaib Ali
  * @version Winter 2023
  */
-public class BoardArea extends JLabel {
+public class InfoArea extends JLabel {
     @Serial
-    private static final long serialVersionUID = -5447062896311513925L;
+    private static final long serialVersionUID = 64340280164006567L;
     /** The default width value. */
     private static final int WIDTH = 100;
     /** The default height value. */
@@ -27,9 +27,9 @@ public class BoardArea extends JLabel {
 
     /**
      *
-     * @param theColor the color of the area that contains the board.
+     * @param theColor the color of the area that contains relevant information.
      */
-    public BoardArea(final Color theColor) {
+    public InfoArea(final Color theColor) {
         super();
         setBackground(theColor);
         setOpaque(true);
