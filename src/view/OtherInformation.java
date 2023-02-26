@@ -7,6 +7,11 @@ import javax.swing.JPanel;
 
 /**
  * Contains other information.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
  */
 public class OtherInformation extends JPanel {
     @Serial

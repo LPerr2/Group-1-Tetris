@@ -3,9 +3,21 @@ package view;
 import java.io.Serial;
 import javax.swing.JFrame;
 
+/**
+ * Constructs and runs the tetris gui.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
+ */
 public class TetrisFrame extends JFrame {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
+
+    /**
+     * Constructs the gui window.
+     */
     public TetrisFrame() {
         // Avoid magic numbers
         final int width = 450;
