@@ -5,10 +5,16 @@ import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+/**
+ * Contains other information.
+ */
 public class OtherInformation extends JPanel {
     @Serial
     private static final long serialVersionUID = 1205221436623192212L;
 
+    /**
+     * JPanel that contains the other information.
+     */
     public OtherInformation() {
         // Avoid magic numbers
         final int setX = 310;
