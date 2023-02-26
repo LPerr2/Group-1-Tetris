@@ -7,6 +7,11 @@ import javax.swing.JPanel;
 
 /**
  * Contains the area where the game of Tetris will be played.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
  */
 public class TetrisBoard extends JPanel {
     @Serial
