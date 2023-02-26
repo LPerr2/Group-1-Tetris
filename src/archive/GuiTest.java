@@ -1,4 +1,4 @@
-package view;
+package archive;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -15,8 +15,6 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.border.LineBorder;
 
 /**
@@ -205,7 +203,7 @@ public class GuiTest extends JPanel {
         return item;
     }
 
-    public static void main(final String[] theArgs) {
+    /*public static void main(final String[] theArgs) {
         try {
             UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
         } catch (final UnsupportedLookAndFeelException | IllegalAccessException
@@ -215,6 +213,6 @@ public class GuiTest extends JPanel {
 
         javax.swing.SwingUtilities.invokeLater(GuiTest::createAndShowGUI);
 
-    }
+    }*/
 
 }

@@ -1,12 +1,12 @@
-package gui;
+package view;
 
 import java.io.Serial;
 import javax.swing.JFrame;
 
-public class Frame extends JFrame {
+public class TetrisFrame extends JFrame {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
-    public Frame() {
+    public TetrisFrame() {
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
@@ -26,6 +26,6 @@ public class Frame extends JFrame {
     }
 
     public static void main(final String[] theArgs) {
-        final Frame frame = new Frame();
+        final TetrisFrame frame = new TetrisFrame();
     }
 }

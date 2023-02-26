@@ -1,4 +1,4 @@
-package gui;
+package view;
 
 import java.io.Serial;
 import javax.swing.JMenu;
