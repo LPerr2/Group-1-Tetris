@@ -44,6 +44,8 @@ public class GuiTest extends JPanel {
     private final JPanel myNextArea;
     /**  The area for game information. */
     private final JPanel myInfoArea;
+    /** */
+    private static final String FONT_NAME = "Lucida Sans";
     public GuiTest() {
         final int horizontalGap = -10;
         final int verticalGap = -10;
@@ -64,7 +66,7 @@ public class GuiTest extends JPanel {
     private void createBoardArea() {
         final int preferredWidth = 200;
         final int preferredHeight = 200;
-        final String textStyle = "Lucida Sans";
+        final String textStyle = FONT_NAME;
         final int textSize = 20;
         myBoardArea.setBackground(Color.RED);
         myBoardArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
@@ -79,7 +81,7 @@ public class GuiTest extends JPanel {
     private void createNextArea() {
         final int preferredWidth = 50;
         final int preferredHeight = 150;
-        final String textStyle = "Lucida Sans";
+        final String textStyle = FONT_NAME;
         final int textSize = 7;
         myNextArea.setBackground(Color.GREEN);
         myNextArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
@@ -95,7 +97,7 @@ public class GuiTest extends JPanel {
     private void createInfoArea() {
         final int preferredWidth = 50;
         final int preferredHeight = 50;
-        final String textStyle = "Lucida Sans";
+        final String textStyle = FONT_NAME;
         final int textSize = 7;
         myInfoArea.setBackground(Color.BLUE);
         myInfoArea.setPreferredSize(new Dimension(preferredWidth, preferredHeight));
