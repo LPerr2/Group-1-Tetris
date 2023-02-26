@@ -6,6 +6,6 @@ import java.awt.*;
 public class TetrisBoard extends JPanel {
     public TetrisBoard(){
         this.setBackground(Color.red);
-        this.setBounds(20, 50,600,700);
+        this.setBounds(10, 20,300,350);
     }
 }
