@@ -19,6 +19,7 @@ public class TetrisBoard extends JPanel {
         this.setBackground(Color.red);
         this.setBounds(setX, setY, width, height);
         final JLabel label = new JLabel("Board Area");
+        label.setForeground(Color.white);
         this.add(label);
     }
 }

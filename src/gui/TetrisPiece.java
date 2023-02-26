@@ -19,6 +19,7 @@ public class TetrisPiece extends JPanel {
         this.setBackground(Color.blue);
         this.setBounds(setX, setY, width, height);
         final JLabel label = new JLabel("Next Piece");
+        label.setForeground(Color.white);
         this.add(label);
     }
 }
