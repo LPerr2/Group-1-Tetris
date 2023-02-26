@@ -5,10 +5,21 @@ import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+/**
+ * Contains the next tetris piece.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
+ */
 public class TetrisPiece extends JPanel {
     @Serial
     private static final long serialVersionUID = 5958912779252169944L;
 
+    /**
+     * JPanel that contains the next tetris piece.
+     */
     public TetrisPiece() {
         // Avoid magic numbers
         final int setX = 310;
