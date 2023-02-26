@@ -1,0 +1,24 @@
+package view;
+
+import java.awt.Color;
+import java.io.Serial;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class OtherInformation extends JPanel {
+    @Serial
+    private static final long serialVersionUID = 1205221436623192212L;
+
+    public OtherInformation() {
+        // Avoid magic numbers
+        final int setX = 310;
+        final int setY = 120;
+        final int width = 130;
+        final int height = 250;
+
+        this.setBackground(Color.green);
+        this.setBounds(setX, setY, width, height);
+        final JLabel label = new JLabel("Info Area");
+        this.add(label);
+    }
+}
