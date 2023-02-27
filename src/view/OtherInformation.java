@@ -1,3 +1,11 @@
+/*
+
+TCSS 305 - Winter 2023
+Sprint 1 - Tetris
+This class represents a JPanel that displays an "Info Area" label and has a green
+background color. The panel is positioned at a specific location on the parent container.
+*/
+
 package view;
 
 import java.awt.Color;
@@ -8,6 +16,12 @@ import javax.swing.JPanel;
 public class OtherInformation extends JPanel {
     @Serial
     private static final long serialVersionUID = 1205221436623192212L;
+
+    /**
+     * Constructor for the OtherInformation class that sets up the panel with
+     * a green background color,
+     * a specific size and position, and adds a "Info Area" label to it.
+     */
 
     public OtherInformation() {
         // Avoid magic numbers

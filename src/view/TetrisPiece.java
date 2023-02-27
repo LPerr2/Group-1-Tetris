@@ -1,3 +1,11 @@
+/*
+
+TCSS 305 - Winter 2023
+Sprint 1 - Tetris
+This class represents the panel that displays the next Tetris piece to the user.
+It extends the {@link javax.swing.JPanel} class.
+*/
+
 package view;
 
 import java.awt.Color;
@@ -8,6 +16,12 @@ import javax.swing.JPanel;
 public class TetrisPiece extends JPanel {
     @Serial
     private static final long serialVersionUID = 5958912779252169944L;
+
+    /**
+     * Constructor for the TetrisPiece class that sets up the panel with a blue
+     * background color,
+     * a specific size and position, and adds a "Next Piece" label to it.
+     */
 
     public TetrisPiece() {
         // Avoid magic numbers

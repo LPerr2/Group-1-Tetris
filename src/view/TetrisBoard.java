@@ -1,3 +1,12 @@
+/*
+
+TCSS 305 - Winter 2023
+Sprint 1 - Tetris
+This class represents a JPanel that displays a "Board Area" label and has a red
+background color.
+The panel is positioned at a specific location on the parent container.
+*/
+
 package view;
 
 import java.awt.Color;
@@ -8,6 +17,12 @@ import javax.swing.JPanel;
 public class TetrisBoard extends JPanel {
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
+
+    /**
+     * Constructor for the TetrisBoard class that sets up the panel with a red
+     * background color,
+     * a specific size and position, and adds a "Board Area" label to it.
+     */
 
     public TetrisBoard() {
         // Avoid magic numbers
