@@ -21,6 +21,7 @@ public class TetrisPiece extends JPanel {
      * Constructor for the TetrisPiece class that sets up the panel with a blue
      * background color,
      * a specific size and position, and adds a "Next Piece" label to it.
+     *
      */
 
     public TetrisPiece() {
