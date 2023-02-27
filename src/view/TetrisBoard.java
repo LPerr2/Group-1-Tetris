@@ -6,19 +6,23 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * Contains the area where the game of Tetris will be played.
+ * This class represents a JPanel that displays a "Board Area" label and has a red
+ * background color.
+ * The panel is positioned at a specific location on the parent container.
  * @author Harman Singh
  *         Lucas Perry
  *         Windie Le
  *         Shuaib Ali
  * @version Winter 2023
- */
+ * */
 public class TetrisBoard extends JPanel {
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
 
     /**
-     * Creates a blank playing area with a red background.
+     * Constructor for the TetrisBoard class that sets up the panel with a red
+     * background color,
+     * a specific size and position, and adds a "Board Area" label to it.
      */
     public TetrisBoard() {
         // Avoid magic numbers
