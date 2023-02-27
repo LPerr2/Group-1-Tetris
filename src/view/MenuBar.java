@@ -1,3 +1,11 @@
+/*
+ 'TCSS' 305 - Winter 2023
+ Sprint 1 - Tetris
+ This class represents a custom JMenuBar that contains a File menu with New Game,
+ About, and Exit options. When a user clicks on New Game or About, a dialog box
+ appears with corresponding messages. When a user clicks on Exit, the program exits.
+*/
+
 package view;
 
 import java.io.Serial;
@@ -7,15 +15,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-/**
- * Provides ability to start a new game, access thr about page,
- * and to exit the program.
- * @author Harman Singh
- *         Lucas Perry
- *         Windie Le
- *         Shuaib Ali
- * @version Winter 2023
- */
 public class MenuBar extends JPanel {
     @Serial
     private static final long serialVersionUID = -8340223118855585654L;
@@ -23,8 +22,12 @@ public class MenuBar extends JPanel {
     private final JMenuBar myMenu = new JMenuBar();
 
     /**
-     * Creates the dropdown file menu in the gui.
+     * Constructor for the MenuBar class that sets up the JMenuBar with a File menu
+     * and options.
+     * Adds action listeners to the New Game, About, and Exit options to show corresponding
+     * messages or exit the program.
      */
+
     public MenuBar() {
         final JMenu fileMenu;
         fileMenu = new JMenu("File");
@@ -51,7 +54,7 @@ public class MenuBar extends JPanel {
                 MenuBar.this,
                 """
                         Group: Group 1\s
-                        Members: Harman Singh, Lucas Perry, Windie Le, Shuaib Ali.\s
+                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali.\s
                         Version: Winter 2023.""",
                 about, JOptionPane.INFORMATION_MESSAGE));
 
@@ -61,6 +64,11 @@ public class MenuBar extends JPanel {
         myMenu.add(fileMenu);
 
     }
+
+    /**
+     * Getter method for the JMenuBar.
+     * @return the JMenuBar myMenu.
+     */
 
     public JMenuBar getMyMenu() {
         return myMenu;

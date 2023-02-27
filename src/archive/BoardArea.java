@@ -26,13 +26,14 @@ public class BoardArea extends JLabel {
     private static final Dimension MIN_SIZE = new Dimension(WIDTH, HEIGHT);
     @Serial
     private static final long serialVersionUID = -5447062896311513925L;
+
     public BoardArea(final Color theColor) {
         super();
         setBackground(theColor);
         setOpaque(true);
         setBorder(BorderFactory.createLineBorder(Color.black));
     }
-  
+
     @Override
     public Dimension getMinimumSize() {
         return MIN_SIZE; }

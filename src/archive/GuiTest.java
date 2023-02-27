@@ -18,7 +18,15 @@ import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
 /**
- * A file menu with all expected user options.
+ * A file menu with all expected user options, for example: "New Game" , "Exit", "About", etc.
+ * GUI Regions:
+ *  Region for the board
+ *      Color: Red
+ *  Region for the NEXT piece
+ *      Color: Blue
+ *  Region for other information
+ *      Smaller than the board itself
+ *      Color: Green
  * @author Harman Singh
  *         Lucas Perry
  *         Windie Le
@@ -100,6 +108,36 @@ public class GuiTest extends JPanel {
         infoLabel.setBorder(new LineBorder(Color.BLACK)); // make it easier to see
 
     }
+//  private void setUpComponents() {
+//        GridBagConstraints cons = new GridBagConstraints();
+//        //updating constraints for the board area label
+//        cons.gridx = 0;
+//        cons.gridy = 0;
+//        //vertical component
+//        cons.gridheight = 5;
+//        //horizontal component
+//        cons.gridwidth = 1;
+//
+//        this.add(myBoardArea, cons);
+//
+//        //updating constraints for the next area label
+//        cons.gridx = RELATIVE;
+//        cons.gridy = 2;
+//        cons.gridheight = 1;
+//        cons.gridwidth = 1;
+//        this.add(myNextArea, cons);
+//
+//        //updating constraints for the info area label
+//        cons.gridx = 1;
+//        cons.gridy = RELATIVE;
+//        cons.gridheight = 1;
+//        cons.gridwidth = 1;
+//        this.add(myInfoArea, cons);
+//
+//        setBorder(BorderFactory.createEmptyBorder(
+//                20, 20, 20, 20));
+
+//  }
     private JMenuBar buildMenu(final JFrame theFrame) {
         final JMenuBar menu = new JMenuBar();
 
@@ -166,5 +204,17 @@ public class GuiTest extends JPanel {
 
         return item;
     }
+
+    /*public static void main(final String[] theArgs) {
+        try {
+            UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
+        } catch (final UnsupportedLookAndFeelException | IllegalAccessException
+                              | InstantiationException | ClassNotFoundException ex) {
+            ex.printStackTrace();
+        }
+
+        javax.swing.SwingUtilities.invokeLater(GuiTest::createAndShowGUI);
+
+    }*/
 
 }
