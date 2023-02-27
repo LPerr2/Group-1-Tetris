@@ -1,16 +1,17 @@
-/*
-
-TCSS 305 - Winter 2023
-Sprint 1 - Tetris
-This class represents a JFrame that displays a Tetris game GUI demo.
-The frame contains a Tetris board, a Tetris piece, and other information panels.
-*/
-
 package view;
 
 import java.io.Serial;
 import javax.swing.JFrame;
 
+/**
+ * This class represents a JFrame that displays a Tetris game GUI demo.
+ * The frame contains a Tetris board, a Tetris piece, and other information panels.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
+ */
 public class TetrisFrame extends JFrame {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
@@ -20,7 +21,6 @@ public class TetrisFrame extends JFrame {
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
      * information panels. Also sets up the menu bar.
      */
-
     public TetrisFrame() {
         // Avoid magic numbers
         final int width = 450;
@@ -44,7 +44,6 @@ public class TetrisFrame extends JFrame {
      * Main method to launch the TetrisFrame application.
      * @param theArgs command-line arguments (not used in this application)
      */
-
     public static void main(final String[] theArgs) {
         final TetrisFrame frame = new TetrisFrame();
     }

@@ -1,11 +1,3 @@
-/*
- 'TCSS' 305 - Winter 2023
- Sprint 1 - Tetris
- This class represents a custom JMenuBar that contains a File menu with New Game,
- About, and Exit options. When a user clicks on New Game or About, a dialog box
- appears with corresponding messages. When a user clicks on Exit, the program exits.
-*/
-
 package view;
 
 import java.io.Serial;
@@ -15,6 +7,16 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+/**
+ * This class represents a custom JMenuBar that contains a File menu with New Game,
+ * About, and Exit options. When a user clicks on New Game or About, a dialog box
+ * appears with corresponding messages. When a user clicks on Exit, the program exits.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
+ */
 public class MenuBar extends JPanel {
     @Serial
     private static final long serialVersionUID = -8340223118855585654L;
@@ -27,7 +29,6 @@ public class MenuBar extends JPanel {
      * Adds action listeners to the New Game, About, and Exit options to show corresponding
      * messages or exit the program.
      */
-
     public MenuBar() {
         final JMenu fileMenu;
         fileMenu = new JMenu("File");
@@ -69,7 +70,6 @@ public class MenuBar extends JPanel {
      * Getter method for the JMenuBar.
      * @return the JMenuBar myMenu.
      */
-
     public JMenuBar getMyMenu() {
         return myMenu;
     }
