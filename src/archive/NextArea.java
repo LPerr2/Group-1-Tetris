@@ -16,6 +16,7 @@ import javax.swing.JLabel;
 public class NextArea extends JLabel {
     /** The default width value. */
     private static final int WIDTH = 50;
+
     /** The default height value. */
     private static final int HEIGHT = 50;
     /** The minimum size this component should be. */

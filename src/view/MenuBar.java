@@ -7,11 +7,28 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+/**
+ * This class represents a custom JMenuBar that contains a File menu with New Game,
+ * About, and Exit options. When a user clicks on New Game or About, a dialog box
+ * appears with corresponding messages. When a user clicks on Exit, the program exits.
+ * @author Harman Singh
+ *         Lucas Perry
+ *         Windie Le
+ *         Shuaib Ali
+ * @version Winter 2023
+ */
 public class MenuBar extends JPanel {
     @Serial
     private static final long serialVersionUID = -8340223118855585654L;
     /** The main JMenuBar. */
     private final JMenuBar myMenu = new JMenuBar();
+
+    /**
+     * Constructor for the MenuBar class that sets up the JMenuBar with a File menu
+     * and options.
+     * Adds action listeners to the New Game, About, and Exit options to show corresponding
+     * messages or exit the program.
+     */
     public MenuBar() {
         final JMenu fileMenu;
         fileMenu = new JMenu("File");
@@ -38,7 +55,7 @@ public class MenuBar extends JPanel {
                 MenuBar.this,
                 """
                         Group: Group 1\s
-                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuab Ali.\s
+                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali.\s
                         Version: Winter 2023.""",
                 about, JOptionPane.INFORMATION_MESSAGE));
 
@@ -49,6 +66,10 @@ public class MenuBar extends JPanel {
 
     }
 
+    /**
+     * Getter method for the JMenuBar.
+     * @return the JMenuBar myMenu.
+     */
     public JMenuBar getMyMenu() {
         return myMenu;
     }

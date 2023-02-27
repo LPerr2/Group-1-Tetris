@@ -204,7 +204,7 @@ public class GuiTest extends JPanel {
 
         return item;
     }
-                               
+
     /*public static void main(final String[] theArgs) {
         try {
             UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
@@ -216,4 +216,5 @@ public class GuiTest extends JPanel {
         javax.swing.SwingUtilities.invokeLater(GuiTest::createAndShowGUI);
 
     }*/
+
 }
