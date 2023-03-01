@@ -105,19 +105,7 @@ public class Board implements Boardable {
     
     // Constructors
 
-    /**
-     * Adds PropertyChangeListener.
-     */
-    public void addPropertyChangeListener(final PropertyChangeListener theListener) {
-        this.myPCS.addPropertyChangeListener(theListener);
-    }
 
-    /**
-     * Removes PropertyChangeListener.
-     */
-    public void removePropertyChangeListener(final PropertyChangeListener theListener) {
-        this.myPCS.removePropertyChangeListener(theListener);
-    }
 
     /**
      * Default Tetris board constructor.
@@ -149,7 +137,21 @@ public class Board implements Boardable {
     
 
     // public queries
-    
+
+    /**
+     * Adds PropertyChangeListener.
+     */
+    public void addPropertyChangeListener(final PropertyChangeListener theListener) {
+        this.myPCS.addPropertyChangeListener(theListener);
+    }
+
+    /**
+     * Removes PropertyChangeListener.
+     */
+    public void removePropertyChangeListener(final PropertyChangeListener theListener) {
+        this.myPCS.removePropertyChangeListener(theListener);
+    }
+
     /**
      * Get the width of the board.
      * 
@@ -169,8 +171,6 @@ public class Board implements Boardable {
     public int getHeight() {
         return myHeight;
     }
-    
-
 
     /**
      * Resets the board for a new game.
