@@ -6,6 +6,8 @@
 
 package model;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -48,7 +50,12 @@ public class Board implements Boardable {
 
     
     // Instance fields
-    
+
+    /**
+     * Manages list of listeners and dispatches PropertyChangeEvents to them.
+     */
+    private final PropertyChangeSupport myPCS = new PropertyChangeSupport(this);
+
     /**
      * Width of the game board.
      */
@@ -97,6 +104,20 @@ public class Board implements Boardable {
     private boolean myDrop;
     
     // Constructors
+
+    /**
+     * Adds PropertyChangeListener.
+     */
+    public void addPropertyChangeListener(final PropertyChangeListener theListener) {
+        this.myPCS.addPropertyChangeListener(theListener);
+    }
+
+    /**
+     * Removes PropertyChangeListener.
+     */
+    public void removePropertyChangeListener(final PropertyChangeListener theListener) {
+        this.myPCS.removePropertyChangeListener(theListener);
+    }
 
     /**
      * Default Tetris board constructor.
