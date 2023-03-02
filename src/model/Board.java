@@ -37,7 +37,12 @@ import model.wallkicks.WallKick;
 public class Board implements Boardable {
 
     // Class constants
-    
+
+    /**
+     * Holds the String form of the piece location.
+     */
+    public final String PROPERTY_PIECE_LOCATION = "";
+
     /**
      * Default width of a Tetris game board.
      */
@@ -105,8 +110,6 @@ public class Board implements Boardable {
     
     // Constructors
 
-
-
     /**
      * Default Tetris board constructor.
      * Creates a standard size tetris game board.
@@ -146,10 +149,26 @@ public class Board implements Boardable {
     }
 
     /**
+     * Adds PropertyChangeListener with String.
+     */
+    public void addPropertyChangeListener(final String thePropertyName,
+                                          final PropertyChangeListener theListener) {
+        this.myPCS.addPropertyChangeListener(thePropertyName, theListener);
+    }
+
+    /**
      * Removes PropertyChangeListener.
      */
     public void removePropertyChangeListener(final PropertyChangeListener theListener) {
         this.myPCS.removePropertyChangeListener(theListener);
+    }
+
+    /**
+     * Removes PropertyChangeListener with String.
+     */
+    public void removePropertyChangeListener(final String thePropertyName,
+                                          final PropertyChangeListener theListener) {
+        this.myPCS.removePropertyChangeListener(thePropertyName, theListener);
     }
 
     /**
@@ -189,7 +208,7 @@ public class Board implements Boardable {
         myGameOver = false;
         myCurrentPiece = nextMovablePiece(true);
         myDrop = false;
-        
+        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
         // TODO Publish Update!
     }
 
@@ -240,6 +259,7 @@ public class Board implements Boardable {
             }
             // TODO Publish Update!
         }
+        notifyObservers();
     }
 
     /**
@@ -250,6 +270,7 @@ public class Board implements Boardable {
         if (myCurrentPiece != null) {
             move(myCurrentPiece.left());
         }
+        notifyObservers();
     }
 
     /**
@@ -260,6 +281,7 @@ public class Board implements Boardable {
         if (myCurrentPiece != null) {
             move(myCurrentPiece.right());
         }
+        notifyObservers();
     }
 
     /**
@@ -284,6 +306,7 @@ public class Board implements Boardable {
                 }
             }
         }
+        notifyObservers();
     }
     
     /**
@@ -308,6 +331,7 @@ public class Board implements Boardable {
                 }
             }
         }
+        notifyObservers();
     }
 
     /**
@@ -323,9 +347,12 @@ public class Board implements Boardable {
             myDrop = false;
             down();  // move down one more time to freeze in place
         }
+        notifyObservers();
     }
     
-
+    private void notifyObservers() {
+        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, myCurrentPiece);
+    }
 
     @Override
     public String toString() {
