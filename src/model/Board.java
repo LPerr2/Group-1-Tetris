@@ -6,6 +6,7 @@
 
 package model;
 
+import java.awt.*;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
@@ -70,7 +71,12 @@ public class Board implements Boardable {
      * Height of the game board.
      */
     private final int myHeight;
-    
+
+    /**
+     * Dimension of the game board.
+     */
+    private Dimension myBoardDimension;
+
     /**
      * The frozen blocks on the board.
      */
@@ -169,6 +175,11 @@ public class Board implements Boardable {
     public void removePropertyChangeListener(final String thePropertyName,
                                           final PropertyChangeListener theListener) {
         this.myPCS.removePropertyChangeListener(thePropertyName, theListener);
+    }
+
+    @Override
+    public Dimension getBoardDimensions() {
+        return new Dimension(myBoardDimension);
     }
 
     /**
