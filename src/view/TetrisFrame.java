@@ -1,5 +1,6 @@
 package view;
 
+import model.Board;
 import model.Boardable;
 
 import java.awt.*;
@@ -24,7 +25,7 @@ public class TetrisFrame extends JFrame {
     /**
      * Instantiate a board.
      */
-    private Boardable myBoard = null;
+    private final Boardable myBoard;
 
     /*
      * Instantiate and add a reference to a javax.swing.Timer object
@@ -73,15 +74,18 @@ call the appropriate method from in the Interface defined in Model Update
 
     }
 
-    public TetrisFrame() {
-
-    }
 
     /**
      * Main method to launch the TetrisFrame application.
      * @param theArgs command-line arguments (not used in this application)
      */
     public static void main(final String[] theArgs) {
-        final TetrisFrame frame = new TetrisFrame();
+        SwingUtilities.invokeLater(TetrisFrame::createAndShowGUI);
+    }
+
+    private static void createAndShowGUI() {
+        final Board board = new Board();
+        final TetrisFrame frame = new TetrisFrame(board);
+
     }
 }
