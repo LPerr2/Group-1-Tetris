@@ -25,7 +25,7 @@ public class TetrisFrame extends JFrame {
     /**
      * Instantiate a board.
      */
-    private final Boardable myBoard;
+    private final TetrisBoard myTetrisBoard;
 
     /*
      * Instantiate and add a reference to a javax.swing.Timer object
@@ -34,12 +34,14 @@ Add an ActionListener that calls an appropriate method from in
 * the Interface defined in Model Update
      */
 
-    Timer myTimer = new Timer(1000, new ActionListener() {
+    /*    Timer myTimer = new Timer(1000, new ActionListener() {
         @Override
         public void actionPerformed(final ActionEvent theEvent) {
-            myBoard.rotateCW();
+            theTetrisBoard.rotateCW();
         }
     });
+
+     */
 
     /*Add a KeyListener to the JPanel that represent the top-most GUI class
 When the user presses/types the key which represents moving a piece left,
@@ -53,20 +55,21 @@ call the appropriate method from in the Interface defined in Model Update
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
      * information panels. Also sets up the menu bar.
      */
-    public TetrisFrame(final Boardable theBoard) {
+    public TetrisFrame(final TetrisBoard theTetrisBoard) {
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
 
-        myBoard = theBoard;
+        myTetrisBoard = theTetrisBoard;
 
-        setTitle("Tetris GUI Test Demo");
+
+        setTitle("Tetris");
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
         //setSize(new Dimension(myBoard.getWidth() * width, myBoard.getHeight()) * height);
 
-        add(new TetrisBoard());
+        add(myTetrisBoard);
         add(new TetrisPiece());
         add(new OtherInformation());
         setJMenuBar(new MenuBar().getMyMenu());
@@ -85,7 +88,7 @@ call the appropriate method from in the Interface defined in Model Update
 
     private static void createAndShowGUI() {
         final Board board = new Board();
-        final TetrisFrame frame = new TetrisFrame(board);
+        final TetrisFrame frame = new TetrisFrame(new TetrisBoard(board));
 
     }
 }
