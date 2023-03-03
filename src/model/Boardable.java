@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.*;
 import javax.swing.*;
 import java.util.List;
 
@@ -12,6 +13,13 @@ import java.util.List;
  * @version Winter 2023
  */
 public interface Boardable {
+
+    /**
+     * Get the dimension of the board.
+     *
+     * @return Dimension of the board.
+     */
+    Dimension getBoardDimensions();
 
     /**
      * Get the width of the board.
