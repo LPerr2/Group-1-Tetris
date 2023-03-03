@@ -14,7 +14,7 @@ import javax.swing.JPanel;
  *         Shuaib Ali
  * @version Winter 2023
  * */
-public class OtherInformation extends JPanel {
+public class OtherPanel extends JPanel {
     @Serial
     private static final long serialVersionUID = 1205221436623192212L;
 
@@ -23,7 +23,7 @@ public class OtherInformation extends JPanel {
      * a green background color,
      * a specific size and position, and adds an "Info Area" label to it.
      */
-    public OtherInformation() {
+    public OtherPanel() {
         // Avoid magic numbers
         final int setX = 310;
         final int setY = 120;

@@ -14,7 +14,7 @@ import javax.swing.JPanel;
  *         Shuaib Ali
  * @version Winter 2023
  */
-public class TetrisPiece extends JPanel {
+public class NextPiecePanel extends JPanel {
     @Serial
     private static final long serialVersionUID = 5958912779252169944L;
 
@@ -22,7 +22,7 @@ public class TetrisPiece extends JPanel {
      * Constructor for the TetrisPiece class that sets up the panel with a blue
      * background color, a specific size and position, and adds a "Next Piece" label to it.
      */
-    public TetrisPiece() {
+    public NextPiecePanel() {
         // Avoid magic numbers
         final int setX = 310;
         final int setY = 20;

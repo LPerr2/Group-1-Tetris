@@ -17,7 +17,7 @@ import javax.swing.JPanel;
  *         Shuaib Ali
  * @version Winter 2023
  * */
-public class TetrisBoard extends JPanel {
+public class BoardPanel extends JPanel {
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
 
@@ -28,7 +28,7 @@ public class TetrisBoard extends JPanel {
      * background color,
      * a specific size and position, and adds a "Board Area" label to it.
      */
-    public TetrisBoard(final Boardable theBoard) {
+    public BoardPanel(final Boardable theBoard) {
         super();
         myBoard = theBoard;
 

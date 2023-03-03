@@ -1,11 +1,7 @@
 package view;
 
 import model.Board;
-import model.Boardable;
 
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.Serial;
 import javax.swing.*;
 
@@ -25,7 +21,7 @@ public class TetrisFrame extends JFrame {
     /**
      * Instantiate a board.
      */
-    private final TetrisBoard myTetrisBoard;
+    private final BoardPanel myBoardPanel;
 
     /*
      * Instantiate and add a reference to a javax.swing.Timer object
@@ -55,12 +51,12 @@ call the appropriate method from in the Interface defined in Model Update
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
      * information panels. Also sets up the menu bar.
      */
-    public TetrisFrame(final TetrisBoard theTetrisBoard) {
+    public TetrisFrame(final BoardPanel theBoardPanel) {
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
 
-        myTetrisBoard = theTetrisBoard;
+        myBoardPanel = theBoardPanel;
 
 
         setTitle("Tetris");
@@ -69,9 +65,9 @@ call the appropriate method from in the Interface defined in Model Update
         setLayout(null);
         //setSize(new Dimension(myBoard.getWidth() * width, myBoard.getHeight()) * height);
 
-        add(myTetrisBoard);
-        add(new TetrisPiece());
-        add(new OtherInformation());
+        add(myBoardPanel);
+        add(new NextPiecePanel());
+        add(new OtherPanel());
         setJMenuBar(new MenuBar().getMyMenu());
         setVisible(true);
 
@@ -88,7 +84,7 @@ call the appropriate method from in the Interface defined in Model Update
 
     private static void createAndShowGUI() {
         final Board board = new Board();
-        final TetrisFrame frame = new TetrisFrame(new TetrisBoard(board));
+        final TetrisFrame frame = new TetrisFrame(new BoardPanel(board));
 
     }
 }
