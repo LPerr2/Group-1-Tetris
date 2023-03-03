@@ -1,7 +1,8 @@
 package view;
 
-import model.Board;
+import model.Boardable;
 
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.Serial;
@@ -20,10 +21,10 @@ public class TetrisFrame extends JFrame {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
 
-    /*
-    Instantiate and add a reference to the primary model object (Board)
+    /**
+     * Instantiate a board.
      */
-    private final Board myBoard = new Board();
+    private Boardable myBoard = null;
 
     /*
      * Instantiate and add a reference to a javax.swing.Timer object
@@ -51,25 +52,28 @@ call the appropriate method from in the Interface defined in Model Update
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
      * information panels. Also sets up the menu bar.
      */
-    public TetrisFrame(/*final Boardable theBoard*/) {
+    public TetrisFrame(final Boardable theBoard) {
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
 
-        //final Boardable board;
-        //board = theBoard;
+        myBoard = theBoard;
 
         setTitle("Tetris GUI Test Demo");
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
-        setSize(width, height);
+        //setSize(new Dimension(myBoard.getWidth() * width, myBoard.getHeight()) * height);
 
         add(new TetrisBoard());
         add(new TetrisPiece());
         add(new OtherInformation());
         setJMenuBar(new MenuBar().getMyMenu());
         setVisible(true);
+
+    }
+
+    public TetrisFrame() {
 
     }
 
