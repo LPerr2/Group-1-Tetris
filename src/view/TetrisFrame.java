@@ -18,10 +18,10 @@ public class TetrisFrame extends JFrame {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
 
-    /**
+    /*
      * Instantiate a board.
      */
-    private final BoardPanel myBoardPanel;
+    //private final BoardPanel myBoardPanel;
 
     /*
      * Instantiate and add a reference to a javax.swing.Timer object
@@ -51,25 +51,20 @@ call the appropriate method from in the Interface defined in Model Update
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
      * information panels. Also sets up the menu bar.
      */
-    public TetrisFrame(final BoardPanel theBoardPanel) {
+    public TetrisFrame() {
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
 
-        myBoardPanel = theBoardPanel;
-
+        //myBoardPanel = theBoardPanel;
 
         setTitle("Tetris");
-        setResizable(false);
+        setResizable(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(null);
+        //setLayout(null);
         //setSize(new Dimension(myBoard.getWidth() * width, myBoard.getHeight()) * height);
-
-        add(myBoardPanel);
-        add(new NextPiecePanel());
-        add(new OtherPanel());
-        setJMenuBar(new MenuBar().getMyMenu());
-        setVisible(true);
+        //setJMenuBar(new MenuBar().getMyMenu());
+        //setVisible(true);
 
     }
 
@@ -83,8 +78,26 @@ call the appropriate method from in the Interface defined in Model Update
     }
 
     private static void createAndShowGUI() {
+        //Creating board panel
         final Board board = new Board();
-        final TetrisFrame frame = new TetrisFrame(new BoardPanel(board));
+        final BoardPanel boardPanel = new BoardPanel(board);
 
+        //Creating other information panel
+        final OtherPanel otherPanel = new OtherPanel();
+
+        //Creating Next Piece Panel
+        final NextPiecePanel nextPiecePanel = new NextPiecePanel();
+
+        //creating a tetris frame
+        final TetrisFrame frame = new TetrisFrame();
+
+        //adding panels to frame
+        frame.add(boardPanel);
+        frame.add(otherPanel);
+        frame.add(nextPiecePanel);
+
+        frame.setJMenuBar(new MenuBar().getMyMenu());
+        frame.pack();
+        frame.setVisible(true);
     }
 }
