@@ -1,7 +1,13 @@
 package view;
 
 import model.Board;
+import model.Point;
 
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.RectangularShape;
+/*import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;*/
+import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.*;
 
@@ -14,11 +20,24 @@ import javax.swing.*;
  *         Shuaib Ali
  * @version Winter 2023
  */
-public class TetrisFrame extends JFrame {
+public class TetrisFrame extends JFrame /*implements PropertyChangeListener*/ {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
 
-    /*
+    /** The width for the rectangle. */
+    private static final int RECTANGLE_WIDTH = 50;
+
+    /** The height for the rectangle. */
+    private static final int RECTANGLE_HEIGHT = 50;
+
+    //private final RectangularShape myPiece;
+
+    /**
+     * Holds the String form of the piece location.
+     */
+    public final String PROPERTY_PIECE_LOCATION = "";
+
+    /**
      * Instantiate a board.
      */
     //private final BoardPanel myBoardPanel;
@@ -57,6 +76,11 @@ call the appropriate method from in the Interface defined in Model Update
         final int height = 425;
 
         //myBoardPanel = theBoardPanel;
+        /*myBoardPanel = theBoardPanel;
+
+        final Point loc = myBoardPanel.getLocation();
+        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
+                RECTANGLE_WIDTH, RECTANGLE_HEIGHT);*/
 
         setTitle("Tetris");
         setResizable(true);
@@ -100,4 +124,21 @@ call the appropriate method from in the Interface defined in Model Update
         frame.pack();
         frame.setVisible(true);
     }
+
+    /*@Override
+    public void propertyChange(PropertyChangeEvent evt) {
+
+        if (Board.PROPERTY_PIECE_LOCATION.equals(evt.getPropertyName())) {
+
+            final Point location = (Point) evt.getNewValue();
+
+            myPiece.setFrame(location.x * RECTANGLE_WIDTH,
+                    location.getY() * RECTANGLE_HEIGHT,
+                    RECTANGLE_WIDTH,
+                    RECTANGLE_HEIGHT);
+
+            repaint();
+        }
+    }*/
+
 }

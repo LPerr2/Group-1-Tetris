@@ -44,7 +44,7 @@ public class Board implements Boardable {
     /**
      * Holds the String form of the piece location.
      */
-    public final String PROPERTY_PIECE_LOCATION = "";
+    public static final String PROPERTY_PIECE_LOCATION = "String doesn't matter.";
 
     /**
      * Default width of a Tetris game board.
@@ -108,6 +108,8 @@ public class Board implements Boardable {
      * Piece that is currently movable.
      */
     private MovableTetrisPiece myCurrentPiece;
+
+    private Point myPieceLocation;
 
     /**
      * A flag to indicate when moving a piece down is part of a drop operation.
@@ -182,6 +184,11 @@ public class Board implements Boardable {
     @Override
     public Dimension getBoardDimensions() {
         return new Dimension(myBoardDimension);
+    }
+
+    @Override
+    public Point getPieceLocation() {
+        return myPieceLocation;
     }
 
     /**
