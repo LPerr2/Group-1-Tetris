@@ -3,10 +3,11 @@ package view;
 import model.Board;
 import model.Point;
 
+import java.awt.*;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.RectangularShape;
-/*import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;*/
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.*;
@@ -30,17 +31,19 @@ public class TetrisFrame extends JFrame /*implements PropertyChangeListener*/ {
     /** The height for the rectangle. */
     private static final int RECTANGLE_HEIGHT = 50;
 
-    //private final RectangularShape myPiece;
+
 
     /**
      * Holds the String form of the piece location.
      */
     public final String PROPERTY_PIECE_LOCATION = "";
 
-    /**
-     * Instantiate a board.
-     */
-    //private final BoardPanel myBoardPanel;
+//    /**
+//     * Instantiate a board.
+//     */
+//    private final BoardPanel myBoardPanel;
+
+//    private final RectangularShape myPiece;
 
     /*
      * Instantiate and add a reference to a javax.swing.Timer object
@@ -74,16 +77,17 @@ call the appropriate method from in the Interface defined in Model Update
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
+        final Dimension preferredFrameSize = new Dimension(455, 430);
 
-        //myBoardPanel = theBoardPanel;
-        /*myBoardPanel = theBoardPanel;
+//        myBoardPanel = theBoardPanel;
 
-        final Point loc = myBoardPanel.getLocation();
-        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
-                RECTANGLE_WIDTH, RECTANGLE_HEIGHT);*/
+//        final Point loc = myBoardPanel.getLocation();
+//        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
+//                RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
 
         setTitle("Tetris");
         setResizable(true);
+        setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         //setLayout(null);
         //setSize(new Dimension(myBoard.getWidth() * width, myBoard.getHeight()) * height);
@@ -91,7 +95,6 @@ call the appropriate method from in the Interface defined in Model Update
         //setVisible(true);
 
     }
-
 
     /**
      * Main method to launch the TetrisFrame application.
@@ -125,20 +128,20 @@ call the appropriate method from in the Interface defined in Model Update
         frame.setVisible(true);
     }
 
-    /*@Override
-    public void propertyChange(PropertyChangeEvent evt) {
-
-        if (Board.PROPERTY_PIECE_LOCATION.equals(evt.getPropertyName())) {
-
-            final Point location = (Point) evt.getNewValue();
-
-            myPiece.setFrame(location.x * RECTANGLE_WIDTH,
-                    location.getY() * RECTANGLE_HEIGHT,
-                    RECTANGLE_WIDTH,
-                    RECTANGLE_HEIGHT);
-
-            repaint();
-        }
-    }*/
+//    @Override
+//    public void propertyChange(PropertyChangeEvent evt) {
+//
+//        if (Board.PROPERTY_PIECE_LOCATION.equals(evt.getPropertyName())) {
+//
+//            final Point location = (Point) evt.getNewValue();
+//
+//            myPiece.setFrame(location.x * RECTANGLE_WIDTH,
+//                    location.getY() * RECTANGLE_HEIGHT,
+//                    RECTANGLE_WIDTH,
+//                    RECTANGLE_HEIGHT);
+//
+//            repaint();
+//        }
+//    }
 
 }
