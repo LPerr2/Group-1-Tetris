@@ -46,35 +46,30 @@ When the user presses/types the key which represents moving a piece right,
 call the appropriate method from in the Interface defined in Model Update
  */
 
-
-
-
-
-
-   
-
-
     /**
      * Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
      * information panels. Also sets up the menu bar.
      */
-    public TetrisFrame() {
+    public TetrisFrame(/*final Boardable theBoard*/) {
         // Avoid magic numbers
         final int width = 450;
         final int height = 425;
 
-        this.setTitle("Tetris GUI Test Demo");
-        this.setResizable(false);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setLayout(null);
-        this.setSize(width, height);
+        //final Boardable board;
+        //board = theBoard;
 
-        this.add(new TetrisBoard());
-        this.add(new TetrisPiece());
-        this.add(new OtherInformation());
-        this.setJMenuBar(new MenuBar().getMyMenu());
-        this.setVisible(true);
+        setTitle("Tetris GUI Test Demo");
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(null);
+        setSize(width, height);
+
+        add(new TetrisBoard());
+        add(new TetrisPiece());
+        add(new OtherInformation());
+        setJMenuBar(new MenuBar().getMyMenu());
+        setVisible(true);
 
     }
 
