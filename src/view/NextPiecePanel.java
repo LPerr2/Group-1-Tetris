@@ -54,7 +54,7 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
     /** The height for the rectangle. */
     private static final int RECTANGLE_HEIGHT = 50;
 
-    /**Object of a class.*/
+    /** Object of TetrisPiece class. */
     private TetrisPiece myNextPiece;
 
     /**
