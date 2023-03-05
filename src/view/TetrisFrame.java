@@ -104,6 +104,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final int height = 425;*/
         final Dimension preferredFrameSize = new Dimension(455, 430);
         myBoard = new Board();
+        // Avoid magic numbers
+        final int width = 455;
+        final int height = 430;
+        final Dimension preferredFrameSize = new Dimension(width, height);
 
         /*final Point loc = myBoard.getPieceLocation();
         myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
@@ -172,10 +176,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
             final java.awt.Point location = (Point) theEvent.getNewValue();
 
-//            myPiece.setFrame(location.x * RECTANGLE_WIDTH,
-//                    location.getY() * RECTANGLE_HEIGHT,
-//                    RECTANGLE_WIDTH,
-//                    RECTANGLE_HEIGHT);
 
             repaint();
         }

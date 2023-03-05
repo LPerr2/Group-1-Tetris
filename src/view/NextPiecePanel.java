@@ -3,10 +3,14 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.io.Serial;
 import java.util.Observable;
 import java.util.Observer;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
+import model.Board;
 import model.Point;
 import model.TetrisPiece;
 
@@ -20,30 +24,35 @@ import model.TetrisPiece;
  *         Shuaib Ali
  * @version Winter 2023
  */
+public class NextPiecePanel extends JPanel implements Observer, PropertyChangeListener {
 
-public class NextPiecePanel extends JPanel implements Observer {
-    /**
-     * default serial version UID.
-     */
-    private static final long serialVersionUID = 1L;
+    /** Default serial version UID. */
+    @Serial
+    private static final long serialVersionUID = -8030781040487372151L;
 
-    /**Block Size.*/
+    /** Block Size. */
     private static final int BLOCK_SIZE = 20;
 
-    /**Default move x axis align.*/
+    /** Default move x axis align. */
     private static final int MOVE_X = 40;
 
-    /**Default move y axis align.*/
+    /** Default move y axis align. */
     private static final int MOVE_Y = 30;
 
-    /**Frame width.*/
+    /** Frame width. */
     private static final int PANEL_WIDTH = 200;
 
-    /**Frame height.*/
+    /** Frame height. */
     private static final int PANEL_HEIGHT = 200;
 
-    /**Default dimension for the panel.*/
+    /** Default dimension for the panel. */
     private static final Dimension SIZE = new Dimension(PANEL_WIDTH, PANEL_HEIGHT);
+
+    /** The width for the rectangle. */
+    private static final int RECTANGLE_WIDTH = 50;
+
+    /** The height for the rectangle. */
+    private static final int RECTANGLE_HEIGHT = 50;
 
     /**Object of a class.*/
     private TetrisPiece myNextPiece;
@@ -58,14 +67,15 @@ public class NextPiecePanel extends JPanel implements Observer {
         final TitledBorder border = new TitledBorder("Next Piece");
         border.setTitleJustification(TitledBorder.CENTER);
         border.setTitlePosition(TitledBorder.TOP);
+
         setBorder(border);
-        initalizePanel();
+        initializePanel();
     }
 
     /**
      * Initializing the Panel.
      */
-    public void initalizePanel() {
+    public void initializePanel() {
         setBackground(Color.blue);
         setPreferredSize(SIZE);
     }
@@ -74,23 +84,18 @@ public class NextPiecePanel extends JPanel implements Observer {
     @Override
     protected void paintComponent(final Graphics theG) {
         super.paintComponent(theG);
+        final Color blue = Color.BLUE;
+        final Color pink = Color.PINK;
 
         if (myNextPiece != null) {
             for (Point p:myNextPiece.getPoints()) {
-                int x = (p.x() * BLOCK_SIZE) + ((PANEL_WIDTH / 2) - MOVE_X);
-                int y = ((BLOCK_SIZE * myNextPiece.getHeight()) - (BLOCK_SIZE * p.y())) + ((PANEL_HEIGHT / 2) - MOVE_Y);
-                Color color;
-                switch (myNextPiece.toString()) {
-                    case "I":
-                        color = Color.BLUE;
-                        break;
-                    case "O":
-                        color = Color.BLUE;
-                        break;
-                    default:
-                        color = Color.pink;
-                        break;
-                }
+                final int x = (p.x() * BLOCK_SIZE) + ((PANEL_WIDTH / 2) - MOVE_X);
+                final int y = ((BLOCK_SIZE * myNextPiece.getHeight()) - (BLOCK_SIZE * p.y())) + ((PANEL_HEIGHT / 2) - MOVE_Y);
+                final Color color = switch (myNextPiece.toString()) {
+                    case "I" -> blue;
+                    case "O" -> blue;
+                    default -> pink;
+                };
                 theG.setColor(color);
                 theG.fillRect(x, y, BLOCK_SIZE, BLOCK_SIZE);
                 theG.setColor(Color.WHITE);
@@ -103,6 +108,15 @@ public class NextPiecePanel extends JPanel implements Observer {
     public void update(final Observable theObject, final Object theArg) {
         if (theArg instanceof TetrisPiece) {
             myNextPiece = (TetrisPiece) theArg;
+        }
+    }
+
+    @Override
+    public void propertyChange(final PropertyChangeEvent theEvt) {
+        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvt.getPropertyName())) {
+            final TetrisPiece piece = (TetrisPiece) theEvt.getNewValue();
+
+
         }
     }
 }
