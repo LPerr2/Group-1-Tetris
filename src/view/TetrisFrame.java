@@ -47,6 +47,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     private JPanel myPanel;
 
     private static final GridFrame GRID_FRAME;
+
+    /**
+     * Title of the game JFrame
+     */
+    private static final String WINDOW_TITLE = "Tetris";
     /**
      * left key command to move tetris.
      */
@@ -112,12 +117,13 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final int height = 430;
         final Dimension preferredFrameSize = new Dimension(width, height);
 
-//        final Point loc = myBoard.getPieceLocation();
-//        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
-//                RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
+        /*final Point loc = myBoard.getPieceLocation();
+        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
+        RECTANGLE_WIDTH, RECTANGLE_HEIGHT); */
 
-        setTitle("Tetris");
-        setResizable(true);
+        setTitle(WINDOW_TITLE);
+        //Keep this set to false as our game doesn't implement resizability yet
+        setResizable(false);
         setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -167,10 +173,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     @Override
-    public void propertyChange(final PropertyChangeEvent theEvt) {
-        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvt.getPropertyName())) {
+    public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvent.getPropertyName())) {
 
-            final java.awt.Point location = (Point) theEvt.getNewValue();
+            final java.awt.Point location = (Point) theEvent.getNewValue();
 
 
             repaint();
