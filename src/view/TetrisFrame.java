@@ -89,13 +89,12 @@ call the appropriate method from in the Interface defined in Model Update
         setResizable(true);
         setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        //setLayout(null);
+        setLayout(null);
         //setSize(new Dimension(myBoard.getWidth() * width, myBoard.getHeight()) * height);
         //setJMenuBar(new MenuBar().getMyMenu());
         //setVisible(true);
 
     }
-
     /**
      * Main method to launch the TetrisFrame application.
      * @param theArgs command-line arguments (not used in this application)

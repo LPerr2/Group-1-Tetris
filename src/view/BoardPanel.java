@@ -2,7 +2,9 @@ package view;
 
 import model.Boardable;
 
-import java.awt.Color;
+import java.awt.*;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,7 +22,6 @@ import javax.swing.JPanel;
 public class BoardPanel extends JPanel {
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
-
     private final Boardable myBoard;
 
     /**
@@ -41,7 +42,7 @@ public class BoardPanel extends JPanel {
         this.setBackground(Color.WHITE);
         this.setBounds(setX, setY, width, height);
         final JLabel label = new JLabel("Board Area");
-        label.setForeground(Color.white);
+        label.setForeground(Color.black);
         this.add(label);
         setFocusable(true);
         requestFocus();
