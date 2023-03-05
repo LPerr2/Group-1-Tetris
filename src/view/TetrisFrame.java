@@ -47,6 +47,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     private JPanel myPanel;
 
     private static final GridFrame GRID_FRAME;
+
+    /**
+     * Title of the game JFrame
+     */
+    private static final String WINDOW_TITLE = "Tetris";
     /**
      * left key command to move tetris.
      */
@@ -107,17 +112,18 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     public TetrisFrame() {
-        // Avoid magic numbers
-//        final int width = 450;
-//        final int height = 425;
+        /* Avoid magic numbers
+        final int width = 450;
+        final int height = 425;*/
         final Dimension preferredFrameSize = new Dimension(455, 430);
 
-//        final Point loc = myBoard.getPieceLocation();
-//        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
-//                RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
+        /*final Point loc = myBoard.getPieceLocation();
+        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
+        RECTANGLE_WIDTH, RECTANGLE_HEIGHT); */
 
-        setTitle("Tetris");
-        setResizable(true);
+        setTitle(WINDOW_TITLE);
+        //Keep this set to false as our game doesn't implement resizability yet
+        setResizable(false);
         setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -167,10 +173,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
-        if (Board.PROPERTY_PIECE_LOCATION.equals(evt.getPropertyName())) {
+    public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvent.getPropertyName())) {
 
-            final java.awt.Point location = (Point) evt.getNewValue();
+            final java.awt.Point location = (Point) theEvent.getNewValue();
 
 //            myPiece.setFrame(location.x * RECTANGLE_WIDTH,
 //                    location.getY() * RECTANGLE_HEIGHT,

@@ -3,9 +3,12 @@ package view;
 import model.Boardable;
 
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
+import java.security.Key;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -19,7 +22,7 @@ import javax.swing.JPanel;
  *         Shuaib Ali
  * @version Winter 2023
  * */
-public class BoardPanel extends JPanel {
+public class BoardPanel extends JPanel implements KeyListener {
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
     private final Boardable myBoard;
@@ -32,6 +35,7 @@ public class BoardPanel extends JPanel {
     public BoardPanel(final Boardable theBoard) {
         super();
         myBoard = theBoard;
+        addKeyListener(this);
 
         // Avoid magic numbers
         final int setX = 10;
@@ -46,5 +50,27 @@ public class BoardPanel extends JPanel {
         this.add(label);
         setFocusable(true);
         requestFocus();
+    }
+
+    public void keyTyped(final KeyEvent theEvent) {
+        //moving left
+        if (theEvent.getKeyCode() == 'a') {
+            myBoard.left();
+        } else if (theEvent.getKeyChar() == 'd') {
+            myBoard.right();
+        }
+    }
+
+    public void keyPressed(final KeyEvent theEvent) {
+        //moving left
+        if (theEvent.getKeyCode() == 'a') {
+            myBoard.left();
+        } else if (theEvent.getKeyChar() == 'd') {
+            myBoard.right();
+        }
+    }
+
+    public void keyReleased(final KeyEvent theEvent) {
+
     }
 }
