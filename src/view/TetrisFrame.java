@@ -64,7 +64,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
      */
     private static final int TICK_DELAY = 700;
 
-    private JPanel myPanel;
     /** Pause Key. */
     private String myPauseKey = "p";
 
@@ -99,8 +98,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     public TetrisFrame() {
-
-        myBoard = new Board();
         // Avoid magic numbers
         final int width = 455;
         final int height = 430;
