@@ -11,6 +11,7 @@ import model.Point;
 import model.TetrisPiece;
 
 /**
+ *
  * This class represents the panel that displays the next Tetris piece to the user.
  * It extends the {@link javax.swing.JPanel} class.
  * @author Harman Singh
