@@ -108,9 +108,9 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
     public TetrisFrame() {
         // Avoid magic numbers
-//        final int width = 450;
-//        final int height = 425;
-        final Dimension preferredFrameSize = new Dimension(455, 430);
+        final int width = 455;
+        final int height = 430;
+        final Dimension preferredFrameSize = new Dimension(width, height);
 
 //        final Point loc = myBoard.getPieceLocation();
 //        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
@@ -142,7 +142,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         myFrame.requestFocus();
 //        myFrame.addKeyListener(new KeyControlListener());
 
-        Board myBoard = new Board();
+        final Board board = new Board();
 
 
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
@@ -155,10 +155,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         sideContainerBox.add(myNextPiecePanel);
         sideContainerBox.add(otherPanel);
 
-        myBoard.addObserver(myNextPiecePanel);
+        board.addObserver(myNextPiecePanel);
 
 
-        myBoard.newGame();
+        board.newGame();
 
         myFrame.setResizable(true);
         myFrame.pack();
@@ -167,15 +167,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
-        if (Board.PROPERTY_PIECE_LOCATION.equals(evt.getPropertyName())) {
+    public void propertyChange(final PropertyChangeEvent theEvt) {
+        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvt.getPropertyName())) {
 
-            final java.awt.Point location = (Point) evt.getNewValue();
+            final java.awt.Point location = (Point) theEvt.getNewValue();
 
-//            myPiece.setFrame(location.x * RECTANGLE_WIDTH,
-//                    location.getY() * RECTANGLE_HEIGHT,
-//                    RECTANGLE_WIDTH,
-//                    RECTANGLE_HEIGHT);
 
             repaint();
         }
