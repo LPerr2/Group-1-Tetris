@@ -44,39 +44,20 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /**
      * Panel for editing key.
      */
-    private JPanel myPanel;
+
+    /**
+     * Title of the game JFrame.
+     */
+    private static final String WINDOW_TITLE = "Tetris";
 
     private static final GridFrame GRID_FRAME;
 
     /**
-     * Title of the game JFrame
+     * Defines the delay between ticks in milliseconds.
      */
-    private static final String WINDOW_TITLE = "Tetris";
-    /**
-     * left key command to move tetris.
-     */
-    private String myLeft = "a";
-    /**
-     * right key command to move tetris.
-     */
-    private String myRight = "d";
-    /**
-     * up key command to rotate tetris.
-     */
-    private String myRotate = "w";
-    /**
-     * down key command to move tetris.
-     */
-    private String myDown = "s";
-    /**
-     * drop key command to move tetris.
-     */
-    private String myDrop = "";
+    private static final int TICK_DELAY = 700;
 
-    /**
-     * pause Key.
-     */
-    private String myPauseKey = "p";
+    private JPanel myPanel;
 
     /**
      * Text field width.
@@ -87,11 +68,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
      * ArrayList to store the key controls.
      */
 
-
     /**
      * Holds the String form of the piece location.
      */
     public final String PROPERTY_PIECE_LOCATION = "";
+
 
 //    private final RectangularShape myPiece;
 //    private final Boardable myBoard = null;
@@ -100,6 +81,12 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /**Window frame.*/
     private JFrame myFrame;
 
+    /**
+     * Timer for the game that ticks every 700ms.
+     */
+    private final Timer myTimer;
+
+    private final Board myBoard;
 
     /**
      * Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
@@ -116,6 +103,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final int width = 450;
         final int height = 425;*/
         final Dimension preferredFrameSize = new Dimension(455, 430);
+        myBoard = new Board();
 
         /*final Point loc = myBoard.getPieceLocation();
         myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
@@ -127,6 +115,12 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        myTimer = new Timer(TICK_DELAY, new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent theEvent) {
+                myBoard.step();
+            }
+        });
 
     }
 
@@ -148,7 +142,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         myFrame.requestFocus();
 //        myFrame.addKeyListener(new KeyControlListener());
 
-        Board myBoard = new Board();
+
 
 
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
