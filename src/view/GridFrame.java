@@ -31,9 +31,6 @@ public class GridFrame extends JPanel {
     /** The size of a block in pixels. */
     private static final int BLOCK_SIZE = 21;
 
-    /** A timer to update the board state. */
-    private final Timer myTimer;
-
     /** The 2D array of colors representing the blocks on the board. */
     private final Color[][] board = new Color[BOARD_WIDTH][BOARD_HEIGHT];
 
@@ -41,10 +38,8 @@ public class GridFrame extends JPanel {
     private final NextPiecePanel myNextPiecePanel = new NextPiecePanel();
 
     /** The shape to be displayed on the board. */
-    private final Color[][] shape = {{Color.blue, Color.blue, Color.blue}, {null, Color.blue, null}};
-
-    /** The x-coordinate of the shape. */
-    private final int myShapeX = 4;
+    private final Color[][] shape = {{Color.blue, Color.blue, Color.blue},
+                                     {null, Color.blue, null}};
 
     /** The y-coordinate of the shape. */
     private int myShapeY;
@@ -53,11 +48,13 @@ public class GridFrame extends JPanel {
      * Creates a new TetrisBoard instance.
      */
     public GridFrame() {
-        myTimer = new Timer(500, e -> {
+        final Timer timer;
+        final int delay = 500;
+        timer = new Timer(delay, e -> {
             myShapeY++;
             repaint();
         });
-        myTimer.start();
+        timer.start();
     }
 
     /**
@@ -68,7 +65,7 @@ public class GridFrame extends JPanel {
     @Override
     protected void paintComponent(final Graphics g) {
         super.paintComponent(g);
-
+        final int shapeX = 4;
 
         // Draw the background in red
         g.setColor(Color.ORANGE);
@@ -80,11 +77,12 @@ public class GridFrame extends JPanel {
                 if (shape[row][col] != null) {
                     g.setColor(shape[row][col]);
 
-                    g.fillRect(col * BLOCK_SIZE + myShapeX * BLOCK_SIZE, row * BLOCK_SIZE + myShapeY * BLOCK_SIZE,
+                    g.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE, row * BLOCK_SIZE
+                                      + myShapeY * BLOCK_SIZE,
                             BLOCK_SIZE, BLOCK_SIZE);
                     g.fillRoundRect(BLOCK_SIZE * col
                             , (myShapeY - col) * BLOCK_SIZE
-                            , BLOCK_SIZE, BLOCK_SIZE, myShapeX
+                            , BLOCK_SIZE, BLOCK_SIZE, shapeX
                             , myShapeY);
 
 
