@@ -48,12 +48,6 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
     /** Default dimension for the panel. */
     private static final Dimension SIZE = new Dimension(PANEL_WIDTH, PANEL_HEIGHT);
 
-    /** The width for the rectangle. */
-    private static final int RECTANGLE_WIDTH = 50;
-
-    /** The height for the rectangle. */
-    private static final int RECTANGLE_HEIGHT = 50;
-
     /** Object of TetrisPiece class. */
     private TetrisPiece myNextPiece;
 
@@ -93,10 +87,11 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
         if (myNextPiece != null) {
             for (Point p:myNextPiece.getPoints()) {
                 final int x = (p.x() * BLOCK_SIZE) + ((PANEL_WIDTH / 2) - MOVE_X);
-                final int y = ((BLOCK_SIZE * myNextPiece.getHeight()) - (BLOCK_SIZE * p.y())) + ((PANEL_HEIGHT / 2) - MOVE_Y);
+                final int y = ((BLOCK_SIZE * myNextPiece.getHeight()) - (BLOCK_SIZE * p.y()))
+                            + ((PANEL_HEIGHT / 2) - MOVE_Y);
                 final Color color = switch (myNextPiece.toString()) {
                     case "I" -> blue;
-                    case "O" -> blue;
+                    case "O" -> null;
                     default -> pink;
                 };
                 theG.setColor(color);

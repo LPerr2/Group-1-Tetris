@@ -1,22 +1,13 @@
 package view;
 
-import model.Board;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import java.awt.geom.Ellipse2D;
-import java.awt.geom.RectangularShape;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import java.util.ArrayList;
 import javax.swing.*;
-import javax.swing.text.AttributeSet;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.PlainDocument;
+import model.Board;
 
 /**
  * This class represents a JFrame that displays a Tetris game GUI demo.
@@ -33,44 +24,34 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
 
-    /** The width for the rectangle. */
-    private static final int RECTANGLE_WIDTH = 50;
-
-    /** The height for the rectangle. */
-    private static final int RECTANGLE_HEIGHT = 50;
-
-    /** The grid frame */
+    /** The grid frame. */
     private static final GridFrame GRID_FRAME;
+
+    /** The window title. */
     private static final String WINDOW_TITLE = "Tetris";
-    /** Left key command to move tetris. */
-
-    /** Panel for editing key. */
-    private JPanel myPanel;
-
-    /** Title of the game JFrame */
-    // do we need this?
-
-    private String myLeft = "a";
-    /** Right key command to move tetris. */
-    private String myRight = "d";
-    /** Up key command to rotate tetris. */
-    private String myRotate = "w";
-    /** Down key command to move tetris. */
-    private String myDown = "s";
-    /** Drop key command to move tetris. */
-    private String myDrop = "";
 
     /** Defines the delay between ticks in milliseconds. */
     private static final int TICK_DELAY = 700;
 
+    /** Panel for editing key. */
+    private JPanel myPanel;
+
+    /** Left key command to move tetris. */
+    private final String myLeft = "a";
+    /** Right key command to move tetris. */
+    private final String myRight = "d";
+    /** Up key command to rotate tetris. */
+    private final String myRotate = "w";
+    /** Down key command to move tetris. */
+    private final String myDown = "s";
+    /** Drop key command to move tetris. */
+    private final String myDrop = "";
+
     /** Pause Key. */
-    private String myPauseKey = "p";
+    private final String myPauseKey = "p";
 
     /** Text field width. */
     private final int myTextFieldWidth = 5;
-
-    /** ArrayList to store the key controls. */
-// Do we need this?
 
     /** Holds the String form of the piece location. */
     public final String PROPERTY_PIECE_LOCATION = "";
@@ -83,7 +64,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
      */
     private final Timer myTimer;
 
-    /** Reference to the primary model object (Board) */
+    /** Reference to the primary model object (Board). */
     private final Board myBoard = new Board();
 
     /**
@@ -103,8 +84,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final Dimension preferredFrameSize = new Dimension(width, height);
 
         /*final Point loc = myBoard.getPieceLocation();
-        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() * RECTANGLE_HEIGHT,
-        RECTANGLE_WIDTH, RECTANGLE_HEIGHT); */
+        myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() *
+        RECTANGLE_HEIGHT, RECTANGLE_WIDTH, RECTANGLE_HEIGHT); */
 
         setTitle(WINDOW_TITLE);
         //Keep this set to false as our game doesn't implement resizability yet
@@ -146,15 +127,13 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         myFrame.add(GRID_FRAME, BorderLayout.CENTER);
         myFrame.add(sideContainerBox, BorderLayout.EAST);
 
-        NextPiecePanel myNextPiecePanel = new NextPiecePanel();
-        OtherPanel otherPanel = new OtherPanel();
+        final NextPiecePanel nextPiecePanel = new NextPiecePanel();
+        final OtherPanel otherPanel = new OtherPanel();
 
-        sideContainerBox.add(myNextPiecePanel);
+        sideContainerBox.add(nextPiecePanel);
         sideContainerBox.add(otherPanel);
 
-        myBoard.addObserver(myNextPiecePanel);
-
-
+        myBoard.addObserver(nextPiecePanel);
 
         myBoard.newGame();
 

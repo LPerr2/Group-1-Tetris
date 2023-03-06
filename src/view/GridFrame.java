@@ -1,9 +1,9 @@
 package view;
 
+import java.awt.*;
+import java.io.Serial;
 import javax.swing.JPanel;
 import javax.swing.Timer;
-import java.awt.*;
-
 
 /**
  * This class represents a Grid Frame component.
@@ -18,8 +18,9 @@ import java.awt.*;
 
 public class GridFrame extends JPanel {
 
-    /** A timer to update the board state. */
-    private final Timer myTimer;
+    /** Default serial version UID. */
+    @Serial
+    private static final long serialVersionUID = -7631148695821694819L;
 
     /** The width of the board in blocks. */
     private static final int BOARD_WIDTH = 15;
@@ -30,19 +31,23 @@ public class GridFrame extends JPanel {
     /** The size of a block in pixels. */
     private static final int BLOCK_SIZE = 21;
 
+    /** A timer to update the board state. */
+    private final Timer myTimer;
+
     /** The 2D array of colors representing the blocks on the board. */
     private final Color[][] board = new Color[BOARD_WIDTH][BOARD_HEIGHT];
 
-    NextPiecePanel nextPiecePanel = new NextPiecePanel();
+    /** The next piece panel. */
+    private final NextPiecePanel myNextPiecePanel = new NextPiecePanel();
 
     /** The shape to be displayed on the board. */
     private final Color[][] shape = {{Color.blue, Color.blue, Color.blue}, {null, Color.blue, null}};
 
     /** The x-coordinate of the shape. */
-    private int myShapeX = 4;
+    private final int myShapeX = 4;
 
     /** The y-coordinate of the shape. */
-    private int myShapeY = 0;
+    private int myShapeY;
 
     /**
      * Creates a new TetrisBoard instance.

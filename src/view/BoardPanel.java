@@ -23,6 +23,8 @@ import javax.swing.JPanel;
  * @version Winter 2023
  * */
 public class BoardPanel extends JPanel implements KeyListener {
+
+    /** Default serial version UID. */
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
     private final Boardable myBoard;
