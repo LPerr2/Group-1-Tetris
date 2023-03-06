@@ -1,21 +1,24 @@
 /*
  * TCSS 305
- * 
+ *
  * An implementation of the classic game "Tetris".
  */
 
 package model;
 
+import java.awt.Dimension;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Observable;
 import model.wallkicks.WallKick;
+import view.NextPiecePanel;
 
 /**
- * Represents a Tetris board. Board objects communicate with clients via Observer pattern. 
- * <p>Clients can expect Board objects to call norifyObservers with four different 
+ * Represents a Tetris board. Board objects communicate with clients via Observer pattern.
+ * <p>Clients can expect Board objects to call norifyObservers with four different
  * data types:</p>
  * <dl>
  * <dt>{@code List<Block[]>}</dt>
@@ -29,15 +32,20 @@ import model.wallkicks.WallKick;
  * <dt>{@code Boolean}</dt>
  * <dd>When true, the game is over. </dd>
  * </dl>
- * 
+ *
  * @author Charles Bryan
  * @author Alan Fowler
  * @version 1.3
  */
-public class Board implements Boardable {
+public class Board extends Observable implements Boardable {
 
     // Class constants
-    
+
+    /**
+     * Holds the String form of the piece location.
+     */
+    public static final String PROPERTY_PIECE_LOCATION = "String doesn't matter.";
+
     /**
      * Default width of a Tetris game board.
      */
@@ -48,13 +56,13 @@ public class Board implements Boardable {
      */
     private static final int DEFAULT_HEIGHT = 20;
 
-    
+
     // Instance fields
 
     /**
      * Manages list of listeners and dispatches PropertyChangeEvents to them.
      */
-    private final PropertyChangeSupport myPCS = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport myPCS;
 
     /**
      * Width of the game board.
@@ -65,12 +73,17 @@ public class Board implements Boardable {
      * Height of the game board.
      */
     private final int myHeight;
-    
+
+    /**
+     * Dimension of the game board.
+     */
+    private Dimension myBoardDimension;
+
     /**
      * The frozen blocks on the board.
      */
     private final List<Block[]> myFrozenBlocks;
-    
+
     /**
      * The game over state.
      */
@@ -85,16 +98,22 @@ public class Board implements Boardable {
      * The current index in the non random piece sequence.
      */
     private int mySequenceIndex;
-    
+
     /**
      * Piece that is next to play.
      */
     private TetrisPiece myNextPiece;
-    
+
     /**
      * Piece that is currently movable.
      */
     private MovableTetrisPiece myCurrentPiece;
+
+    /**
+     * The location of the piece in the game board.
+     */
+
+    private Point myPieceLocation;
 
     /**
      * A flag to indicate when moving a piece down is part of a drop operation.
@@ -102,10 +121,8 @@ public class Board implements Boardable {
      * down movement in the drop.
      */
     private boolean myDrop;
-    
+
     // Constructors
-
-
 
     /**
      * Default Tetris board constructor.
@@ -117,24 +134,24 @@ public class Board implements Boardable {
 
     /**
      * Tetris board constructor for non-default sized boards.
-     * 
-     * @param theWidth Width of the Tetris game board.
+     *
+     * @param theWidth  Width of the Tetris game board.
      * @param theHeight Height of the Tetris game board.
      */
     public Board(final int theWidth, final int theHeight) {
         super();
         myWidth = theWidth;
         myHeight = theHeight;
-        myFrozenBlocks = new LinkedList<Block[]>();
-         
-        myNonRandomPieces = new ArrayList<TetrisPiece>();
+        myFrozenBlocks = new LinkedList<>();
+        myPCS = new PropertyChangeSupport(this);
+        myNonRandomPieces = new ArrayList<>();
         mySequenceIndex = 0;
-        
+
         /*  myNextPiece and myCurrentPiece
          *  are initialized by the newGame() method.
          */
     }
-    
+
 
     // public queries
 
@@ -146,6 +163,14 @@ public class Board implements Boardable {
     }
 
     /**
+     * Adds PropertyChangeListener with String.
+     */
+    public void addPropertyChangeListener(final String thePropertyName,
+                                          final PropertyChangeListener theListener) {
+        this.myPCS.addPropertyChangeListener(thePropertyName, theListener);
+    }
+
+    /**
      * Removes PropertyChangeListener.
      */
     public void removePropertyChangeListener(final PropertyChangeListener theListener) {
@@ -153,8 +178,42 @@ public class Board implements Boardable {
     }
 
     /**
+     * Removes PropertyChangeListener with String.
+     */
+    public void removePropertyChangeListener(final String thePropertyName,
+                                             final PropertyChangeListener theListener) {
+        this.myPCS.removePropertyChangeListener(thePropertyName, theListener);
+    }
+
+    /**
+     * Adds a new next piece panel to the game board.
+     *
+     * The new next piece panel is created using the NextPiecePanel class, and a
+     * property change listener is added to it. The property change listener listens
+     * for the "Add Next Piece" event, which is fired when a new piece is ready to be
+     * added to the game board. When the event is fired, the listener invokes the
+     * property change support object (myPCS) to notify the game board that a new
+     * piece is available.
+     */
+    public void addNextPiecePanel() {
+        final NextPiecePanel nextPiece = new NextPiecePanel();
+        nextPiece.addPropertyChangeListener("Add Next Piece",
+                                           (PropertyChangeListener) myPCS);
+    }
+
+    @Override
+    public Dimension getBoardDimensions() {
+        return new Dimension(myBoardDimension);
+    }
+
+    @Override
+    public Point getPieceLocation() {
+        return myPieceLocation;
+    }
+
+    /**
      * Get the width of the board.
-     * 
+     *
      * @return Width of the board.
      */
     @Override
@@ -164,7 +223,7 @@ public class Board implements Boardable {
 
     /**
      * Get the height of the board.
-     * 
+     *
      * @return Height of the board.
      */
     @Override
@@ -179,7 +238,7 @@ public class Board implements Boardable {
      */
     @Override
     public void newGame() {
-        
+
         mySequenceIndex = 0;
         myFrozenBlocks.clear();
         for (int h = 0; h < myHeight; h++) {
@@ -189,25 +248,27 @@ public class Board implements Boardable {
         myGameOver = false;
         myCurrentPiece = nextMovablePiece(true);
         myDrop = false;
-        
-        // TODO Publish Update!
+
+
+        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
+        setChanged();
+        notifyObservers(new BoardData().getBoardData());
     }
 
     /**
      * Sets a non random sequence of pieces to loop through.
-     * 
+     *
      * @param thePieces the List of non random TetrisPieces.
      */
     @Override
     public void setPieceSequence(final List<TetrisPiece> thePieces) {
-        myNonRandomPieces = new ArrayList<TetrisPiece>(thePieces);
+        myNonRandomPieces = new ArrayList<>(thePieces);
         mySequenceIndex = 0;
         myCurrentPiece = nextMovablePiece(true);
     }
-    
+
     /**
      * Advances the board by one 'step'.
-     * 
      * This could include
      * - moving the current piece down 1 line
      * - freezing the current piece if appropriate
@@ -222,8 +283,9 @@ public class Board implements Boardable {
          * to implement additional functionality
          */
         down();
+        notifyObservers();
     }
-    
+
     /**
      * Try to move the movable piece down.
      * Freeze the Piece in position if down tries to move into an illegal state.
@@ -238,8 +300,10 @@ public class Board implements Boardable {
             if (!myGameOver) {
                 myCurrentPiece = nextMovablePiece(false);
             }
-            // TODO Publish Update!
+            setChanged();
+            notifyObservers(new BoardData().getBoardData());
         }
+        notifyObservers();
     }
 
     /**
@@ -250,6 +314,7 @@ public class Board implements Boardable {
         if (myCurrentPiece != null) {
             move(myCurrentPiece.left());
         }
+        notifyObservers();
     }
 
     /**
@@ -260,6 +325,7 @@ public class Board implements Boardable {
         if (myCurrentPiece != null) {
             move(myCurrentPiece.right());
         }
+        notifyObservers();
     }
 
     /**
@@ -284,8 +350,9 @@ public class Board implements Boardable {
                 }
             }
         }
+        notifyObservers();
     }
-    
+
     /**
      * Try to rotate the movable piece in the counter-clockwise direction.
      */
@@ -297,8 +364,8 @@ public class Board implements Boardable {
             } else {
                 final MovableTetrisPiece ccwPiece = myCurrentPiece.rotateCCW();
                 final Point[] offsets = WallKick.getWallKicks(ccwPiece.getTetrisPiece(),
-                                                    myCurrentPiece.getRotation(),
-                                                    ccwPiece.getRotation());
+                        myCurrentPiece.getRotation(),
+                        ccwPiece.getRotation());
                 for (final Point p : offsets) {
                     final Point offsetLocation = ccwPiece.getPosition().transform(p);
                     final MovableTetrisPiece temp = ccwPiece.setPosition(offsetLocation);
@@ -308,6 +375,7 @@ public class Board implements Boardable {
                 }
             }
         }
+        notifyObservers();
     }
 
     /**
@@ -323,9 +391,11 @@ public class Board implements Boardable {
             myDrop = false;
             down();  // move down one more time to freeze in place
         }
+        notifyObservers();
     }
-    
-
+    public void notifyObservers() {
+        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, myCurrentPiece);
+    }
 
     @Override
     public String toString() {
@@ -351,27 +421,23 @@ public class Board implements Boardable {
             sb.append("|\n");
             if (i == this.myHeight) {
                 sb.append(' ');
-                for (int j = 0; j < this.myWidth; j++) {
-                    sb.append('-');
-                }
+                sb.append("-".repeat(this.myWidth));
                 sb.append('\n');
             }
         }
         sb.append('|');
-        for (int w = 0; w < myWidth; w++) {
-            sb.append('-');
-        }
+        sb.append("-".repeat(myWidth));
         sb.append('|');
         return sb.toString();
     }
 
-    
+
     // private helper methods
-    
+
     /**
      * Helper function to check if the current piece can be shifted to the
      * specified position.
-     * 
+     *
      * @param theMovedPiece the position to attempt to shift the current piece
      * @return True if the move succeeded
      */
@@ -381,25 +447,25 @@ public class Board implements Boardable {
             myCurrentPiece = theMovedPiece;
             result = true;
             if (!myDrop) {
-                // TODO Publish Update!
+                setChanged();
             }
+            notifyObservers(new BoardData().getBoardData());
         }
         return result;
     }
 
     /**
      * Helper function to test if the piece is in a legal state.
-     * 
      * Illegal states:
      * - points of the piece exceed the bounds of the board
      * - points of the piece collide with frozen blocks on the board
-     * 
+     *
      * @param thePiece MovableTetrisPiece to test.
      * @return Returns true if the piece is in a legal state; false otherwise
      */
     private boolean isPieceLegal(final MovableTetrisPiece thePiece) {
         boolean result = true;
-        
+
         for (final Point p : thePiece.getBoardPoints()) {
             if (p.x() < 0 || p.x() >= myWidth) {
                 result = false;
@@ -408,15 +474,14 @@ public class Board implements Boardable {
                 result = false;
             }
         }
-        return result && !collision(thePiece);      
+        return result && !collision(thePiece);
     }
 
     /**
      * Adds a movable Tetris piece into a list of board data.
-     * 
      * Allows a single data structure to represent the current piece
      * and the frozen blocks.
-     * 
+     *
      * @param theFrozenBlocks Board to set the piece on.
      * @param thePiece Piece to set on the board.
      */
@@ -442,7 +507,7 @@ public class Board implements Boardable {
             }
             if (complete) {
                 completeRows.add(myFrozenBlocks.indexOf(row));
-             // TODO Publish Update!
+                setChanged();
             }
         }
         // loop through list backwards removing items by index
@@ -454,14 +519,14 @@ public class Board implements Boardable {
             }
         }
     }
-    
+
     /**
      * Helper function to copy the board.
-     * 
+     *
      * @return A new copy of the board.
      */
     private List<Block[]> getBoard() {
-        final List<Block[]> board = new ArrayList<Block[]>();
+        final List<Block[]> board = new ArrayList<>();
         for (final Block[] row : myFrozenBlocks) {
             board.add(row.clone());
         }
@@ -470,19 +535,19 @@ public class Board implements Boardable {
 
     /**
      * Determines if a point is on the game board.
-     * 
+     *
      * @param theBoard Board to test.
      * @param thePoint Point to test.
      * @return True if the point is on the board otherwise false.
      */
     private boolean isPointOnBoard(final List<Block[]> theBoard, final Point thePoint) {
         return thePoint.x() >= 0 && thePoint.x() < myWidth && thePoint.y() >= 0
-               && thePoint.y() < theBoard.size();
+                && thePoint.y() < theBoard.size();
     }
 
     /**
      * Sets a block at a board point.
-     * 
+     *
      * @param theBoard Board to set the point on.
      * @param thePoint Board point.
      * @param theBlock Block to set at board point.
@@ -490,19 +555,20 @@ public class Board implements Boardable {
     private void setPoint(final List<Block[]> theBoard,
                           final Point thePoint,
                           final Block theBlock) {
-        
-        if (isPointOnBoard(theBoard, thePoint)) { 
+
+        if (isPointOnBoard(theBoard, thePoint)) {
             final Block[] row = theBoard.get(thePoint.y());
             row[thePoint.x()] = theBlock;
         } else if (!myGameOver) {
             myGameOver = true;
-            // TODO Publish Update!
+            setChanged();
+            notifyObservers(myGameOver);
         }
     }
 
     /**
      * Returns the block at a specific board point.
-     * 
+     *
      * @param thePoint the specific Point to check
      * @return the Block type at point or null if no block exists.
      */
@@ -517,7 +583,7 @@ public class Board implements Boardable {
     /**
      * Helper function to determine of a movable block has collided with set
      * blocks.
-     * 
+     *
      * @param theTest movable TetrisPiece to test for collision.
      * @return Returns true if any of the blocks has collided with a set board
      *         block.
@@ -534,34 +600,34 @@ public class Board implements Boardable {
 
     /**
      * Gets the next MovableTetrisPiece.
-     * 
+     *
      * @param theRestart Restart the non random cycle.
      * @return A new MovableTetrisPiece.
      */
     private MovableTetrisPiece nextMovablePiece(final boolean theRestart) {
-        
+
         if (myNextPiece == null || theRestart) {
             prepareNextMovablePiece();
         }
-        
+
         final TetrisPiece next = myNextPiece;
-        
+
         int startY = myHeight - 1;
         if (myNextPiece == TetrisPiece.I) {
-            startY--; 
+            startY--;
         }
-        
+
         prepareNextMovablePiece();
         return new MovableTetrisPiece(
-                       next,
-                       new Point((myWidth - myNextPiece.getWidth()) / 2, startY));
+                next,
+                new Point((myWidth - myNextPiece.getWidth()) / 2, startY));
     }
-    
+
     /**
      * Prepares the Next movable piece for preview.
      */
     private void prepareNextMovablePiece() {
-        
+
         final boolean share = myNextPiece != null;
         if (myNonRandomPieces == null || myNonRandomPieces.isEmpty()) {
             myNextPiece = TetrisPiece.getRandomPiece();
@@ -570,11 +636,20 @@ public class Board implements Boardable {
             myNextPiece = myNonRandomPieces.get(mySequenceIndex++);
         }
         if (share && !myGameOver) {
-            // TODO Publish Update!
-        }
-    }    
 
-    
+            setChanged();
+            notifyObservers(myNextPiece);
+        }
+    }
+
+    public void moveRight() {
+        
+    }
+
+    public void moveLeft() {
+    }
+
+
     // Inner classes
 
     /**
@@ -582,7 +657,7 @@ public class Board implements Boardable {
      * The board data includes the current piece and the frozen blocks.
      */
     protected final class BoardData {
-        
+
         /**
          * The board data to pass to observers.
          */
@@ -591,7 +666,7 @@ public class Board implements Boardable {
         /**
          * Constructor of the Board Data object.
          */
-        protected BoardData() {
+          protected BoardData() {
             myBoardData = getBoard();
             myBoardData.add(new Block[myWidth]);
             myBoardData.add(new Block[myWidth]);
@@ -604,18 +679,18 @@ public class Board implements Boardable {
 
         /**
          * Copy and return the board's data.
-         * 
+         *
          * @return Copy of the Board Data.
          */
         protected List<Block[]> getBoardData() {
-            final List<Block[]> board = new ArrayList<Block[]>();
+            final List<Block[]> board = new ArrayList<>();
             for (final Block[] row : myBoardData) {
                 board.add(row.clone());
             }
             return board;
         }
-        
+
     } // end inner class BoardData
 
-    
+
 }

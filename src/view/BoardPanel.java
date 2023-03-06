@@ -1,5 +1,6 @@
 package view;
 
+import model.Boardable;
 import java.awt.Color;
 import java.io.Serial;
 import javax.swing.JLabel;
@@ -15,7 +16,9 @@ import javax.swing.JPanel;
  *         Shuaib Ali
  * @version Winter 2023
  * */
-public class TetrisBoard extends JPanel {
+public class BoardPanel extends JPanel  {
+
+    /** Default serial version UID. */
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
 
@@ -24,17 +27,21 @@ public class TetrisBoard extends JPanel {
      * background color,
      * a specific size and position, and adds a "Board Area" label to it.
      */
-    public TetrisBoard() {
+    public BoardPanel(final Boardable theBoard) {
+        super();
+
         // Avoid magic numbers
         final int setX = 10;
         final int setY = 20;
         final int width = 300;
         final int height = 350;
 
-        this.setBackground(Color.red);
+        this.setBackground(Color.WHITE);
         this.setBounds(setX, setY, width, height);
         final JLabel label = new JLabel("Board Area");
-        label.setForeground(Color.white);
+        label.setForeground(Color.black);
         this.add(label);
+
     }
+
 }

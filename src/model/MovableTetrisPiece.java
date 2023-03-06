@@ -8,7 +8,6 @@ package model;
 
 /**
  * Represents a TetrisPiece with a position and a rotation.
- * 
  * A MovableTetrisPiece is immutable.
  * 
  * @author Charles Bryan
