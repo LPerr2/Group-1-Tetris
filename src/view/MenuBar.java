@@ -1,5 +1,7 @@
 package view;
 
+import model.Boardable;
+
 import java.io.Serial;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -29,7 +31,7 @@ public class MenuBar extends JPanel {
      * Adds action listeners to the New Game, About, and Exit options to show corresponding
      * messages or exit the program.
      */
-    public MenuBar() {
+    public MenuBar(final Boardable theBoard) {
         final JMenu fileMenu;
         fileMenu = new JMenu("File");
 
@@ -47,9 +49,13 @@ public class MenuBar extends JPanel {
         fileMenu.add(aboutItem);
         fileMenu.add(exitItem);
 
-        newGameItem.addActionListener(e -> JOptionPane.showMessageDialog(
+        /*newGameItem.addActionListener(e -> JOptionPane.showMessageDialog(
                 MenuBar.this, "New Game Started.",
-                newGame, JOptionPane.INFORMATION_MESSAGE));
+                newGame, JOptionPane.INFORMATION_MESSAGE));*/
+        newGameItem.addActionListener(e -> {
+            theBoard.newGame();
+            JOptionPane.showMessageDialog(this, newGame, newGame, JOptionPane.INFORMATION_MESSAGE);
+        });
 
         aboutItem.addActionListener(e -> JOptionPane.showMessageDialog(
                 MenuBar.this,

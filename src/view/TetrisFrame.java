@@ -86,8 +86,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         frame.setFocusable(true);
         frame.requestFocus();
             //Keep this set to false as our game doesn't implement resizability yet
-        setResizable(false);
-        setTitle(WINDOW_TITLE);
+        frame.setResizable(false);
+        frame.setTitle(WINDOW_TITLE);
+
+        //Adding menubar
+        frame.setJMenuBar(new MenuBar(myBoard).getMyMenu());
 
         //Creating a container that holds the side UI elements
         // and placing it and the grid panel into the frame.
