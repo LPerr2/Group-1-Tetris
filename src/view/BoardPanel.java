@@ -1,5 +1,6 @@
 package view;
 
+import model.Board;
 import model.Boardable;
 
 import java.awt.Color;
@@ -19,12 +20,12 @@ import javax.swing.JPanel;
  *         Shuaib Ali
  * @version Winter 2023
  * */
-public class BoardPanel extends JPanel implements KeyListener {
+public class BoardPanel extends JPanel  {
 
     /** Default serial version UID. */
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
-    private final Boardable myBoard;
+
 
     /**
      * Constructor for the TetrisBoard class that sets up the panel with a red
@@ -33,8 +34,8 @@ public class BoardPanel extends JPanel implements KeyListener {
      */
     public BoardPanel(final Boardable theBoard) {
         super();
-        myBoard = theBoard;
-        addKeyListener(this);
+
+
 
         // Avoid magic numbers
         final int setX = 10;
@@ -42,34 +43,17 @@ public class BoardPanel extends JPanel implements KeyListener {
         final int width = 300;
         final int height = 350;
 
+
+
         this.setBackground(Color.WHITE);
         this.setBounds(setX, setY, width, height);
         final JLabel label = new JLabel("Board Area");
         label.setForeground(Color.black);
         this.add(label);
-        setFocusable(true);
-        requestFocus();
-    }
-
-    public void keyTyped(final KeyEvent theEvent) {
-        //moving left
-        if (theEvent.getKeyCode() == 'a') {
-            myBoard.left();
-        } else if (theEvent.getKeyChar() == 'd') {
-            myBoard.right();
-        }
-    }
-
-    public void keyPressed(final KeyEvent theEvent) {
-        //moving left
-        if (theEvent.getKeyCode() == 'a') {
-            myBoard.left();
-        } else if (theEvent.getKeyChar() == 'd') {
-            myBoard.right();
-        }
-    }
-
-    public void keyReleased(final KeyEvent theEvent) {
 
     }
+
+
+
+
 }

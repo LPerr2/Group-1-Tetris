@@ -29,18 +29,21 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
 
-    /** The grid frame. */
-    private static final GridFrame GRID_FRAME;
+    /** The width for the rectangle. */
+    private static final int RECTANGLE_WIDTH = 50;
 
-    /** The window title. */
-    private static final String WINDOW_TITLE = "Tetris";
-
-    /** Defines the delay between ticks in milliseconds. */
-    private static final int TICK_DELAY = 700;
-
+    /** The height for the rectangle. */
+    private static final int RECTANGLE_HEIGHT = 50;
     /** Panel for editing key. */
     private JPanel myPanel;
 
+    /** The grid frame */
+    private final GridFrame myGridFrame;
+
+    /**
+     * Title of the game JFrame
+     */
+    private static final String WINDOW_TITLE = "Tetris";
     /** Left key command to move tetris. */
     private final String myLeft = "a";
     /** Right key command to move tetris. */
@@ -50,7 +53,12 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /** Down key command to move tetris. */
     private final String myDown = "s";
     /** Drop key command to move tetris. */
-    private final String myDrop = "";
+    private String myDrop = "";
+
+    /**
+     * Defines the delay between ticks in milliseconds.
+     */
+    private static final int TICK_DELAY = 700;
 
     /** Pause Key. */
     private final String myPauseKey = "p";
@@ -58,24 +66,31 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /** Text field width. */
     private final int myTextFieldWidth = 5;
 
+    /** Holds the String form of the piece location. */
+    public final String PROPERTY_PIECE_LOCATION = "";
+
+    /** Window frame. */
+    private JFrame myFrame;
+
+    /**
+     * Timer for the game that ticks every 700ms.
+     */
+    //private final Timer myTimer;
+
     /** Reference to the primary model object (Board). */
     private final Board myBoard = new Board();
-
+    
     /*
-      Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
-      adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
-      information panels. Also sets up the menu bar.
+    Made Grid Frame non-static because I did not see a reason that it should be.
      */
-    static {
-        GRID_FRAME = new GridFrame();
-
-    }
 
     public TetrisFrame() {
         // Avoid magic numbers
         final int width = 455;
         final int height = 430;
         final Dimension preferredFrameSize = new Dimension(width, height);
+
+        myGridFrame = new GridFrame(new Board());
 
         /*final Point loc = myBoard.getPieceLocation();
         myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() *
@@ -87,7 +102,14 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        new Timer(TICK_DELAY, theEvent -> myBoard.step());
+
+
+/*        myTimer = new Timer(TICK_DELAY, new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent theEvent) {
+                myBoard.step();
+            }
+        });*/
 
     }
 
@@ -102,14 +124,19 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     public void createAndShowGUI() {
-        final TetrisFrame frame = new TetrisFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setFocusable(true);
-        frame.requestFocus();
+//        myKeyController = new KeyControl(myBoard);
+        TetrisFrame myFrame = new TetrisFrame();
+        myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        myFrame.setFocusable(true);
+        myFrame.requestFocus();
+//        myFrame.addKeyListener(new KeyControlListener());
+
+
+
 
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
-        frame.add(GRID_FRAME, BorderLayout.CENTER);
-        frame.add(sideContainerBox, BorderLayout.EAST);
+        myFrame.add(myGridFrame, BorderLayout.CENTER);
+        myFrame.add(sideContainerBox, BorderLayout.EAST);
 
         final NextPiecePanel nextPiecePanel = new NextPiecePanel();
         final OtherPanel otherPanel = new OtherPanel();
@@ -121,9 +148,9 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         myBoard.newGame();
 
-        frame.setResizable(true);
-        frame.pack();
-        frame.setVisible(true);
+        myFrame.setResizable(true);
+        myFrame.pack();
+        myFrame.setVisible(true);
 
     }
 
