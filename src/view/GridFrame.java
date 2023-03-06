@@ -1,9 +1,16 @@
 package view;
 
+import model.Board;
+import model.Boardable;
+import model.Point;
+
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.Serial;
-
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -135,6 +142,8 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
 
         }
     }
+
+
     static class ControlKeyListener extends KeyAdapter {
         /**
          * Called when a key is pressed by the user.
