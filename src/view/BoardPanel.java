@@ -2,13 +2,10 @@ package view;
 
 import model.Boardable;
 
-import java.awt.*;
+import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import java.security.Key;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 

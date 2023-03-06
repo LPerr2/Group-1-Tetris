@@ -1,7 +1,6 @@
 package model;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.Dimension;
 import java.util.List;
 
 /**

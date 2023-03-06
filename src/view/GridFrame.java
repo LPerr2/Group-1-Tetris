@@ -1,6 +1,7 @@
 package view;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics;
 import java.io.Serial;
 import javax.swing.JPanel;
 import javax.swing.Timer;

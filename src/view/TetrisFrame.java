@@ -1,12 +1,17 @@
 package view;
 
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Point;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import javax.swing.*;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import model.Board;
 
 /**
@@ -53,24 +58,13 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /** Text field width. */
     private final int myTextFieldWidth = 5;
 
-    /** Holds the String form of the piece location. */
-    public final String PROPERTY_PIECE_LOCATION = "";
-
-    /** Window frame. */
-    private JFrame myFrame;
-
-    /**
-     * Timer for the game that ticks every 700ms.
-     */
-    private final Timer myTimer;
-
     /** Reference to the primary model object (Board). */
     private final Board myBoard = new Board();
 
-    /**
-     * Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
-     * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
-     * information panels. Also sets up the menu bar.
+    /*
+      Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
+      adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
+      information panels. Also sets up the menu bar.
      */
     static {
         GRID_FRAME = new GridFrame();
@@ -93,12 +87,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         setPreferredSize(preferredFrameSize);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        myTimer = new Timer(TICK_DELAY, new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent theEvent) {
-                myBoard.step();
-            }
-        });
+        new Timer(TICK_DELAY, theEvent -> myBoard.step());
 
     }
 
@@ -113,19 +102,14 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     public void createAndShowGUI() {
-//        myKeyController = new KeyControl(myBoard);
-        TetrisFrame myFrame = new TetrisFrame();
-        myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        myFrame.setFocusable(true);
-        myFrame.requestFocus();
-//        myFrame.addKeyListener(new KeyControlListener());
-
-
-
+        final TetrisFrame frame = new TetrisFrame();
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setFocusable(true);
+        frame.requestFocus();
 
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
-        myFrame.add(GRID_FRAME, BorderLayout.CENTER);
-        myFrame.add(sideContainerBox, BorderLayout.EAST);
+        frame.add(GRID_FRAME, BorderLayout.CENTER);
+        frame.add(sideContainerBox, BorderLayout.EAST);
 
         final NextPiecePanel nextPiecePanel = new NextPiecePanel();
         final OtherPanel otherPanel = new OtherPanel();
@@ -137,9 +121,9 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         myBoard.newGame();
 
-        myFrame.setResizable(true);
-        myFrame.pack();
-        myFrame.setVisible(true);
+        frame.setResizable(true);
+        frame.pack();
+        frame.setVisible(true);
 
     }
 
