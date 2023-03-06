@@ -38,17 +38,18 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
     /** The height for the rectangle. */
     private static final int RECTANGLE_HEIGHT = 50;
-    /** Panel for editing key. */
-    private JPanel myPanel;
 
     /** The grid frame */
     private static final GridFrame GRID_FRAME;
-
-    /**
-     * Title of the game JFrame
-     */
     private static final String WINDOW_TITLE = "Tetris";
     /** Left key command to move tetris. */
+
+    /** Panel for editing key. */
+    private JPanel myPanel;
+
+    /** Title of the game JFrame */
+    // do we need this?
+
     private String myLeft = "a";
     /** Right key command to move tetris. */
     private String myRight = "d";
@@ -59,9 +60,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /** Drop key command to move tetris. */
     private String myDrop = "";
 
-    /**
-     * Defines the delay between ticks in milliseconds.
-     */
+    /** Defines the delay between ticks in milliseconds. */
     private static final int TICK_DELAY = 700;
 
     /** Pause Key. */

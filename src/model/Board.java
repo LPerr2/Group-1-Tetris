@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Observable;
 
 import model.wallkicks.WallKick;
+import view.NextPiecePanel;
 
 import javax.swing.*;
 
@@ -39,7 +40,7 @@ import javax.swing.*;
  * @author Alan Fowler
  * @version 1.3
  */
-public class Board extends Observable implements  Boardable {
+public class Board extends Observable implements Boardable {
 
     // Class constants
 
@@ -151,10 +152,6 @@ public class Board extends Observable implements  Boardable {
     }
 
 
-
-
-
-
     // public queries
 
     /**
@@ -185,6 +182,12 @@ public class Board extends Observable implements  Boardable {
     public void removePropertyChangeListener(final String thePropertyName,
                                              final PropertyChangeListener theListener) {
         this.myPCS.removePropertyChangeListener(thePropertyName, theListener);
+    }
+
+    public void addNextPiecePanel() {
+        NextPiecePanel nextPiece = new NextPiecePanel();
+        nextPiece.addPropertyChangeListener("Add Next Piece",
+                                           (PropertyChangeListener) myPCS);
     }
 
     @Override
@@ -270,6 +273,7 @@ public class Board extends Observable implements  Boardable {
          * to implement additional functionality
          */
         down();
+        notifyObservers();
     }
 
     /**

@@ -59,7 +59,6 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
 
     /**
      * Constructor to initialize the panel.
-     *
      */
     public NextPiecePanel() {
         super();
@@ -70,6 +69,10 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
 
         setBorder(border);
         initializePanel();
+    }
+
+    public TetrisPiece getNextPiece() {
+        return myNextPiece;
     }
 
     /**
@@ -119,4 +122,13 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
 
         }
     }
+
+    /**
+     * Adds the instantiated object of this class to the list of PropertyChangeListeners
+     * in the Board object.
+     */
+    public void pclUpdate() {
+
+    }
+
 }
