@@ -1,9 +1,18 @@
 package view;
 
-import java.awt.*;
-import java.io.Serial;
+import model.Board;
+import model.Boardable;
+
 import javax.swing.JPanel;
 import javax.swing.Timer;
+import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.io.Serial;
+
 
 /**
  * This class represents a Grid Frame component.
@@ -16,11 +25,12 @@ import javax.swing.Timer;
  * @version Winter 2023
  *  */
 
-public class GridFrame extends JPanel {
+public class GridFrame extends JPanel implements PropertyChangeListener {
 
-    /** Default serial version UID. */
     @Serial
-    private static final long serialVersionUID = -7631148695821694819L;
+    private static final long serialVersionUID = 1006560831443256905L;
+    /** A timer to update the board state. */
+    private final Timer myTimer;
 
     /** The width of the board in blocks. */
     private static final int BOARD_WIDTH = 15;
@@ -31,8 +41,8 @@ public class GridFrame extends JPanel {
     /** The size of a block in pixels. */
     private static final int BLOCK_SIZE = 21;
 
-    /** A timer to update the board state. */
-    private final Timer myTimer;
+    /** The Tetris Board*/
+    private final Boardable myBoard;
 
     /** The 2D array of colors representing the blocks on the board. */
     private final Color[][] board = new Color[BOARD_WIDTH][BOARD_HEIGHT];
@@ -52,12 +62,22 @@ public class GridFrame extends JPanel {
     /**
      * Creates a new TetrisBoard instance.
      */
-    public GridFrame() {
+    public GridFrame(final Boardable theBoard) {
+        super();
+        myBoard = theBoard;
+
+
+        //Adding the key listener to the Panel.
+        addKeyListener(new ControlKeyListener());
+
         myTimer = new Timer(500, e -> {
             myShapeY++;
             repaint();
         });
         myTimer.start();
+        System.out.println("End of GridFrame().");
+        setFocusable(true);
+        requestFocus();
     }
 
     /**
@@ -111,6 +131,34 @@ public class GridFrame extends JPanel {
             }
         }
 
+    }
+
+
+
+    @Override
+    public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvent.getPropertyName())) {
+            final Point location = (Point) theEvent.getNewValue();
+
+        }
+    }
+    static class ControlKeyListener extends KeyAdapter {
+        /**
+         * Called when a key is pressed by the user.
+         * @param theEvent the event to be processed
+         */
+        @Override
+        public void keyPressed(final KeyEvent theEvent) {
+            //moving left
+            if (theEvent.getKeyCode() == KeyEvent.VK_A) {
+                System.out.println("left");
+                //myBoard.left();
+            } else if (theEvent.getKeyChar() == KeyEvent.VK_D) {
+                //myBoard.right();
+                System.out.println("right");
+            }
+
+        }
     }
 
 }
