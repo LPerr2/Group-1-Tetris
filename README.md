@@ -22,4 +22,5 @@
 ### Sprint 2 Meetings
 - [Google Doc](https://docs.google.com/document/d/16NREt5LWMhcEL5HpXvNqx7SKrTr3ErAcrU4EaTbGQws/edit)
 ### Sprint 2 Comments
-- TBD
+- There is warning wherever Observable is used saying that it is deprecated. We were not sure what to do with this warning so we left it alone.
+- We did not have time to fully implement PropertyChangeListener. We will need to work this part out before the next submission.
