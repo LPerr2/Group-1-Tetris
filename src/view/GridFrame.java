@@ -92,13 +92,12 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         theGraphics.fillRect(0, 0, getWidth(), getHeight());
 
         // Draw the shape
-        for (int row = 0; row < myShape.length; row++) {
-            for (int col = 0; col < myShape[0].length; col++) {
-                if (myShape[row][col] != null) {
-                    theGraphics.setColor(myShape[row][col]);
+        for (int row = 0; row < shape.length; row++) {
+            for (int col = 0; col < shape[0].length; col++) {
+                if (shape[row][col] != null) {
+                    theGraphics.setColor(shape[row][col]);
 
-                    theGraphics.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE,
-                               row * BLOCK_SIZE
+                    theGraphics.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE, row * BLOCK_SIZE
                                       + myShapeY * BLOCK_SIZE,
                             BLOCK_SIZE, BLOCK_SIZE);
                     theGraphics.fillRoundRect(BLOCK_SIZE * col
@@ -114,20 +113,17 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         // Draw the gridlines in white
         theGraphics.setColor(Color.WHITE);
         for (int row = 0; row < BOARD_HEIGHT; row++) {
-            theGraphics.drawLine(0, BLOCK_SIZE * row, BLOCK_SIZE * BOARD_WIDTH,
-                    BLOCK_SIZE * row);
+            theGraphics.drawLine(0, BLOCK_SIZE * row, BLOCK_SIZE * BOARD_WIDTH, BLOCK_SIZE * row);
         }
         for (int col = 0; col < BOARD_WIDTH; col++) {
-            theGraphics.drawLine(col * BLOCK_SIZE, 0, col * BLOCK_SIZE,
-                    BLOCK_SIZE * BOARD_HEIGHT);
+            theGraphics.drawLine(col * BLOCK_SIZE, 0, col * BLOCK_SIZE, BLOCK_SIZE * BOARD_HEIGHT);
         }
         // Draw the blocks on the board
         for (int row = 0; row < BOARD_HEIGHT; row++) {
             for (int col = 0; col < BOARD_WIDTH; col++) {
                 if (board[col][row] != null) {
                     theGraphics.setColor(board[col][row]);
-                    theGraphics.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE, BLOCK_SIZE,
-                                                  BLOCK_SIZE);
+                    theGraphics.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
 
                 }
             }
@@ -143,10 +139,6 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
             final Point location = (Point) theEvent.getNewValue();
 
         }
-    }
-
-    public Boardable getMyBoard() {
-        return myBoard;
     }
 
 

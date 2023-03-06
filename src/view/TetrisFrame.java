@@ -9,7 +9,6 @@ import java.io.Serial;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import model.Board;
 
@@ -24,71 +23,49 @@ import model.Board;
  */
 public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
+
+    /** The default width of the Frame. */
+    private static final int DEFAULT_WIDTH = 455;
+
+    /** The default width of the Frame. */
+    private static final int DEFAULT_HEIGHT = 430;
+
     /** Default serial version UID. */
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
 
-    /** The width for the rectangle. */
-    private static final int RECTANGLE_WIDTH = 50;
-
-    /** The height for the rectangle. */
-    private static final int RECTANGLE_HEIGHT = 50;
-
     /** Title of the game JFrame. */
     private static final String WINDOW_TITLE = "Tetris";
 
-    /** Holds the String form of the piece location. */
-    public final String PROPERTY_PIECE_LOCATION = "";
-
-    /** Panel for editing key. */
-    private JPanel myPanel;
 
     /** The grid frame. */
     private final GridFrame myGridFrame;
 
-    /** Pause Key. */
-    private final String myPauseKey = "p";
-
-    /** Text field width. */
-    private final int myTextFieldWidth = 5;
-
-    /** Window frame. */
-    private JFrame myFrame;
 
     /** Reference to the primary model object (Board). */
     private final Board myBoard = new Board();
-    
+
+    /**
+     * Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
+     * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
+     * information panels. Also sets up the menu bar.
+     */
+
     /*
     Made Grid Frame non-static because I did not see a reason that it should be.
      */
 
     public TetrisFrame() {
-        // Avoid magic numbers
-        final int width = 455;
-        final int height = 430;
-        final Dimension preferredFrameSize = new Dimension(width, height);
 
+        super();
+        final Dimension preferredFrameSize = new Dimension(DEFAULT_WIDTH, DEFAULT_HEIGHT);
         myGridFrame = new GridFrame(new Board());
+        setPreferredSize(preferredFrameSize);
 
+        //Do we need to keep this?
         /*final Point loc = myBoard.getPieceLocation();
         myPiece = new Ellipse2D.Double(loc.getX() * RECTANGLE_WIDTH, loc.getY() *
         RECTANGLE_HEIGHT, RECTANGLE_WIDTH, RECTANGLE_HEIGHT); */
-
-        setTitle(WINDOW_TITLE);
-        //Keep this set to false as our game doesn't implement resizability yet
-        setResizable(false);
-        setPreferredSize(preferredFrameSize);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-
-
-/*        myTimer = new Timer(TICK_DELAY, new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent theEvent) {
-                myBoard.step();
-            }
-        });*/
-
     }
 
     /**
@@ -102,29 +79,34 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     }
 
     public void createAndShowGUI() {
-        TetrisFrame myFrame = new TetrisFrame();
-        myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        myFrame.setFocusable(true);
-        myFrame.requestFocus();
 
+        //Defining parameters of the JFrame object such as close behavior, focusable, etc.
+        final TetrisFrame frame = new TetrisFrame();
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setFocusable(true);
+        frame.requestFocus();
+            //Keep this set to false as our game doesn't implement resizability yet
+        setResizable(false);
+        setTitle(WINDOW_TITLE);
+
+        //Creating a container that holds the side UI elements
+        // and placing it and the grid panel into the frame.
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
-        myFrame.add(myGridFrame, BorderLayout.CENTER);
-        myFrame.add(sideContainerBox, BorderLayout.EAST);
-
         final NextPiecePanel nextPiecePanel = new NextPiecePanel();
         final OtherPanel otherPanel = new OtherPanel();
 
+        frame.add(myGridFrame, BorderLayout.CENTER);
+        frame.add(sideContainerBox, BorderLayout.EAST);
         sideContainerBox.add(nextPiecePanel);
         sideContainerBox.add(otherPanel);
 
+        //Adding Observer
         myBoard.addObserver(nextPiecePanel);
 
+        //Starting a new game and displaying the GUI
         myBoard.newGame();
-
-        myFrame.setResizable(true);
-        myFrame.pack();
-        myFrame.setVisible(true);
-
+        frame.pack();
+        frame.setVisible(true);
     }
 
     @Override
