@@ -1,11 +1,9 @@
 package view;
-
-import model.Boardable;
 import java.awt.Color;
 import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
+import model.Boardable;
 /**
  * This class represents a JPanel that displays a "Board Area" label and has a red
  * background color.

@@ -114,7 +114,6 @@ public class Board extends Observable implements Boardable {
     /**
      * The location of the piece in the game board.
      */
-
     private Point myPieceLocation;
 
     /**
