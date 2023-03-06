@@ -109,6 +109,10 @@ public class Board extends Observable implements Boardable {
      */
     private MovableTetrisPiece myCurrentPiece;
 
+    /**
+     * The location of the piece in the game board.
+     */
+
     private Point myPieceLocation;
 
     /**
@@ -138,9 +142,9 @@ public class Board extends Observable implements Boardable {
         super();
         myWidth = theWidth;
         myHeight = theHeight;
-        myFrozenBlocks = new LinkedList<Block[]>();
+        myFrozenBlocks = new LinkedList<>();
         myPCS = new PropertyChangeSupport(this);
-        myNonRandomPieces = new ArrayList<TetrisPiece>();
+        myNonRandomPieces = new ArrayList<>();
         mySequenceIndex = 0;
 
         /*  myNextPiece and myCurrentPiece
@@ -181,8 +185,18 @@ public class Board extends Observable implements Boardable {
         this.myPCS.removePropertyChangeListener(thePropertyName, theListener);
     }
 
+    /**
+     * Adds a new next piece panel to the game board.
+     *
+     * The new next piece panel is created using the NextPiecePanel class, and a
+     * property change listener is added to it. The property change listener listens
+     * for the "Add Next Piece" event, which is fired when a new piece is ready to be
+     * added to the game board. When the event is fired, the listener invokes the
+     * property change support object (myPCS) to notify the game board that a new
+     * piece is available.
+     */
     public void addNextPiecePanel() {
-        NextPiecePanel nextPiece = new NextPiecePanel();
+        final NextPiecePanel nextPiece = new NextPiecePanel();
         nextPiece.addPropertyChangeListener("Add Next Piece",
                                            (PropertyChangeListener) myPCS);
     }
@@ -248,7 +262,7 @@ public class Board extends Observable implements Boardable {
      */
     @Override
     public void setPieceSequence(final List<TetrisPiece> thePieces) {
-        myNonRandomPieces = new ArrayList<TetrisPiece>(thePieces);
+        myNonRandomPieces = new ArrayList<>(thePieces);
         mySequenceIndex = 0;
         myCurrentPiece = nextMovablePiece(true);
     }
@@ -407,16 +421,12 @@ public class Board extends Observable implements Boardable {
             sb.append("|\n");
             if (i == this.myHeight) {
                 sb.append(' ');
-                for (int j = 0; j < this.myWidth; j++) {
-                    sb.append('-');
-                }
+                sb.append("-".repeat(this.myWidth));
                 sb.append('\n');
             }
         }
         sb.append('|');
-        for (int w = 0; w < myWidth; w++) {
-            sb.append('-');
-        }
+        sb.append("-".repeat(myWidth));
         sb.append('|');
         return sb.toString();
     }
@@ -516,7 +526,7 @@ public class Board extends Observable implements Boardable {
      * @return A new copy of the board.
      */
     private List<Block[]> getBoard() {
-        final List<Block[]> board = new ArrayList<Block[]>();
+        final List<Block[]> board = new ArrayList<>();
         for (final Block[] row : myFrozenBlocks) {
             board.add(row.clone());
         }
@@ -632,6 +642,13 @@ public class Board extends Observable implements Boardable {
         }
     }
 
+    public void moveRight() {
+        
+    }
+
+    public void moveLeft() {
+    }
+
 
     // Inner classes
 
@@ -649,7 +666,7 @@ public class Board extends Observable implements Boardable {
         /**
          * Constructor of the Board Data object.
          */
-        protected BoardData() {
+          protected BoardData() {
             myBoardData = getBoard();
             myBoardData.add(new Block[myWidth]);
             myBoardData.add(new Block[myWidth]);
@@ -666,7 +683,7 @@ public class Board extends Observable implements Boardable {
          * @return Copy of the Board Data.
          */
         protected List<Block[]> getBoardData() {
-            final List<Block[]> board = new ArrayList<Block[]>();
+            final List<Block[]> board = new ArrayList<>();
             for (final Block[] row : myBoardData) {
                 board.add(row.clone());
             }

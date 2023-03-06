@@ -11,6 +11,9 @@ import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import model.Board;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
 
 /**
  * This class represents a JFrame that displays a Tetris game GUI demo.
@@ -106,6 +109,24 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         frame.pack();
         frame.setVisible(true);
+
+        // Adding KeyListener
+        frame.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(final KeyEvent e) {
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT -> myBoard.moveLeft();
+                    case KeyEvent.VK_RIGHT -> myBoard.moveRight();
+                    default -> {
+                    }
+                    // Do nothing
+                }
+            }
+        });
+        frame.setFocusable(true);
+        frame.requestFocus();
+
+
     }
 
     @Override

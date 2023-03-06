@@ -56,7 +56,7 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         super();
 
         //Adding the key listener to the Panel.
-        addKeyListener(new ControlKeyListener());
+//        addKeyListener(new ControlKeyListener());
 
         // A timer to update the board state.
         final int delay = 500;
@@ -81,7 +81,7 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         final int shapeX = 4;
 
         // Draw the background in red
-        theGraphics.setColor(Color.ORANGE);
+        theGraphics.setColor(Color.orange);
         theGraphics.fillRect(0, 0, getWidth(), getHeight());
 
         // Draw the shape
@@ -127,7 +127,6 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         }
 
     }
-
 
 
     @Override
