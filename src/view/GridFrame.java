@@ -51,10 +51,8 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
     private final NextPiecePanel myNextPiecePanel = new NextPiecePanel();
 
     /** The shape to be displayed on the board. */
-    private final Color[][] shape = {{Color.blue, Color.blue, Color.blue}, {null, Color.blue, null}};
-
-    /** The x-coordinate of the shape. */
-    private final int myShapeX = 4;
+    private final Color[][] shape = {{Color.blue, Color.blue, Color.blue},
+                                     {null, Color.blue, null}};
 
     /** The y-coordinate of the shape. */
     private int myShapeY;
@@ -88,7 +86,7 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
     @Override
     protected void paintComponent(final Graphics g) {
         super.paintComponent(g);
-
+        final int shapeX = 4;
 
         // Draw the background in red
         g.setColor(Color.ORANGE);
@@ -100,11 +98,12 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
                 if (shape[row][col] != null) {
                     g.setColor(shape[row][col]);
 
-                    g.fillRect(col * BLOCK_SIZE + myShapeX * BLOCK_SIZE, row * BLOCK_SIZE + myShapeY * BLOCK_SIZE,
+                    g.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE, row * BLOCK_SIZE
+                                      + myShapeY * BLOCK_SIZE,
                             BLOCK_SIZE, BLOCK_SIZE);
                     g.fillRoundRect(BLOCK_SIZE * col
                             , (myShapeY - col) * BLOCK_SIZE
-                            , BLOCK_SIZE, BLOCK_SIZE, myShapeX
+                            , BLOCK_SIZE, BLOCK_SIZE, shapeX
                             , myShapeY);
 
 
