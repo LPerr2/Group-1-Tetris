@@ -1,13 +1,12 @@
 package view;
-
-import model.Boardable;
-
 import java.io.Serial;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import model.Boardable;
+
 
 /**
  * This class represents a custom JMenuBar that contains a File menu with New Game,
