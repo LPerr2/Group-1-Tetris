@@ -3,6 +3,8 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
@@ -37,10 +39,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     private static final String WINDOW_TITLE = "Tetris";
 
 
-    /** The grid frame. */
-    private final GridFrame myGridFrame;
-
-
     /** Reference to the primary model object (Board). */
     private final Board myBoard = new Board();
 
@@ -58,7 +56,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         super();
         final Dimension preferredFrameSize = new Dimension(DEFAULT_WIDTH, DEFAULT_HEIGHT);
-        myGridFrame = new GridFrame(new Board());
         setPreferredSize(preferredFrameSize);
 
         //Do we need to keep this?
@@ -82,8 +79,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         //Defining parameters of the JFrame object such as close behavior, focusable, etc.
         final TetrisFrame frame = new TetrisFrame();
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setFocusable(true);
-        frame.requestFocus();
+
+        frame.setFocusable(false);
             //Keep this set to false as our game doesn't implement resizability yet
         frame.setResizable(false);
         frame.setTitle(WINDOW_TITLE);
@@ -97,7 +94,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final NextPiecePanel nextPiecePanel = new NextPiecePanel();
         final OtherPanel otherPanel = new OtherPanel();
 
-        frame.add(myGridFrame, BorderLayout.CENTER);
+        //Adding Grid to the Frame
+        frame.add(new GridFrame(new Board()), BorderLayout.CENTER);
         frame.add(sideContainerBox, BorderLayout.EAST);
         sideContainerBox.add(nextPiecePanel);
         sideContainerBox.add(otherPanel);
@@ -107,6 +105,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         //Starting a new game and displaying the GUI
         myBoard.newGame();
+
         frame.pack();
         frame.setVisible(true);
     }

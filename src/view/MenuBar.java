@@ -22,8 +22,41 @@ import javax.swing.JPanel;
 public class MenuBar extends JPanel {
     @Serial
     private static final long serialVersionUID = -8340223118855585654L;
+    /**
+     * Stores text for the new game menu option.
+     */
+    private static final String NEW_GAME = "New Game";
+    /**
+     * Stores text for the about menu option.
+     */
+    private static final String ABOUT = "About";
+
+    /**
+     * Stores text for the exit menu option.
+     */
+    private static final String EXIT = "Exit";
+
+    /**
+     * Stores the About info of the group.
+     */
+    private static final String ABOUT_INFO = """
+                        Group: Group 1\s
+                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali.\s
+                        Version: Winter 2023.""";
+
     /** The main JMenuBar. */
     private final JMenuBar myMenu = new JMenuBar();
+
+    /** JMenu item for the New Game option. */
+    private final JMenuItem myNewGameItem = new JMenuItem(NEW_GAME);
+
+    /** JMenu item for the About option.*/
+    private final JMenuItem myAboutItem = new JMenuItem(ABOUT);
+
+    /** JMenu item for the Exit option. */
+    private final JMenuItem myExitItem = new JMenuItem(EXIT);
+
+    private final JMenu myFileMenu;
 
     /**
      * Constructor for the MenuBar class that sets up the JMenuBar with a File menu
@@ -32,44 +65,43 @@ public class MenuBar extends JPanel {
      * messages or exit the program.
      */
     public MenuBar(final Boardable theBoard) {
-        final JMenu fileMenu;
-        fileMenu = new JMenu("File");
 
-        // Avoid String literals by only having one instance of it
-        // This is basically the "avoid magic numbers" warning solution for strings
-        final String newGame = "New Game";
-        final String about = "About";
-        final String exit = "Exit";
+        myFileMenu = new JMenu("File");
 
-        final JMenuItem newGameItem = new JMenuItem(newGame);
-        final JMenuItem aboutItem = new JMenuItem(about);
-        final JMenuItem exitItem = new JMenuItem(exit);
+        addItemsToMenu();
 
-        fileMenu.add(newGameItem);
-        fileMenu.add(aboutItem);
-        fileMenu.add(exitItem);
+        addActionListeners(theBoard);
 
-        /*newGameItem.addActionListener(e -> JOptionPane.showMessageDialog(
-                MenuBar.this, "New Game Started.",
-                newGame, JOptionPane.INFORMATION_MESSAGE));*/
-        newGameItem.addActionListener(e -> {
+        myMenu.add(myFileMenu);
+
+    }
+
+    /**
+     * Adds all the items to the file sub-menu.
+     */
+    private void addItemsToMenu() {
+        myFileMenu.add(myNewGameItem);
+        myFileMenu.add(myAboutItem);
+        myFileMenu.add(myExitItem);
+    }
+
+    /**
+     * Adds ActionListeners to the items under file sub-menu.
+     */
+    private void addActionListeners(final Boardable theBoard) {
+        myNewGameItem.addActionListener(e -> {
             theBoard.newGame();
-            JOptionPane.showMessageDialog(this, newGame, newGame, JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, NEW_GAME,
+                    NEW_GAME, JOptionPane.INFORMATION_MESSAGE);
         });
 
-        aboutItem.addActionListener(e -> JOptionPane.showMessageDialog(
-                MenuBar.this,
-                """
-                        Group: Group 1\s
-                        Members: Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali.\s
-                        Version: Winter 2023.""",
-                about, JOptionPane.INFORMATION_MESSAGE));
+        myAboutItem.addActionListener(e -> JOptionPane.showMessageDialog(
+                MenuBar.this, ABOUT_INFO,
+                /*Title of popup window      ^Info in the window*/
+                ABOUT, JOptionPane.INFORMATION_MESSAGE));
 
 
-        exitItem.addActionListener(e -> System.exit(0));
-
-        myMenu.add(fileMenu);
-
+        myExitItem.addActionListener(e -> System.exit(0));
     }
 
     /**
