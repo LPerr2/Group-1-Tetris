@@ -82,27 +82,27 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
     /**
      * Draws the Tetris board with gridlines and blocks.
      *
-     * @param g the Graphics object to draw on.
+     * @param theGraphics the Graphics object to draw on.
      */
     @Override
-    protected void paintComponent(final Graphics g) {
-        super.paintComponent(g);
+    protected void paintComponent(final Graphics theGraphics) {
+        super.paintComponent(theGraphics);
         final int shapeX = 4;
 
         // Draw the background in red
-        g.setColor(Color.ORANGE);
-        g.fillRect(0, 0, getWidth(), getHeight());
+        theGraphics.setColor(Color.ORANGE);
+        theGraphics.fillRect(0, 0, getWidth(), getHeight());
 
         // Draw the shape
         for (int row = 0; row < shape.length; row++) {
             for (int col = 0; col < shape[0].length; col++) {
                 if (shape[row][col] != null) {
-                    g.setColor(shape[row][col]);
+                    theGraphics.setColor(shape[row][col]);
 
-                    g.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE, row * BLOCK_SIZE
+                    theGraphics.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE, row * BLOCK_SIZE
                                       + myShapeY * BLOCK_SIZE,
                             BLOCK_SIZE, BLOCK_SIZE);
-                    g.fillRoundRect(BLOCK_SIZE * col
+                    theGraphics.fillRoundRect(BLOCK_SIZE * col
                             , (myShapeY - col) * BLOCK_SIZE
                             , BLOCK_SIZE, BLOCK_SIZE, shapeX
                             , myShapeY);
@@ -113,19 +113,19 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         }
 
         // Draw the gridlines in white
-        g.setColor(Color.WHITE);
+        theGraphics.setColor(Color.WHITE);
         for (int row = 0; row < BOARD_HEIGHT; row++) {
-            g.drawLine(0, BLOCK_SIZE * row, BLOCK_SIZE * BOARD_WIDTH, BLOCK_SIZE * row);
+            theGraphics.drawLine(0, BLOCK_SIZE * row, BLOCK_SIZE * BOARD_WIDTH, BLOCK_SIZE * row);
         }
         for (int col = 0; col < BOARD_WIDTH; col++) {
-            g.drawLine(col * BLOCK_SIZE, 0, col * BLOCK_SIZE, BLOCK_SIZE * BOARD_HEIGHT);
+            theGraphics.drawLine(col * BLOCK_SIZE, 0, col * BLOCK_SIZE, BLOCK_SIZE * BOARD_HEIGHT);
         }
         // Draw the blocks on the board
         for (int row = 0; row < BOARD_HEIGHT; row++) {
             for (int col = 0; col < BOARD_WIDTH; col++) {
                 if (board[col][row] != null) {
-                    g.setColor(board[col][row]);
-                    g.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+                    theGraphics.setColor(board[col][row]);
+                    theGraphics.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
 
                 }
             }
