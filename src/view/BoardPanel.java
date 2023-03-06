@@ -1,11 +1,8 @@
 package view;
 
-import model.Board;
 import model.Boardable;
 
 import java.awt.Color;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.io.Serial;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -26,7 +23,6 @@ public class BoardPanel extends JPanel  {
     @Serial
     private static final long serialVersionUID = -1013748546840061936L;
 
-
     /**
      * Constructor for the TetrisBoard class that sets up the panel with a red
      * background color,
@@ -35,15 +31,11 @@ public class BoardPanel extends JPanel  {
     public BoardPanel(final Boardable theBoard) {
         super();
 
-
-
         // Avoid magic numbers
         final int setX = 10;
         final int setY = 20;
         final int width = 300;
         final int height = 350;
-
-
 
         this.setBackground(Color.WHITE);
         this.setBounds(setX, setY, width, height);
@@ -52,8 +44,5 @@ public class BoardPanel extends JPanel  {
         this.add(label);
 
     }
-
-
-
 
 }
