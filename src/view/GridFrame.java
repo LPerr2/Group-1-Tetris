@@ -92,10 +92,10 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
         theGraphics.fillRect(0, 0, getWidth(), getHeight());
 
         // Draw the shape
-        for (int row = 0; row < shape.length; row++) {
-            for (int col = 0; col < shape[0].length; col++) {
-                if (shape[row][col] != null) {
-                    theGraphics.setColor(shape[row][col]);
+        for (int row = 0; row < myShape.length; row++) {
+            for (int col = 0; col < myShape[0].length; col++) {
+                if (myShape[row][col] != null) {
+                    theGraphics.setColor(myShape[row][col]);
 
                     theGraphics.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE, row * BLOCK_SIZE
                                       + myShapeY * BLOCK_SIZE,
