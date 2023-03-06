@@ -236,7 +236,7 @@ public class Board extends Observable implements Boardable {
         myDrop = false;
 
 
-         myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
+        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
         setChanged();
         notifyObservers(new BoardData().getBoardData());
     }
@@ -255,7 +255,6 @@ public class Board extends Observable implements Boardable {
 
     /**
      * Advances the board by one 'step'.
-     *
      * This could include
      * - moving the current piece down 1 line
      * - freezing the current piece if appropriate
@@ -438,7 +437,7 @@ public class Board extends Observable implements Boardable {
             myCurrentPiece = theMovedPiece;
             result = true;
             if (!myDrop) {
-               setChanged();
+                setChanged();
             }
             notifyObservers(new BoardData().getBoardData());
         }
@@ -447,7 +446,6 @@ public class Board extends Observable implements Boardable {
 
     /**
      * Helper function to test if the piece is in a legal state.
-     *
      * Illegal states:
      * - points of the piece exceed the bounds of the board
      * - points of the piece collide with frozen blocks on the board
@@ -471,7 +469,6 @@ public class Board extends Observable implements Boardable {
 
     /**
      * Adds a movable Tetris piece into a list of board data.
-     *
      * Allows a single data structure to represent the current piece
      * and the frozen blocks.
      *

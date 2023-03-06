@@ -56,7 +56,8 @@ public class MenuBar extends JPanel {
     /** JMenu item for the Exit option. */
     private final JMenuItem myExitItem = new JMenuItem(EXIT);
 
-    private final JMenu myFileMenu;
+    /** Menu menu for the file sub-menu. */
+    private final JMenu myFileMenu = new JMenu("File");
 
     /**
      * Constructor for the MenuBar class that sets up the JMenuBar with a File menu
@@ -65,8 +66,7 @@ public class MenuBar extends JPanel {
      * messages or exit the program.
      */
     public MenuBar(final Boardable theBoard) {
-
-        myFileMenu = new JMenu("File");
+        super();
 
         addItemsToMenu();
 

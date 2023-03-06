@@ -1,7 +1,6 @@
 package view;
 
 import model.Boardable;
-
 import java.awt.Color;
 import java.io.Serial;
 import javax.swing.JLabel;

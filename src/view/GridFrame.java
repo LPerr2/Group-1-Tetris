@@ -41,8 +41,6 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
     /** The 2D array of colors representing the blocks on the board. */
     private final Color[][] myBoard = new Color[BOARD_WIDTH][BOARD_HEIGHT];
 
-    /** The next piece panel. */
-    private final NextPiecePanel myNextPiecePanel = new NextPiecePanel();
 
     /** The shape to be displayed on the board. */
     private final Color[][] myShape = {{Color.blue, Color.blue, Color.blue},
@@ -56,8 +54,6 @@ public class GridFrame extends JPanel implements PropertyChangeListener {
      */
     public GridFrame(final Boardable theBoard) {
         super();
-
-        /** The Tetris Board. */
 
         //Adding the key listener to the Panel.
         addKeyListener(new ControlKeyListener());
