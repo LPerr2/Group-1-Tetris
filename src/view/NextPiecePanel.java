@@ -60,6 +60,7 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
         final TitledBorder border = new TitledBorder("Next Piece");
         border.setTitleJustification(TitledBorder.CENTER);
         border.setTitlePosition(TitledBorder.TOP);
+        border.setTitleColor(Color.WHITE);
 
         setBorder(border);
         initializePanel();
@@ -73,7 +74,7 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
      * Initializing the Panel.
      */
     public void initializePanel() {
-        setBackground(Color.blue);
+        setBackground(Color.BLUE);
         setPreferredSize(SIZE);
     }
 
