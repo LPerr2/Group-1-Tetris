@@ -23,7 +23,6 @@ import model.Board;
  */
 public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
-
     /** The default width of the Frame. */
     private static final int DEFAULT_WIDTH = 455;
 
