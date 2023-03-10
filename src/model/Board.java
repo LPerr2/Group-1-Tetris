@@ -64,6 +64,8 @@ public class Board extends Observable implements Boardable {
      */
     private final PropertyChangeSupport myPCS;
 
+    private final List<PropertyChangeListener> myListeners;
+
     /**
      * Width of the game board.
      */
@@ -147,6 +149,7 @@ public class Board extends Observable implements Boardable {
         myNonRandomPieces = new ArrayList<>();
         mySequenceIndex = 0;
 
+        myListeners = new ArrayList<>();
         /*  myNextPiece and myCurrentPiece
          *  are initialized by the newGame() method.
          */
@@ -159,7 +162,7 @@ public class Board extends Observable implements Boardable {
      * Adds PropertyChangeListener.
      */
     public void addPropertyChangeListener(final PropertyChangeListener theListener) {
-        this.myPCS.addPropertyChangeListener(theListener);
+        myListeners.add(theListener);
     }
 
     /**
@@ -174,7 +177,7 @@ public class Board extends Observable implements Boardable {
      * Removes PropertyChangeListener.
      */
     public void removePropertyChangeListener(final PropertyChangeListener theListener) {
-        this.myPCS.removePropertyChangeListener(theListener);
+        myListeners.remove(theListener);
     }
 
     /**

@@ -107,10 +107,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         //Starting a new game and displaying the GUI
         myBoard.newGame();
 
+        //this should be the last thing done in the constructor
         frame.pack();
         frame.setVisible(true);
 
-        // Adding KeyListener
+        /*// Adding KeyListener
         frame.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(final KeyEvent e) {
@@ -124,10 +125,14 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             }
         });
         frame.setFocusable(true);
-        frame.requestFocus();
+        frame.requestFocus();*/
 
+        //this should be the last thing done in the constructor
+        frame.pack();
+        frame.setVisible(true);
 
     }
+
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
