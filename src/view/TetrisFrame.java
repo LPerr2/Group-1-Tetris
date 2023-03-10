@@ -10,6 +10,8 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
+import javax.swing.border.EmptyBorder;
+
 import model.Board;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -27,10 +29,10 @@ import java.awt.event.KeyEvent;
 public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
     /** The default width of the Frame. */
-    private static final int DEFAULT_WIDTH = 455;
+    private static final int DEFAULT_WIDTH = 420;
 
     /** The default width of the Frame. */
-    private static final int DEFAULT_HEIGHT = 430;
+    private static final int DEFAULT_HEIGHT = 560;
 
     /** Default serial version UID. */
     @Serial
@@ -82,7 +84,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         frame.setFocusable(false);
-            //Keep this set to false as our game doesn't implement resizability yet
+        //Keep this set to false as our game doesn't implement resizability yet
         frame.setResizable(false);
         frame.setTitle(WINDOW_TITLE);
 
@@ -92,14 +94,18 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         //Creating a container that holds the side UI elements
         // and placing it and the grid panel into the frame.
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
+        final Box mainContainerBox = new Box(BoxLayout.LINE_AXIS);
+        final BoardPanel boardPanel = new BoardPanel(new Board());
         final NextPiecePanel nextPiecePanel = new NextPiecePanel();
         final OtherPanel otherPanel = new OtherPanel();
 
         //Adding Grid to the Frame
-        frame.add(new GridFrame(new Board()), BorderLayout.CENTER);
-        frame.add(sideContainerBox, BorderLayout.EAST);
         sideContainerBox.add(nextPiecePanel);
         sideContainerBox.add(otherPanel);
+        mainContainerBox.add(boardPanel);
+        mainContainerBox.add(sideContainerBox);
+        frame.add(mainContainerBox);
+        mainContainerBox.setBorder(new EmptyBorder(8,10,8,10));
 
         //Adding Observer
         myBoard.addObserver(nextPiecePanel);

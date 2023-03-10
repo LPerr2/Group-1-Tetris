@@ -8,7 +8,7 @@ import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import java.util.Observable;
 import java.util.Observer;
-import javax.swing.JPanel;
+import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import model.Board;
 import model.Point;
@@ -39,11 +39,11 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
     /** Default move y axis align. */
     private static final int MOVE_Y = 30;
 
-    /** Frame width. */
-    private static final int PANEL_WIDTH = 200;
+    /** Next Piece width. */
+    private static final int PANEL_WIDTH = 150;
 
-    /** Frame height. */
-    private static final int PANEL_HEIGHT = 200;
+    /** Next Piece height. */
+    private static final int PANEL_HEIGHT = 150;
 
     /** Default dimension for the panel. */
     private static final Dimension SIZE = new Dimension(PANEL_WIDTH, PANEL_HEIGHT);
@@ -55,14 +55,6 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
      * Constructor to initialize the panel.
      */
     public NextPiecePanel() {
-        super();
-
-        final TitledBorder border = new TitledBorder("Next Piece");
-        border.setTitleJustification(TitledBorder.CENTER);
-        border.setTitlePosition(TitledBorder.TOP);
-        border.setTitleColor(Color.WHITE);
-
-        setBorder(border);
         initializePanel();
     }
 
@@ -74,8 +66,11 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
      * Initializing the Panel.
      */
     public void initializePanel() {
-        setBackground(Color.BLUE);
+        this.setBackground(Color.BLUE);
         setPreferredSize(SIZE);
+        final JLabel label = new JLabel("Next Piece");
+        label.setForeground(Color.WHITE);
+        this.add(label);
     }
 
 
@@ -114,7 +109,6 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
     public void propertyChange(final PropertyChangeEvent theEvt) {
         if (Board.PROPERTY_PIECE_LOCATION.equals(theEvt.getPropertyName())) {
             final TetrisPiece piece = (TetrisPiece) theEvt.getNewValue();
-
 
         }
     }
