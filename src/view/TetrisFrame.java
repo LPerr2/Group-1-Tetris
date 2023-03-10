@@ -29,10 +29,10 @@ import java.awt.event.KeyEvent;
 public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
     /** The default width of the Frame. */
-    private static final int DEFAULT_WIDTH = 420;
+    private static final int DEFAULT_WIDTH = 400;
 
     /** The default width of the Frame. */
-    private static final int DEFAULT_HEIGHT = 560;
+    private static final int DEFAULT_HEIGHT = 520;
 
     /** Default serial version UID. */
     @Serial
@@ -105,7 +105,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         mainContainerBox.add(boardPanel);
         mainContainerBox.add(sideContainerBox);
         frame.add(mainContainerBox);
-        mainContainerBox.setBorder(new EmptyBorder(8,10,8,10));
 
         //Adding Observer
         myBoard.addObserver(nextPiecePanel);
@@ -117,7 +116,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         frame.pack();
         frame.setVisible(true);
 
-        /*// Adding KeyListener
+        // Adding KeyListener
         frame.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(final KeyEvent e) {
@@ -131,12 +130,11 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             }
         });
         frame.setFocusable(true);
-        frame.requestFocus();*/
+        frame.requestFocus();
 
         //this should be the last thing done in the constructor
         frame.pack();
         frame.setVisible(true);
-
     }
 
 
