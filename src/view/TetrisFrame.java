@@ -219,9 +219,19 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         * @param theEvent the event to be processed
         */
         @Override
-        public synchronized void keyPressed(final KeyEvent theEvent) {
+        public void keyPressed(final KeyEvent theEvent) {
+            //Avoids movement of piece if the game is paused
             if (myKeyMap.containsKey(theEvent.getKeyCode())) {
-                myKeyMap.get(theEvent.getKeyCode()).run();
+
+                //Ignores key inputs if they are anything other than the unpause command
+                //while the game is paused
+                if (myPaused && theEvent.getKeyCode() == KeyEvent.VK_P) {
+                    myKeyMap.get(theEvent.getKeyCode()).run();
+
+                    //Otherwise, the keys will only trigger a runnable if the game is unpaused
+                } else if (!myPaused) {
+                    myKeyMap.get(theEvent.getKeyCode()).run();
+                }
             }
 
         }

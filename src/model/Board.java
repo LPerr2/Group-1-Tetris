@@ -416,8 +416,8 @@ public class Board implements Boardable {
         myPCS.firePropertyChange(PROPERTY_CHANGE_NEXT, null, myNextPiece);
     }
 
-    public void notifyObserverOfCompleteRow(final int theRow) {
-        myPCS.firePropertyChange(PROPERTY_CHANGE_ROW, null, theRow);
+    public void notifyObserverOfCompleteRow() {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_ROW, null, true);
     }
 
     @Override
@@ -529,7 +529,7 @@ public class Board implements Boardable {
             }
             if (complete) {
                 completeRows.add(myFrozenBlocks.indexOf(row));
-                notifyObserversOfBoardChange();
+                notifyObserverOfCompleteRow();
             }
         }
         // loop through list backwards removing items by index
