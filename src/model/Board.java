@@ -306,7 +306,6 @@ public class Board implements Boardable {
             notifyObserversOfBoardChange();
         }
         notifyObserversOfCurrPieceChange();
-        //System.out.println("Down");
     }
 
     /**
@@ -318,7 +317,6 @@ public class Board implements Boardable {
             move(myCurrentPiece.left());
         }
         notifyObserversOfCurrPieceChange();
-        //System.out.println("Left");
     }
 
     /**
@@ -330,7 +328,6 @@ public class Board implements Boardable {
             move(myCurrentPiece.right());
         }
         notifyObserversOfCurrPieceChange();
-        //System.out.println("Right");
     }
 
     /**
@@ -397,7 +394,6 @@ public class Board implements Boardable {
             down();  // move down one more time to freeze in place
         }
         notifyObserversOfCurrPieceChange();
-        System.out.println("Drop");
     }
     public void notifyObserversOfCurrPieceChange() {
         myPCS.firePropertyChange(PROPERTY_CHANGE_CURR, null, myCurrentPiece);

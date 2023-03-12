@@ -102,8 +102,6 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
         if (myCurrShape != null) {
             final model.Point loc = myCurrShape.getPosition();
 
-            System.out.println(loc.toString());
-
             final int[][] shape = myCurrShape.getTetrisPiece().getPointsByRotation(
                     myCurrShape.getRotation());
 

@@ -61,6 +61,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
     private boolean myPaused;
 
+    private boolean myGameIsNew;
+
     private final PropertyChangeSupport myPCS;
 
     /**
@@ -82,6 +84,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         });
         myPCS = new PropertyChangeSupport(this);
         myPaused = false;
+        myGameIsNew = true;
 
         //Adding the key listener to the Panel.
         addKeyListener(new ControlKeyListener());
@@ -110,7 +113,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final OtherPanel otherPanel = new OtherPanel();
 
         //Adding menubar
-        final MenuBar menu = new MenuBar(myBoard);
+        final MenuBar menu = new MenuBar(this);
         menu.addPropertyChangeListener(nextPiecePanel);
         menu.addPropertyChangeListener(boardPanel);
 
@@ -132,13 +135,29 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         this.addPropertyChangeListener(boardPanel);
 
-        //Starting a new game and displaying the GUI
-        myBoard.newGame();
-        myTimer.start();
+        //Displaying the GUI
 
         //this should be the last thing done in the function
         this.pack();
         this.setVisible(true);
+    }
+
+    public boolean attemptStartOfNewGame() {
+        //Only starts a new game when the current game is over
+        //or no game has been started yet.
+        final boolean success;
+        if (myGameIsNew || myGameOver) {
+            myBoard.newGame();
+            myTimer.start();
+            myGameIsNew = false;
+            myGameOver = false;
+            success = true;
+        } else {
+            JOptionPane.showMessageDialog(this, "Finish Current Game before restarting!");
+            success = false;
+        }
+
+        return success;
     }
 
     /**

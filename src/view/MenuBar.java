@@ -6,6 +6,7 @@ import java.io.Serial;
 import javax.swing.*;
 
 import model.Boardable;
+import view.TetrisFrame;
 
 
 /**
@@ -96,9 +97,9 @@ public class MenuBar extends JPanel {
      * and options.
      * Adds action listeners to the New Game, About, and Exit options to show corresponding
      * messages or exit the program.
-     * @param theBoard the board to attach the menu bar to.
+     * @param theFrame the Frame to attach the menu bar to.
      */
-    public MenuBar(final Boardable theBoard) {
+    public MenuBar(final TetrisFrame theFrame) {
         super();
 
         myPCS = new PropertyChangeSupport(this);
@@ -107,7 +108,7 @@ public class MenuBar extends JPanel {
 
         addItemsToMenu();
 
-        addActionListeners(theBoard);
+        addActionListeners(theFrame);
 
         myMenu.add(myFileMenu);
         myMenu.add(mySettings);
@@ -128,12 +129,14 @@ public class MenuBar extends JPanel {
 
     /**
      * Adds ActionListeners to the items under file sub-menu.
+     * @param theFrame the frame to that the menu bar is attached to.
      */
-    private void addActionListeners(final Boardable theBoard) {
+    private void addActionListeners(final TetrisFrame theFrame) {
         myNewGameItem.addActionListener(e -> {
-            theBoard.newGame();
-            JOptionPane.showMessageDialog(this, NEW_GAME,
-                    NEW_GAME, JOptionPane.INFORMATION_MESSAGE);
+            if (theFrame.attemptStartOfNewGame()) {
+                JOptionPane.showMessageDialog(this, NEW_GAME,
+                       NEW_GAME, JOptionPane.INFORMATION_MESSAGE);
+            }
         });
 
         myAboutItem.addActionListener(e -> JOptionPane.showMessageDialog(
