@@ -56,6 +56,11 @@ public class MenuBar extends JPanel {
     /** JMenu item for the New Game option. */
     private final JMenuItem myNewGameItem = new JMenuItem(NEW_GAME);
 
+    /**
+     * JMenu item for the end game option.
+     */
+    private final JMenuItem myEndGameItem = new JMenuItem("End Game");
+
     /** JMenu item for the About option.*/
     private final JMenuItem myAboutItem = new JMenuItem(ABOUT);
 
@@ -119,6 +124,7 @@ public class MenuBar extends JPanel {
      */
     private void addItemsToMenu() {
         myFileMenu.add(myNewGameItem);
+        myFileMenu.add(myEndGameItem);
         myFileMenu.add(myAboutItem);
         myFileMenu.add(myExitItem);
 
@@ -137,6 +143,10 @@ public class MenuBar extends JPanel {
                 JOptionPane.showMessageDialog(this, NEW_GAME,
                        NEW_GAME, JOptionPane.INFORMATION_MESSAGE);
             }
+        });
+
+        myEndGameItem.addActionListener(e -> {
+            theFrame.attemptEndOfGame();
         });
 
         myAboutItem.addActionListener(e -> JOptionPane.showMessageDialog(

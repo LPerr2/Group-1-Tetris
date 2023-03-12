@@ -160,6 +160,14 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         return success;
     }
 
+    public void attemptEndOfGame() {
+        if (!myGameOver) {
+            myTimer.stop();
+            myGameOver = true;
+            myPaused = true;
+        }
+    }
+
     /**
      * Helper method that pauses and unpauses the game.
      */
@@ -261,15 +269,17 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             //Avoids movement of piece if the game is paused
             if (myKeyMap.containsKey(theEvent.getKeyCode())) {
 
-                //Ignores key inputs if they are anything other than the unpause command
-                //while the game is paused
-                if (myPaused && theEvent.getKeyCode() == KeyEvent.VK_P) {
+                //Allows user to unpause game when it is paused but not when the game is over
+                if (myPaused && !myGameOver && theEvent.getKeyCode() == KeyEvent.VK_P) {
                     myKeyMap.get(theEvent.getKeyCode()).run();
 
-                    //Otherwise, the keys will only trigger a runnable if the game is unpaused
-                } else if (!myPaused) {
+                }  else if (myPaused && theEvent.getKeyCode() == KeyEvent.VK_F1) {
+                    //Allows user to view controls even when the game is paused
                     myKeyMap.get(theEvent.getKeyCode()).run();
-                } else if (myPaused && theEvent.getKeyCode() == KeyEvent.VK_F1) {
+
+
+                } else if (!myPaused) {
+                    //Otherwise, the keys will only trigger a runnable if the game is unpaused
                     myKeyMap.get(theEvent.getKeyCode()).run();
                 }
             }
