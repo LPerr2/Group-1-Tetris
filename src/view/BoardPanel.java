@@ -8,6 +8,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.io.Serial;
 import java.util.HashMap;
 import java.util.Map;
@@ -60,17 +61,22 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
     private boolean myDebug;
 
+    private final PropertyChangeSupport myPCS;
+
     /**
      * Constructor for the TetrisBoard class that sets up the panel with a red
      * background color,
      * a specific size and position, and adds a "Board Area" label to it.
      */
     public BoardPanel() {
+        super();
         initializePanel();
 
 
         myGameOver = false;
         myDebug = false;
+
+        myPCS = new PropertyChangeSupport(this);
     }
 
     /**
@@ -119,6 +125,8 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
                         (BOARD_HEIGHT - (y + loc.y()) - 1) * BLOCK_SIZE,
                         BLOCK_SIZE, BLOCK_SIZE);
             }
+
+
         }
 
         g2d.setColor(Color.BLUE);
@@ -150,6 +158,14 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
         }
 
 
+    }
+
+    private void drawMessage(final String theMessage) {
+
+    }
+
+    public void addPropertyChangeListener(final PropertyChangeListener theListener) {
+        myPCS.addPropertyChangeListener(theListener);
     }
 
     @Override

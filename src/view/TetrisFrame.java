@@ -28,7 +28,7 @@ import java.util.Map;
  */
 public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
-    private static final int DEFAULT_DELAY = 500;
+    private static final int DEFAULT_DELAY = 1000;
 
     /** The default width of the Frame. */
     private static final int DEFAULT_WIDTH = 425;
@@ -52,7 +52,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /**
      * Timer that steps the game at the tick rate defined by DEFAULT_DELAY.
      */
-    private final Timer myTimer;
+    private Timer myTimer;
 
     /**
      * Keeps track of whether the current game is active.
@@ -134,7 +134,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         //Starting a new game and displaying the GUI
         myBoard.newGame();
-
         myTimer.start();
 
         //this should be the last thing done in the function
@@ -159,6 +158,17 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getPropertyName().equals(Board.PROPERTY_CHANGE_GAME)) {
             myGameOver = (boolean) theEvent.getNewValue();
+        } else if (theEvent.getPropertyName().equals(OtherPanel.PROPERTY_CHANGE_LEVEL)) {
+            //For any level n, a new timer is started that is 100 * n milliseconds faster
+            //than the default tick rate (1000 ms)
+            myTimer.stop();
+            final int level = (int) theEvent.getNewValue();
+            final int levelScaledDelay = DEFAULT_DELAY - ((level - 1) * 100);
+            myTimer = new Timer(levelScaledDelay, e -> {
+                if (!myGameOver) {
+                    myBoard.step();
+                }
+            });
         }
     }
 

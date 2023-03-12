@@ -38,6 +38,8 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
 
     /** Default dimension for the panel. */
     private static final Dimension SIZE = new Dimension(PANEL_WIDTH, PANEL_HEIGHT);
+
+    public static final String PROPERTY_CHANGE_LEVEL = "LEVEL++";
     /**
      * The number of rows cleared by the player.
      */
