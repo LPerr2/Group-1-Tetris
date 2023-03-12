@@ -37,15 +37,9 @@ import view.NextPiecePanel;
  * @author Alan Fowler
  * @version 1.3
  */
-public class Board extends Observable implements Boardable {
+public class Board implements Boardable {
 
     // Class constants
-
-    /**
-     * Holds the String form of the piece location.
-     */
-    public static final String PROPERTY_PIECE_LOCATION = "String doesn't matter.";
-
     /**
      * Default width of a Tetris game board.
      */
@@ -55,6 +49,31 @@ public class Board extends Observable implements Boardable {
      * Default height of a Tetris game board.
      */
     private static final int DEFAULT_HEIGHT = 20;
+
+    /**
+     * Property Name for PropertyChangeEvent when Board changes.
+     */
+    public static final String PROPERTY_CHANGE_BOARD = "BOARD";
+
+    /**
+     * Property Name for PropertyChangeEvent when Next Piece changes.
+     */
+    public static final String PROPERTY_CHANGE_NEXT = "NEW_NEXT_PIECE";
+
+    /**
+     * Property Name for PropertyChangeEvent when Current Piece changes.
+     */
+    public static final String PROPERTY_CHANGE_CURR = "CURRENT_PIECE";
+
+    /**
+     * Property Name for PropertyChangeEvent when the game ends.
+     */
+    public static final String PROPERTY_CHANGE_GAME = "GAME_OVER";
+
+    /**
+     * Property Name for PropertyChangeEvent when a row is filled.
+     */
+    public static final String PROPERTY_CHANGE_ROW = "COMPLETE_ROW";
 
 
     // Instance fields
@@ -111,10 +130,6 @@ public class Board extends Observable implements Boardable {
      */
     private MovableTetrisPiece myCurrentPiece;
 
-    /**
-     * The location of the piece in the game board.
-     */
-    private Point myPieceLocation;
 
     /**
      * A flag to indicate when moving a piece down is part of a drop operation.
@@ -161,7 +176,8 @@ public class Board extends Observable implements Boardable {
      * Adds PropertyChangeListener.
      */
     public void addPropertyChangeListener(final PropertyChangeListener theListener) {
-        myListeners.add(theListener);
+        //myListeners.add(theListener);
+        myPCS.addPropertyChangeListener(theListener);
     }
 
     /**
@@ -176,7 +192,8 @@ public class Board extends Observable implements Boardable {
      * Removes PropertyChangeListener.
      */
     public void removePropertyChangeListener(final PropertyChangeListener theListener) {
-        myListeners.remove(theListener);
+        //myListeners.remove(theListener);
+        myPCS.removePropertyChangeListener(theListener);
     }
 
     /**
@@ -197,21 +214,6 @@ public class Board extends Observable implements Boardable {
      * property change support object (myPCS) to notify the game board that a new
      * piece is available.
      */
-    public void addNextPiecePanel() {
-        final NextPiecePanel nextPiece = new NextPiecePanel();
-        nextPiece.addPropertyChangeListener("Add Next Piece",
-                                           (PropertyChangeListener) myPCS);
-    }
-
-    @Override
-    public Dimension getBoardDimensions() {
-        return new Dimension(myBoardDimension);
-    }
-
-    @Override
-    public Point getPieceLocation() {
-        return myPieceLocation;
-    }
 
     /**
      * Get the width of the board.
@@ -252,9 +254,9 @@ public class Board extends Observable implements Boardable {
         myDrop = false;
 
 
-        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
-        setChanged();
-        notifyObservers(new BoardData().getBoardData());
+        //myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
+        //setChanged();
+        //notifyObservers(new BoardData().getBoardData());
     }
 
     /**
@@ -285,7 +287,6 @@ public class Board extends Observable implements Boardable {
          * to implement additional functionality
          */
         down();
-        notifyObservers();
     }
 
     /**
@@ -302,10 +303,11 @@ public class Board extends Observable implements Boardable {
             if (!myGameOver) {
                 myCurrentPiece = nextMovablePiece(false);
             }
-            setChanged();
-            notifyObservers(new BoardData().getBoardData());
+
+            notifyObserversOfBoardChange();
         }
-        notifyObservers();
+        notifyObserversOfCurrPieceChange();
+        //System.out.println("Down");
     }
 
     /**
@@ -316,7 +318,8 @@ public class Board extends Observable implements Boardable {
         if (myCurrentPiece != null) {
             move(myCurrentPiece.left());
         }
-        notifyObservers();
+        notifyObserversOfCurrPieceChange();
+        //System.out.println("Left");
     }
 
     /**
@@ -327,7 +330,8 @@ public class Board extends Observable implements Boardable {
         if (myCurrentPiece != null) {
             move(myCurrentPiece.right());
         }
-        notifyObservers();
+        notifyObserversOfCurrPieceChange();
+        //System.out.println("Right");
     }
 
     /**
@@ -352,7 +356,7 @@ public class Board extends Observable implements Boardable {
                 }
             }
         }
-        notifyObservers();
+        notifyObserversOfCurrPieceChange();
     }
 
     /**
@@ -377,7 +381,7 @@ public class Board extends Observable implements Boardable {
                 }
             }
         }
-        notifyObservers();
+        notifyObserversOfCurrPieceChange();
     }
 
     /**
@@ -393,10 +397,27 @@ public class Board extends Observable implements Boardable {
             myDrop = false;
             down();  // move down one more time to freeze in place
         }
-        notifyObservers();
+        notifyObserversOfCurrPieceChange();
+        System.out.println("Drop");
     }
-    public void notifyObservers() {
-        myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, myCurrentPiece);
+    public void notifyObserversOfCurrPieceChange() {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_CURR, null, myCurrentPiece);
+    }
+
+    public void notifyObserversOfBoardChange() {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_BOARD, null, new BoardData().getBoardData());
+    }
+
+    public void notifyObserversOfGameEnd() {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_GAME, null, myGameOver);
+    }
+
+    public void notifyObserversOfNextPiece() {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_NEXT, null, myNextPiece);
+    }
+
+    public void notifyObserverOfCompleteRow(final int theRow) {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_ROW, null, theRow);
     }
 
     @Override
@@ -449,9 +470,8 @@ public class Board extends Observable implements Boardable {
             myCurrentPiece = theMovedPiece;
             result = true;
             if (!myDrop) {
-                setChanged();
+                notifyObserversOfCurrPieceChange();
             }
-            notifyObservers(new BoardData().getBoardData());
         }
         return result;
     }
@@ -509,7 +529,7 @@ public class Board extends Observable implements Boardable {
             }
             if (complete) {
                 completeRows.add(myFrozenBlocks.indexOf(row));
-                setChanged();
+                notifyObserversOfBoardChange();
             }
         }
         // loop through list backwards removing items by index
@@ -563,8 +583,7 @@ public class Board extends Observable implements Boardable {
             row[thePoint.x()] = theBlock;
         } else if (!myGameOver) {
             myGameOver = true;
-            setChanged();
-            notifyObservers(myGameOver);
+            notifyObserversOfGameEnd();
         }
     }
 
@@ -639,18 +658,9 @@ public class Board extends Observable implements Boardable {
         }
         if (share && !myGameOver) {
 
-            setChanged();
-            notifyObservers(myNextPiece);
+            notifyObserversOfNextPiece();
         }
     }
-
-    public void moveRight() {
-        
-    }
-
-    public void moveLeft() {
-    }
-
 
     // Inner classes
 

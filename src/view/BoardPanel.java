@@ -2,13 +2,21 @@ package view;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.PathIterator;
+import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
 import javax.swing.*;
 
-import model.Board;
-import model.Boardable;
+import model.*;
+import model.Point;
+
 /**
  * This class represents a JPanel that displays a "Board Area" label and has a red
  * background color.
@@ -45,38 +53,27 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
 
 
-    /** The 2D array of colors representing the blocks on the board. */
-    private final Color[][] myBoard = new Color[BOARD_WIDTH][BOARD_HEIGHT];
+
+    private MovableTetrisPiece myCurrShape;
 
 
-    /** The shape to be displayed on the board. */
-    private final Color[][] myShape = {{Color.blue, Color.blue, Color.blue},
-            {null, Color.blue, null}};
+    private List<Block[]> myBoardData;
 
-    /** The y-coordinate of the shape. */
-    private int myShapeY;
+    private boolean myGameOver;
+
+    private boolean myDebug;
 
     /**
      * Constructor for the TetrisBoard class that sets up the panel with a red
      * background color,
      * a specific size and position, and adds a "Board Area" label to it.
      */
-    public BoardPanel(final Boardable theBoard) {
+    public BoardPanel() {
         initializePanel();
 
-        //Adding the key listener to the Panel.
-        addKeyListener(new ControlKeyListener());
 
-        // A timer to update the board state.
-        final int delay = 500;
-        final Timer timer = new Timer(delay, e -> {
-            myShapeY++;
-            repaint();
-        });
-        timer.start();
-        System.out.println("End of GridFrame().");
-        setFocusable(true);
-        requestFocus();
+        myGameOver = false;
+        myDebug = false;
     }
 
     /**
@@ -94,78 +91,85 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
     @Override
     protected void paintComponent(final Graphics theGraphics) {
         super.paintComponent(theGraphics);
-        final int shapeX = 4;
+        final Graphics2D g2d = (Graphics2D) theGraphics;
 
-        // Draw the shape
-        for (int row = 0; row < myShape.length; row++) {
-            for (int col = 0; col < myShape[0].length; col++) {
-                if (myShape[row][col] != null) {
-                    theGraphics.setColor(myShape[row][col]);
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
 
-                    theGraphics.fillRect(col * BLOCK_SIZE + shapeX * BLOCK_SIZE,
-                            row * BLOCK_SIZE
-                                    + myShapeY * BLOCK_SIZE,
-                            BLOCK_SIZE, BLOCK_SIZE);
-//                    theGraphics.fillRoundRect(BLOCK_SIZE * col
-//                            , (myShapeY - col) * BLOCK_SIZE
-//                            , BLOCK_SIZE, BLOCK_SIZE, shapeX
-//                            , myShapeY);
+        if (myCurrShape != null) {
+            final model.Point loc = myCurrShape.getPosition();
+
+            System.out.println(loc.toString());
+
+            final int[][] shape = myCurrShape.getTetrisPiece().getPointsByRotation(
+                    myCurrShape.getRotation());
 
 
+            for (final int[] square : shape) {
+                final int x = square[0];
+                final int y = square[1];
+
+                //Draw the actual Piece
+                g2d.setColor(Color.magenta);
+                g2d.fill3DRect((x + loc.x()) * BLOCK_SIZE,
+                        (BOARD_HEIGHT - (y + loc.y()) - 1) * BLOCK_SIZE,
+                        BLOCK_SIZE, BLOCK_SIZE, true);
+
+                //Draw the black outline
+                g2d.setColor(Color.BLACK);
+                g2d.setStroke(new BasicStroke((float) 1));
+                g2d.drawRect(((x + loc.x()) * BLOCK_SIZE),
+                        (BOARD_HEIGHT - (y + loc.y()) - 1) * BLOCK_SIZE,
+                        BLOCK_SIZE, BLOCK_SIZE);
+            }
+        }
+
+        g2d.setColor(Color.BLUE);
+        if (myBoardData != null) {
+            int row1 = 0;
+            for (; row1 < 24; row1++) {
+                final Block[] bArr = myBoardData.get(row1);
+                int col = 0;
+                for (final Block block : bArr) {
+                    if (block != null) {
+                        g2d.fillRect(col * BLOCK_SIZE, (BOARD_HEIGHT - row1 - 1) * BLOCK_SIZE,
+                                BLOCK_SIZE, BLOCK_SIZE);
+                    }
+                        col++;
                 }
             }
         }
 
         // Draw the gridlines in white
-        theGraphics.setColor(Color.WHITE);
-        for (int row = 0; row <= BOARD_HEIGHT; row++) {
-            theGraphics.drawLine(0, BLOCK_SIZE * row, BLOCK_SIZE * BOARD_WIDTH,
+        g2d.setStroke(new BasicStroke((float) 0.25));
+        g2d.setColor(Color.WHITE);
+        for (int row = 0; row < BOARD_HEIGHT; row++) {
+            g2d.drawLine(0, BLOCK_SIZE * row, BLOCK_SIZE * BOARD_WIDTH,
                     BLOCK_SIZE * row);
         }
-        for (int col = 0; col <= BOARD_WIDTH; col++) {
-            theGraphics.drawLine(col * BLOCK_SIZE, 0, col * BLOCK_SIZE,
+        for (int col = 0; col < BOARD_WIDTH; col++) {
+            g2d.drawLine(col * BLOCK_SIZE, 0, col * BLOCK_SIZE,
                     BLOCK_SIZE * BOARD_HEIGHT);
         }
 
-        //Draw the blocks on the board
-        for (int row = 0; row < BOARD_HEIGHT; row++) {
-            for (int col = 0; col < BOARD_WIDTH; col++) {
-                if (myBoard[col][row] != null) {
-                    theGraphics.setColor(myBoard[col][row]);
-                    theGraphics.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE,
-                            BLOCK_SIZE, BLOCK_SIZE);
-
-                }
-            }
-        }
 
     }
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
-        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvent.getPropertyName())) {
-            final Point location = (Point) theEvent.getNewValue();
-
+        if (Board.PROPERTY_CHANGE_CURR.equals(theEvent.getPropertyName())) {
+            myCurrShape = (MovableTetrisPiece) theEvent.getNewValue();
+        } else if (Board.PROPERTY_CHANGE_BOARD.equals(theEvent.getPropertyName())) {
+            myBoardData = (List<Block[]>) theEvent.getNewValue();
+        } else if (Board.PROPERTY_CHANGE_GAME.equals(theEvent.getPropertyName())) {
+            myGameOver = (boolean) theEvent.getNewValue();
+        } else if (MenuBar.PROPERTY_CHANGE_BACK_COLOR.equals(theEvent.getPropertyName())) {
+            final Color color = (Color) theEvent.getNewValue();
+            this.setBackground(color);
+        } else if (MenuBar.PROPERTY_CHANGE_DEBUG.equals(theEvent.getPropertyName())) {
+            myDebug = (boolean) theEvent.getNewValue();
         }
-    }
 
-
-    static class ControlKeyListener extends KeyAdapter {
-        /**
-         * Called when a key is pressed by the user.
-         * @param theEvent the event to be processed
-         */
-        @Override
-        public void keyPressed(final KeyEvent theEvent) {
-            //moving left
-            if (theEvent.getKeyCode() == KeyEvent.VK_A) {
-                System.out.println("left");
-                //myBoard.left();
-            } else if (theEvent.getKeyChar() == KeyEvent.VK_D) {
-                //myBoard.right();
-                System.out.println("right");
-            }
-
-        }
+        repaint();
     }
 }
