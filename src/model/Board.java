@@ -254,9 +254,8 @@ public class Board implements Boardable {
         myDrop = false;
 
 
-        //myPCS.firePropertyChange(PROPERTY_PIECE_LOCATION, null, null);
-        //setChanged();
-        //notifyObservers(new BoardData().getBoardData());
+        notifyObserversOfBoardChange();
+        notifyObserversOfCurrPieceChange();
     }
 
     /**

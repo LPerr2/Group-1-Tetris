@@ -128,6 +128,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         ((Board) myBoard).addPropertyChangeListener(boardPanel);
         ((Board) myBoard).addPropertyChangeListener(this);
         ((Board) myBoard).addPropertyChangeListener(nextPiecePanel);
+        ((Board) myBoard).addPropertyChangeListener(otherPanel);
 
         this.addPropertyChangeListener(boardPanel);
 

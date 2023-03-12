@@ -31,6 +31,11 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     /** Next Piece height. */
     private static final int PANEL_HEIGHT = 350;
 
+    /**
+     * The number of cleared rows needed to progress to the next level.
+     */
+    private static final int LEVEL_SCALE = 5;
+
     /** Default dimension for the panel. */
     private static final Dimension SIZE = new Dimension(PANEL_WIDTH, PANEL_HEIGHT);
     /**
@@ -60,8 +65,10 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
 
 
         myLevelLabel = new JLabel("LEVEL");
+        myLevelLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 30));
 
-        myRowsLabel = new JLabel("ROWS CLEARED");
+        myRowsLabel = new JLabel("ROWS \n CLEARED");
+        myRowsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
 
         myLevel = new JLabel();
 
@@ -75,8 +82,10 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     public void initializePanel() {
         this.setBackground(Color.GREEN);
         setPreferredSize(SIZE);
-        this.setLayout(new GridLayout(2, 2));
+        this.setLayout(new GridLayout(4, 1));
         this.add(myLevelLabel);
+
+
 
         myLevel.setText(Integer.toString(myLevelCount));
         this.add(myLevel);
@@ -86,15 +95,19 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         this.add(myRows);
 
 
+
     }
 
     private void updateLabels() {
+        myLevelCount = 1 + (myRowsCounter / LEVEL_SCALE);
+
         myLevel.setText(Integer.toString(myLevelCount));
         myRows.setText(Integer.toString(myRowsCounter));
     }
 
     @Override
     protected void paintComponent(final Graphics theGraphics) {
+        super.paintComponent(theGraphics);
         updateLabels();
     }
 
