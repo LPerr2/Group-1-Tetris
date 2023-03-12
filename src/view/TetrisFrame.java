@@ -184,17 +184,14 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         private void mapKeys() {
             //Left
             myKeyMap.put(KeyEvent.VK_A, myBoard::left);
-            myKeyMap.put(KeyEvent.VK_A + 32, myBoard::left);
             myKeyMap.put(KeyEvent.VK_LEFT, myBoard::left);
 
             //Right
             myKeyMap.put(KeyEvent.VK_D, myBoard::right);
-            myKeyMap.put(KeyEvent.VK_D + 32, myBoard::right);
             myKeyMap.put(KeyEvent.VK_RIGHT, myBoard::right);
 
             //Down
             myKeyMap.put(KeyEvent.VK_S, myBoard::down);
-            //myKeyMap.put(KeyEvent.VK_S + 32, myBoard::down);
             myKeyMap.put(KeyEvent.VK_DOWN, myBoard::down);
 
             //Drop
@@ -207,11 +204,22 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             myKeyMap.put(KeyEvent.VK_Q, myBoard::rotateCCW);
 
             //Pause/UnPause
-            myKeyMap.put(KeyEvent.VK_P, new Runnable() {
-                @Override
-                public void run() {
-                    pause();
-                }
+            myKeyMap.put(KeyEvent.VK_P, TetrisFrame.this::pause);
+
+            //View Controls
+            myKeyMap.put(KeyEvent.VK_F1, () -> {
+                //Pause the Game
+                pause();
+                JOptionPane.showMessageDialog(TetrisFrame.this, "Controls:\n"
+                        + "Left: A, a, LeftArrow\n"
+                        + "Right: D, d, RightArrow\n"
+                        + "Down: S, s, DownArrow\n"
+                        + "Drop: Spacebar\n"
+                        + "Rotate Clockwise: E, e\n"
+                        + "Rotate Counter Clockwise: Q, q\n"
+                        + "Pause/Unpause: P, p"
+                        + "Controls: F1");
+
             });
         }
 
@@ -231,6 +239,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
                     //Otherwise, the keys will only trigger a runnable if the game is unpaused
                 } else if (!myPaused) {
+                    myKeyMap.get(theEvent.getKeyCode()).run();
+                } else if (myPaused && theEvent.getKeyCode() == KeyEvent.VK_F1) {
                     myKeyMap.get(theEvent.getKeyCode()).run();
                 }
             }

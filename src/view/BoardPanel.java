@@ -51,9 +51,6 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
     /** The size of a block in pixels. */
     private static final int BLOCK_SIZE = 25;
 
-
-
-
     private MovableTetrisPiece myCurrShape;
 
 

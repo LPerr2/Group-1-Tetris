@@ -48,6 +48,7 @@ public class MenuBar extends JPanel {
                         Members: Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali.\s
                         Version: Winter 2023.""";
 
+
     /** The main JMenuBar. */
     private final JMenuBar myMenu = new JMenuBar();
 
