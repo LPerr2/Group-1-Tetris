@@ -114,7 +114,14 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         myPointsCountLabel.setText(Integer.toString(myPoints));
         this.add(myPointsCountLabel);
 
-        final String[] controls = {"--- CONTROLS ---", "Rotate: w", "Move Left: a", "Move Right: d", "Move Down: s", "Drop: Space Key", "Pause: P"};
+        final String[] controls = {"""
+        --- CONTROLS ---",
+        "Rotate: w",
+        "Move Left: a",
+        "Move Right: d",
+        "Move Down: s",
+        "Drop: Space Key",
+        "Pause: P"""};
 
         final JPanel controlsPanel = new JPanel(new GridLayout(controls.length, 1));
 
