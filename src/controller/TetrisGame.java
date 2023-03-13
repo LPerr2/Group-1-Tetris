@@ -12,12 +12,12 @@ public class TetrisGame {
     private final TetrisFrame myFrame;
 
 
-    public TetrisGame(final Boardable theBoard, final TetrisFrame theFrame) {
+    public TetrisGame(final TetrisFrame theFrame) {
         myFrame = theFrame;
     }
 
     public TetrisGame() {
-        this(new Board(), new TetrisFrame());
+        this(new TetrisFrame());
     }
 
     public void runTetris() {
