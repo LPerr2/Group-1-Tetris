@@ -14,6 +14,7 @@ import java.util.Map;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -100,7 +101,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         try {
             setUpMusicPlayer();
-        } catch (final Exception e) {
+        } catch (final IOException | NullPointerException | UnsupportedAudioFileException e) {
             e.printStackTrace();
         }
 
@@ -345,7 +346,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             try {
                 myMusicClip = AudioSystem.getClip();
                 myMusicClip.open(myAudioInput);
-            } catch (final Exception e) {
+            } catch (final IOException | LineUnavailableException e) {
                 e.printStackTrace();
             }
         }
