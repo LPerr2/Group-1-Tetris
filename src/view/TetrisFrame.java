@@ -1,22 +1,28 @@
 package view;
 
 import java.awt.Dimension;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.io.*;
-import javax.sound.sampled.*;
-import javax.swing.*;
-
-import model.Board;
-import model.Boardable;
-
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import java.util.EventListener;
+import java.io.File;
+import java.io.IOException;
+import java.io.Serial;
 import java.util.HashMap;
 import java.util.Map;
-
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JFrame;
+import javax.swing.JMenuBar;
+import javax.swing.JOptionPane;
+import javax.swing.Timer;
+import model.Board;
+import model.Boardable;
 
 /**
  * This class represents a JFrame that displays a Tetris game GUI demo.
@@ -29,6 +35,7 @@ import java.util.Map;
  */
 public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
+    /** The default delay time. */
     private static final int DEFAULT_DELAY = 1000;
 
     /** The default width of the Frame. */
@@ -37,8 +44,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /** The default width of the Frame. */
     private static final int DEFAULT_HEIGHT = 560;
 
-    public static final String PROPERTY_CHANGE_PAUSE = "PAUSED";
-
     /** Default serial version UID. */
     @Serial
     private static final long serialVersionUID = 5702522255821307328L;
@@ -46,6 +51,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     /** Title of the game JFrame. */
     private static final String WINDOW_TITLE = "Tetris";
 
+    /** The music player. */
+    private final MusicPlayer myPlayer;
 
     /** Reference to the primary model object (Board). */
     private final Boardable myBoard;
@@ -55,21 +62,21 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
      */
     private Timer myTimer;
 
-    /**
-     * Keeps track of whether the current game is active.
-     */
+    /** Keeps track of whether the current game is active. */
+
     private boolean myGameOver;
 
+    /** Keeps track of whether the current game is paused. */
     private boolean myPaused;
 
+    /** Keeps track of whether the current game is new. */
     private boolean myGameIsNew;
 
+    /** PropertyChangeSupport to manage various property changes. */
     private final PropertyChangeSupport myPCS;
 
+    /** The input audio. */
     private AudioInputStream myAudioInput;
-
-    final MusicPlayer player;
-
     /**
      * Constructor for the TetrisFrame class that sets up the JFrame with a specific size,
      * adds a title, and sets up the layout with the Tetris board, Tetris piece, and other
@@ -93,16 +100,14 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
         try {
             setUpMusicPlayer();
-        } catch (Exception e) {
+        } catch (final Exception e) {
             e.printStackTrace();
         }
 
-        player = new MusicPlayer();
-
+        myPlayer = new MusicPlayer();
 
         //Adding the key listener to the Panel.
         addKeyListener(new ControlKeyListener());
-
 
         setFocusable(true);
         requestFocus();
@@ -117,7 +122,6 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         this.setResizable(false);
         this.setTitle(WINDOW_TITLE);
 
-
         //Creating a container that holds the side UI elements
         // and placing it and the grid panel into the frame.
         final Box sideContainerBox = new Box(BoxLayout.PAGE_AXIS);
@@ -126,7 +130,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         final NextPiecePanel nextPiecePanel = new NextPiecePanel();
         final OtherPanel otherPanel = new OtherPanel();
 
-        //Adding menubar
+        //Adding menu bar
         final MenuBar menu = new MenuBar(this);
         menu.addPropertyChangeListener(nextPiecePanel);
         menu.addPropertyChangeListener(boardPanel);
@@ -186,7 +190,8 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     private void setUpMusicPlayer()
             throws NullPointerException, UnsupportedAudioFileException, IOException {
 
-        myAudioInput = AudioSystem.getAudioInputStream(new File("support_files\\ThemeMusic.wav"));
+        myAudioInput = AudioSystem.getAudioInputStream(
+                new File("support_files\\ThemeMusic.wav"));
 
     }
 
@@ -203,6 +208,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         }
     }
 
+    /**
+     * Helper method to propertyChange to update the timer.
+     * @param theLevel any level n
+     */
     private void updateTimer(final int theLevel) {
         //For any level n, a new timer is started that is 100 * n milliseconds faster
         //than the default tick rate (1000 ms)
@@ -215,11 +224,15 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         });
     }
 
+    /**
+     * Helper method to propertyChange to toggle the music when necessary.
+     * @param theValue if true, then play music, else pause the music.
+     */
     private void toggleMusic(final boolean theValue) {
         if (theValue) {
-            player.playMusic();
+            myPlayer.playMusic();
         } else {
-            player.pauseMusic();
+            myPlayer.pauseMusic();
         }
     }
 
@@ -246,9 +259,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
 
     //inner classes
     private class ControlKeyListener extends KeyAdapter {
+        /** New Keymap for controls. */
         private final Map<Integer, Runnable> myKeyMap;
 
-        public ControlKeyListener() {
+        ControlKeyListener() {
             this.myKeyMap  = new HashMap<>();
             mapKeys();
         }
@@ -282,15 +296,15 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             myKeyMap.put(KeyEvent.VK_F1, () -> {
                 //Pause the Game
                 pause();
-                JOptionPane.showMessageDialog(TetrisFrame.this, "Controls:\n"
-                        + "Left: A, a, LeftArrow\n"
-                        + "Right: D, d, RightArrow\n"
-                        + "Down: S, s, DownArrow\n"
-                        + "Drop: Spacebar\n"
-                        + "Rotate Clockwise: E, e\n"
-                        + "Rotate Counter Clockwise: Q, q\n"
-                        + "Pause/Unpause: P, p"
-                        + "Controls: F1");
+                JOptionPane.showMessageDialog(TetrisFrame.this, """
+                        Controls:
+                        Left: A, a, LeftArrow
+                        Right: D, d, RightArrow
+                        Down: S, s, DownArrow
+                        Drop: Spacebar
+                        Rotate Clockwise: E, e
+                        Rotate Counter Clockwise: Q, q
+                        Pause/Unpause: P, pControls: F1""");
 
             });
         }
@@ -323,6 +337,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     } //End of ControlKeyListener Inner Class
 
     private class MusicPlayer {
+        /** The music clip. */
         private Clip myMusicClip;
 
 

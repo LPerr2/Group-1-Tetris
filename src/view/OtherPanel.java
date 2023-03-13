@@ -1,16 +1,16 @@
 package view;
 
-import model.Block;
-import model.Board;
-import model.MovableTetrisPiece;
-
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.GridLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import model.Board;
 
 /**
  * This class represents a JPanel that displays an "Info Area" label and has a green
@@ -22,6 +22,10 @@ import javax.swing.JPanel;
  * @version Winter 2023
  * */
 public class OtherPanel extends JPanel implements PropertyChangeListener {
+
+    /** The Property Change variable for changing the level. */
+    public static final String PROPERTY_CHANGE_LEVEL = "LEVEL++";
+
     @Serial
     private static final long serialVersionUID = 1205221436623192212L;
 
@@ -39,22 +43,23 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     /** Default dimension for the panel. */
     private static final Dimension SIZE = new Dimension(PANEL_WIDTH, PANEL_HEIGHT);
 
-    public static final String PROPERTY_CHANGE_LEVEL = "LEVEL++";
-    /**
-     * The number of rows cleared by the player.
-     */
+    /** The number of rows cleared by the player. */
     private int myRowsCounter;
 
-    /**
-     * The current level of the player.
-     */
+    /** The current level of the player. */
     private int myLevelCount = 1;
 
+    /**  */
     private final JLabel myLevelLabel;
-    private JLabel myLevel;
 
+    /** The label for the level. */
+    private final JLabel myLevel;
+
+    /** The label for the rows. */
     private final JLabel myRowsLabel;
-    private JLabel myRows;
+
+    /** The label for the rows. */
+    private final JLabel myRows;
 
     /**
      * Constructor for the OtherInformation class that sets up the panel with
@@ -64,13 +69,14 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     public OtherPanel() {
 
         super();
-
+        final int levelSize = 30;
+        final int rowsClearedSize = 20;
 
         myLevelLabel = new JLabel("LEVEL");
-        myLevelLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 30));
+        myLevelLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, levelSize));
 
         myRowsLabel = new JLabel("ROWS \n CLEARED");
-        myRowsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        myRowsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, rowsClearedSize));
 
         myLevel = new JLabel();
 
@@ -78,16 +84,15 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
 
         initializePanel();
     }
-    /**
-     * Initializing the Panel.
-     */
+
+    /** Initializing the Other Panel. */
+
     public void initializePanel() {
+        final int rows = 4;
         this.setBackground(Color.GREEN);
         setPreferredSize(SIZE);
-        this.setLayout(new GridLayout(4, 1));
+        this.setLayout(new GridLayout(rows, 1));
         this.add(myLevelLabel);
-
-
 
         myLevel.setText(Integer.toString(myLevelCount));
         this.add(myLevel);
@@ -95,8 +100,6 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         this.add(myRowsLabel);
         myRows.setText(Integer.toString(myRowsCounter));
         this.add(myRows);
-
-
 
     }
 
@@ -112,7 +115,6 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         super.paintComponent(theGraphics);
         updateLabels();
     }
-
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {

@@ -1,10 +1,15 @@
 package view;
-import java.awt.*;
+import java.awt.Color;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.Serial;
-import javax.swing.*;
-
+import javax.swing.JCheckBoxMenuItem;
+import javax.swing.JColorChooser;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
  * This class represents a custom JMenuBar that contains a File menu with New Game,
@@ -17,26 +22,27 @@ import javax.swing.*;
  * @version Winter 2023
  */
 public class MenuBar extends JPanel {
-    @Serial
-    private static final long serialVersionUID = -8340223118855585654L;
-    /**
-     * Stores text for the new game menu option.
-     */
-    private static final String NEW_GAME = "New Game";
-    /**
-     * Stores text for the about menu option.
-     */
-    private static final String ABOUT = "About";
 
-    /**
-     * Stores text for the exit menu option.
-     */
-    private static final String EXIT = "Exit";
-
+    /** The background color. */
     public static final String PROPERTY_CHANGE_BACK_COLOR = "BACKGROUND_COLOR";
+
+    /** The next color. */
     public static final String PROPERTY_CHANGE_NEXT_COLOR = "NEXT_COLOR";
 
+    /** The music String. */
     public static final String PROPERTY_CHANGE_MUSIC = "MUSIC";
+
+    @Serial
+    private static final long serialVersionUID = -8340223118855585654L;
+
+    /** Stores text for the new game menu option. */
+    private static final String NEW_GAME = "New Game";
+
+    /** Stores text for the about menu option. */
+    private static final String ABOUT = "About";
+
+    /** Stores text for the exit menu option. */
+    private static final String EXIT = "Exit";
 
     /**
      * Stores the About info of the group.
@@ -83,15 +89,11 @@ public class MenuBar extends JPanel {
     private final JMenuItem myBGColor = new JMenuItem("BackGround Color");
 
     /**
-     * Color Chooser utilized by the user to pick a color.
-     */
-    private final JColorChooser myColorChooser;
-
-    /**
      * Property Change Support.
      */
     private final PropertyChangeSupport myPCS;
 
+    /** The music check box item. */
     private final JCheckBoxMenuItem myMusic = new JCheckBoxMenuItem("Music", false);
 
     /**
@@ -105,8 +107,6 @@ public class MenuBar extends JPanel {
         super();
 
         myPCS = new PropertyChangeSupport(this);
-
-        myColorChooser  = new JColorChooser();
 
         addItemsToMenu();
 
@@ -144,9 +144,7 @@ public class MenuBar extends JPanel {
             }
         });
 
-        myEndGameItem.addActionListener(e -> {
-            theFrame.attemptEndOfGame();
-        });
+        myEndGameItem.addActionListener(e -> theFrame.attemptEndOfGame());
 
         myAboutItem.addActionListener(e -> JOptionPane.showMessageDialog(
                 MenuBar.this, ABOUT_INFO,
@@ -156,19 +154,15 @@ public class MenuBar extends JPanel {
 
         myExitItem.addActionListener(e -> System.exit(0));
 
-        myBGColor.addActionListener(e -> {
-            notifyObserverOfBackColorChange(JColorChooser.showDialog(this,
-                    "Background Color", Color.BLACK));
-        });
+        myBGColor.addActionListener(e -> notifyObserverOfBackColorChange
+                (JColorChooser.showDialog(this,
+                "Background Color", Color.BLACK)));
 
-        myNextPieceColor.addActionListener(e -> {
-            notifyObserverOfNextColorChange(JColorChooser.showDialog(this,
-                    "Next Piece Panel Background Color", Color.BLACK));
-        });
+        myNextPieceColor.addActionListener(e -> notifyObserverOfNextColorChange
+                (JColorChooser.showDialog(this,
+                "Next Piece Panel Background Color", Color.BLACK)));
 
-        myMusic.addActionListener(e -> {
-            notifyObserverOfMusicChange();
-        });
+        myMusic.addActionListener(e -> notifyObserverOfMusicChange());
     }
 
     private void notifyObserverOfBackColorChange(final Color theColor) {

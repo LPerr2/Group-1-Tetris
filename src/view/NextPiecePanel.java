@@ -1,15 +1,17 @@
 package view;
 
-import java.awt.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import java.util.Observable;
-import java.util.Observer;
-import javax.swing.*;
-import javax.swing.border.TitledBorder;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import model.Board;
-import model.Point;
 import model.Rotation;
 import model.TetrisPiece;
 
@@ -32,12 +34,6 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
     /** Block Size. */
     private static final int BLOCK_SIZE = 20;
 
-    /** Default move x axis align. */
-    private static final int MOVE_X = 40;
-
-    /** Default move y axis align. */
-    private static final int MOVE_Y = 30;
-
     /** Next Piece width. */
     private static final int PANEL_WIDTH = 150;
 
@@ -58,10 +54,6 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
         initializePanel();
     }
 
-    public TetrisPiece getNextPiece() {
-        return myNextPiece;
-    }
-
     /**
      * Initializing the Panel.
      */
@@ -77,13 +69,14 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
     @Override
     protected void paintComponent(final Graphics theG) {
         super.paintComponent(theG);
+        final double stroke = 0.5;
 
-        Graphics2D g2d = (Graphics2D) theG;
+        final Graphics2D g2d = (Graphics2D) theG;
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_ON);
 
-        g2d.setStroke(new BasicStroke((float) 0.5));
+        g2d.setStroke(new BasicStroke((float) stroke));
         g2d.setColor(Color.CYAN);
 
 
