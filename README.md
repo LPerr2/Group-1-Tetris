@@ -28,7 +28,7 @@
 - Harman Singh - 
 - Lucas Perry - 
 - Windie Le - Implemented the music to play when starting a new game.
-- Shuaib Ali - 
+- Shuaib Ali - Implemented info panel with control keys and fixed some bugs.
 ### Sprint 3 Meetings
 - [Google Doc](https://docs.google.com/document/d/1VT7gbQ-uhWxGfeTbzxn50XZv6Bnt9N06wZGslU6hYPs/edit?usp=sharing)
 ### Sprint 3 Comments
