@@ -43,4 +43,5 @@
 - Special features:
   - We implemented a color picker that lets you change the color of some elements of the UI. We did not have time to make the GUI more customizable.
   - We added a music player that plays the original Tetris-A theme. The credits for the music are in the About option, under the File tab. The music can be paused and un-paused under the Settings tab.
+  - There is an executable jar file in the directory "out\artifacts\group1_tetris_jar".
 
