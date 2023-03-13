@@ -65,7 +65,6 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
         this.add(label);
     }
 
-
     @Override
     protected void paintComponent(final Graphics theG) {
         super.paintComponent(theG);
@@ -102,7 +101,6 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
                         BLOCK_SIZE, BLOCK_SIZE);
 
             }
-
         }
     }
 

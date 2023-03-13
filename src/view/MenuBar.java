@@ -168,26 +168,44 @@ public class MenuBar extends JPanel {
         myMusic.addActionListener(e -> notifyObserverOfMusicChange());
     }
 
+    /**
+     * Notify observers of a color change.
+     * @param theColor the new color
+     */
     private void notifyObserverOfBackColorChange(final Color theColor) {
         myPCS.firePropertyChange(PROPERTY_CHANGE_BACK_COLOR, null, theColor);
     }
 
+    /**
+     * Notify observers of the next color change.
+     * @param theColor the new next color
+     */
     private void notifyObserverOfNextColorChange(final Color theColor) {
         myPCS.firePropertyChange(PROPERTY_CHANGE_NEXT_COLOR, null, theColor);
     }
 
+    /**
+     * Notify observers of a music change.
+     */
     public void notifyObserverOfMusicChange() {
         myPCS.firePropertyChange(PROPERTY_CHANGE_MUSIC, null, myMusic.getState());
     }
 
+    /**
+     * Adds propertyChangeListener.
+     * @param theListener the PropertyChangeListener to be added
+     */
     public void addPropertyChangeListener(final PropertyChangeListener theListener) {
         myPCS.addPropertyChangeListener(theListener);
     }
 
+    /**
+     * Removes propertyChangeListener.
+     * @param theListener the PropertyChangeListener to be removed
+     */
     public void removePropertyChangeListener(final PropertyChangeListener theListener) {
         myPCS.removePropertyChangeListener(theListener);
     }
-
 
     /**
      * Getter method for the JMenuBar.
