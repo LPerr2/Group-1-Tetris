@@ -137,7 +137,9 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
                 //Draw the black outline
                 g2d.setColor(Color.BLACK);
                 g2d.setStroke(new BasicStroke((float) 1));
-                g2d.drawRect(x + loc.x() * BLOCK_SIZE,
+                //Leave parenthesis around x + loc.x(),
+                // even if there is a warning saying they are not needed.
+                g2d.drawRect((x + loc.x()) * BLOCK_SIZE,
                         (BOARD_HEIGHT - (y + loc.y()) - 1) * BLOCK_SIZE,
                         BLOCK_SIZE, BLOCK_SIZE);
             }

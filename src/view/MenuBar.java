@@ -50,7 +50,10 @@ public class MenuBar extends JPanel {
     private static final String ABOUT_INFO = """
                         Group: Group 1\s
                         Members: Harman Singh, Lucas Perry, Windie Lee, Shuaib Ali.\s
-                        Version: Winter 2023.""";
+                        Version: Winter 2023.\s
+                        Music:\s
+                        -Tetris Theme A by Hirokazu Tanaka (1989)\s
+                        -Copyrighted by The Tetris Company""";
 
 
     /** The main JMenuBar. */
