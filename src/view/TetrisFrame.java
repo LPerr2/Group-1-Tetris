@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.Serial;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -24,6 +25,7 @@ import javax.swing.JOptionPane;
 import javax.swing.Timer;
 import model.Board;
 import model.Boardable;
+import model.TetrisPiece;
 
 /**
  * This class represents a JFrame that displays a Tetris game GUI demo.
@@ -90,6 +92,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
         setPreferredSize(preferredFrameSize);
         myBoard = new Board();
 
+       /* myBoard.setPieceSequence(e -> {
+            return new List<TetrisPiece>();
+        });
+*/
         myTimer = new Timer(DEFAULT_DELAY, e -> {
             if (!myGameOver) {
                 myBoard.step();

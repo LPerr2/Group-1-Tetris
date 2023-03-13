@@ -48,18 +48,27 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
 
     /** The current level of the player. */
     private int myLevelCount = 1;
+    /** The current number of rows left to complete until level up. */
+    private int myRowsLeft = LEVEL_SCALE;
 
-    /**  */
+    /** The number of points the player has. */
+
+    private int myPoints;
+
+    /**  The label for the text saying level. */
     private final JLabel myLevelLabel;
 
     /** The label for the level. */
     private final JLabel myLevel;
 
-    /** The label for the rows. */
+    /** The label for the text saying level. */
     private final JLabel myRowsLabel;
 
     /** The label for the rows. */
     private final JLabel myRows;
+
+    private final JLabel myPointsLabel;
+    private final JLabel myPointsCountLabel;
 
     /**
      * Constructor for the OtherInformation class that sets up the panel with
@@ -69,18 +78,22 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     public OtherPanel() {
 
         super();
-        final int levelSize = 30;
-        final int rowsClearedSize = 20;
+        final int fontSize = 20;
 
         myLevelLabel = new JLabel("LEVEL");
-        myLevelLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, levelSize));
+        myLevelLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
 
-        myRowsLabel = new JLabel("ROWS \n CLEARED");
-        myRowsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, rowsClearedSize));
+        myRowsLabel = new JLabel("<html>ROWS <br> CLEARED:</html>");
+        myRowsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
+
+        myPointsLabel = new JLabel("POINTS: ");
+        myPointsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
 
         myLevel = new JLabel();
 
         myRows = new JLabel();
+
+        myPointsCountLabel = new JLabel();
 
         initializePanel();
     }
@@ -88,12 +101,12 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     /** Initializing the Other Panel. */
 
     public void initializePanel() {
-        final int rows = 4;
+        final int rows = 6;
         this.setBackground(Color.GREEN);
         setPreferredSize(SIZE);
         this.setLayout(new GridLayout(rows, 1));
-        this.add(myLevelLabel);
 
+        this.add(myLevelLabel);
         myLevel.setText(Integer.toString(myLevelCount));
         this.add(myLevel);
 
@@ -101,25 +114,49 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         myRows.setText(Integer.toString(myRowsCounter));
         this.add(myRows);
 
+        this.add(myPointsLabel);
+        myPointsCountLabel.setText(Integer.toString(myPoints));
+        this.add(myPointsCountLabel);
+
     }
 
     private void updateLabels() {
-        myLevelCount = 1 + (myRowsCounter / LEVEL_SCALE);
-
         myLevel.setText(Integer.toString(myLevelCount));
         myRows.setText(Integer.toString(myRowsCounter));
+        myPointsCountLabel.setText(Integer.toString(myPoints));
+    }
+
+    private void updateStats() {
+        myLevelCount = 1 + (myRowsCounter / LEVEL_SCALE);
+
+        myRowsLeft = myRowsCounter - (myLevelCount * LEVEL_SCALE);
+
+        if (myRowsLeft == 4) {
+            myPoints += 40 * myLevelCount;
+        } else if (myRowsLeft == 3) {
+            myPoints += 100 * myLevelCount;
+        } else if (myRowsLeft == 2) {
+            myPoints += 300 * myLevelCount;
+        } else if (myRowsLeft == 1) {
+            myPoints += 1200 * myLevelCount;
+        }
+
+        updateLabels();
     }
 
     @Override
     protected void paintComponent(final Graphics theGraphics) {
         super.paintComponent(theGraphics);
-        updateLabels();
+        updateStats();
     }
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (Board.PROPERTY_CHANGE_ROW.equals(theEvent.getPropertyName())) {
             myRowsCounter++;
+            myRowsLeft--;
+        } else if (Board.PROPERTY_CHANGE_FREEZE.equals(theEvent.getPropertyName())) {
+            myPoints += 4;
         }
         repaint();
     }

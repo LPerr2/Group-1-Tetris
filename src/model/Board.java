@@ -44,6 +44,11 @@ public class Board implements Boardable {
     public static final String PROPERTY_CHANGE_BOARD = "BOARD";
 
     /**
+     * Property Name for PropertyChangeEvent when a piece is frozen.
+     */
+    public static final String PROPERTY_CHANGE_FREEZE = "PIECE_FROZEN";
+
+    /**
      * Property Name for PropertyChangeEvent when Next Piece changes.
      */
     public static final String PROPERTY_CHANGE_NEXT = "NEW_NEXT_PIECE";
@@ -167,14 +172,6 @@ public class Board implements Boardable {
         myPCS.addPropertyChangeListener(theListener);
     }
 
-
-    /**
-     * Removes PropertyChangeListener.
-     */
-    public void removePropertyChangeListener(final PropertyChangeListener theListener) {
-        myPCS.removePropertyChangeListener(theListener);
-    }
-
     /**
      * Get the width of the board.
      *
@@ -214,7 +211,7 @@ public class Board implements Boardable {
         myDrop = false;
 
 
-        notifyObserversOfBoardChange();
+        notifyObserversOfBoardChange(PROPERTY_CHANGE_BOARD);
         notifyObserversOfCurrPieceChange();
         notifyObserversOfGameEnd();
     }
@@ -264,8 +261,11 @@ public class Board implements Boardable {
                 myCurrentPiece = nextMovablePiece(false);
             }
 
-            notifyObserversOfBoardChange();
+            notifyObserversOfBoardChange(PROPERTY_CHANGE_BOARD);
+            notifyObserversOfBoardChange(PROPERTY_CHANGE_FREEZE);
         }
+
+
         notifyObserversOfCurrPieceChange();
     }
 
@@ -366,9 +366,10 @@ public class Board implements Boardable {
 
     /**
      * Notifies all listeners attached to this object of changes to the board.
+     * @param thePropertyName Property Name for the property change.
      */
-    public void notifyObserversOfBoardChange() {
-        myPCS.firePropertyChange(PROPERTY_CHANGE_BOARD, null, new BoardData().getBoardData());
+    public void notifyObserversOfBoardChange(final String thePropertyName) {
+        myPCS.firePropertyChange(thePropertyName, null, new BoardData().getBoardData());
     }
 
     /**
