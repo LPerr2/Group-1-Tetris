@@ -25,11 +25,22 @@
 - There is warning wherever Observable is used saying that it is deprecated. We were not sure what to do with this warning so we left it alone.
 - We did not have time to fully implement PropertyChangeListener. We will need to work this part out before the next submission.
 ## Sprint 3 Contribution
-- Harman Singh - Implemented lots of functionality, worked with listeners and got the project working well.
-- Lucas Perry - CheckStyle fixes and formatting.
-- Windie Le - Implemented the music to play when starting a new game.
+
+- Harman Singh - Implemented the music to play when starting a new game. Worked on implementing broader support for Property Change Support across the panels and the board to update the GUI properly. Added broader keyPress support for pausing, viewing controls, etc.
+- Lucas Perry - Worked on implemented broader support for Property Change Support across the panels and the board to update the GUI properly.
+- Windie Le - Bug fixes and implemented the primary layout of the GUI.
+
 - Shuaib Ali - Implemented info panel with control keys and fixed some bugs.
 ### Sprint 3 Meetings
 - [Google Doc](https://docs.google.com/document/d/1VT7gbQ-uhWxGfeTbzxn50XZv6Bnt9N06wZGslU6hYPs/edit?usp=sharing)
 ### Sprint 3 Comments
-- To play: run from Application.java and then start a new game.
+
+- To play: run from Application.java and then start a new game. Then, you must go under the File menu and click "New Game" to start the game. The music will start when you press Ok.
+- Source for music code: https://www.youtube.com/watch?v=TErboGLHZGA
+- There were many violations in model that we did not touch as it was from code we did not manipulate and are not supposed to manipulate.
+- The timer doesn't speed up as the level increases. We did not have time to troubleshoot this problem.
+- The points system does work partially but currently, only the 4 points per block freeze are counted. It does not scale to the level the user is on.
+- Special features:
+  - We implemented a color picker that lets you change the color of some elements of the UI. We did not have time to make the GUI more customizable.
+  - We added a music player that plays the original Tetris-A theme. The credits for the music are in the About option, under the File tab. The music can be paused and un-paused under the Settings tab.
+

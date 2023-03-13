@@ -77,30 +77,32 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
     public BoardPanel() {
         super();
         initializePanel();
-        final int fontSize = 25;
-        final int blockWidth = 10;
-        final int blockHeight = 4;
+
 
         myGameOver = false;
 
         myPCS = new PropertyChangeSupport(this);
 
-        myGameOverMessage.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
-        myGameOverMessage.setOpaque(true);
-        myGameOverMessage.setBackground(Color.LIGHT_GRAY);
-        myGameOverMessage.setPreferredSize(new Dimension(blockWidth * BLOCK_SIZE,
-                                                        blockHeight * BLOCK_SIZE));
     }
 
     /**
-     * Initializing the Panel.
+     * Sets Up various elements of the Board GUI.
      */
     public void initializePanel() {
+        final int fontSize = 25;
+        final int blockWidth = 10;
+        final int blockHeight = 4;
         this.setBackground(Color.ORANGE);
         setPreferredSize(SIZE);
 
         this.add(myGameOverMessage);
         myGameOverMessage.setVisible(false);
+
+        myGameOverMessage.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
+        myGameOverMessage.setOpaque(true);
+        myGameOverMessage.setBackground(Color.LIGHT_GRAY);
+        myGameOverMessage.setPreferredSize(new Dimension(blockWidth * BLOCK_SIZE,
+                blockHeight * BLOCK_SIZE));
 
     }
     /**
@@ -178,22 +180,33 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
     }
 
+    /**
+     * Helper method that displays a label when the game is over.
+     */
     private void displayMessage() {
         if (myGameOver) {
-            //this.add(myGameOverMessage);
             myGameOverMessage.setVisible(true);
             this.revalidate();
         } else {
-            //this.remove(myGameOverMessage);
             myGameOverMessage.setVisible(false);
             this.revalidate();
         }
     }
 
+    /**
+     * Adds PropertyChangeListener to this object.
+     * @param theListener  the PropertyChangeListener to be added
+     *
+     */
     public void addPropertyChangeListener(final PropertyChangeListener theListener) {
         myPCS.addPropertyChangeListener(theListener);
     }
 
+    /**
+     * Handles Property Change Events.
+     * @param theEvent A PropertyChangeEvent object describing the event source
+     *          and the property that has changed.
+     */
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (Board.PROPERTY_CHANGE_CURR.equals(theEvent.getPropertyName())) {
