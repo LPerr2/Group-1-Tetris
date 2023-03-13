@@ -198,7 +198,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             throws NullPointerException, UnsupportedAudioFileException, IOException {
 
         myAudioInput = AudioSystem.getAudioInputStream(
-                new File("support_files\\ThemeMusic.wav"));
+                new File("support_files/ThemeMusic.wav"));
 
     }
 
@@ -291,7 +291,7 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
             myKeyMap.put(KeyEvent.VK_SPACE, myBoard::drop);
 
             //Rotate CW
-            myKeyMap.put(KeyEvent.VK_E, myBoard::rotateCW);
+            myKeyMap.put(KeyEvent.VK_W, myBoard::rotateCW);
 
             //Rotate CCW
             myKeyMap.put(KeyEvent.VK_Q, myBoard::rotateCCW);

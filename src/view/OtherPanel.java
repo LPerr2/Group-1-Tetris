@@ -8,8 +8,8 @@ import java.awt.GridLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.*;
+
 import model.Board;
 
 /**
@@ -81,13 +81,13 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         final int fontSize = 20;
 
         myLevelLabel = new JLabel("LEVEL");
-        myLevelLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
 
-        myRowsLabel = new JLabel("<html>ROWS <br> CLEARED:</html>");
-        myRowsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
+
+        myRowsLabel = new JLabel("ROWS  CLEARED: ");
+
 
         myPointsLabel = new JLabel("POINTS: ");
-        myPointsLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
+
 
         myLevel = new JLabel();
 
@@ -104,11 +104,12 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         final int rows = 6;
         this.setBackground(Color.GREEN);
         setPreferredSize(SIZE);
-        this.setLayout(new GridLayout(rows, 1));
+       // this.setLayout(new GridLayout(rows, 1));
 
         this.add(myLevelLabel);
         myLevel.setText(Integer.toString(myLevelCount));
         this.add(myLevel);
+
 
         this.add(myRowsLabel);
         myRows.setText(Integer.toString(myRowsCounter));
@@ -118,7 +119,31 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         myPointsCountLabel.setText(Integer.toString(myPoints));
         this.add(myPointsCountLabel);
 
+        final String[] CONTROLS = {
+                "--- CONTROLS ---",
+                "Rotate: w",
+                "Move Left: a",
+                "Move Right: d",
+                "Move Down: s",
+                "Drop: Space Key",
+                "Pause: P"
+        };
+
+        JPanel controlsPanel = new JPanel(new GridLayout(CONTROLS.length, 1));
+
+        for (final String line : CONTROLS) {
+            final JLabel lineInfo = new JLabel(line, JLabel.CENTER);
+            controlsPanel.add(lineInfo);
+        }
+
+        add(Box.createVerticalGlue()); // Adds spacing at the top
+        add(controlsPanel); // Adds the panel with the controls
+        add(Box.createVerticalGlue()); // Adds spacing at the bottom
+
+
     }
+
+
 
     private void updateLabels() {
         myLevel.setText(Integer.toString(myLevelCount));
