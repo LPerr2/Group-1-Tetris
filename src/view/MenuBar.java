@@ -5,9 +5,6 @@ import java.beans.PropertyChangeSupport;
 import java.io.Serial;
 import javax.swing.*;
 
-import model.Boardable;
-import view.TetrisFrame;
-
 
 /**
  * This class represents a custom JMenuBar that contains a File menu with New Game,
@@ -39,7 +36,7 @@ public class MenuBar extends JPanel {
     public static final String PROPERTY_CHANGE_BACK_COLOR = "BACKGROUND_COLOR";
     public static final String PROPERTY_CHANGE_NEXT_COLOR = "NEXT_COLOR";
 
-    public static final String PROPERTY_CHANGE_DEBUG = "DEBUG";
+    public static final String PROPERTY_CHANGE_MUSIC = "MUSIC";
 
     /**
      * Stores the About info of the group.
@@ -95,7 +92,7 @@ public class MenuBar extends JPanel {
      */
     private final PropertyChangeSupport myPCS;
 
-    private final JCheckBoxMenuItem myDebug = new JCheckBoxMenuItem("Debug");
+    private final JCheckBoxMenuItem myMusic = new JCheckBoxMenuItem("Music", false);
 
     /**
      * Constructor for the MenuBar class that sets up the JMenuBar with a File menu
@@ -130,7 +127,7 @@ public class MenuBar extends JPanel {
 
         mySettings.add(myBGColor);
         mySettings.add(myNextPieceColor);
-        mySettings.add(myDebug);
+        mySettings.add(myMusic);
     }
 
     /**
@@ -140,8 +137,10 @@ public class MenuBar extends JPanel {
     private void addActionListeners(final TetrisFrame theFrame) {
         myNewGameItem.addActionListener(e -> {
             if (theFrame.attemptStartOfNewGame()) {
+                myMusic.setState(true);
                 JOptionPane.showMessageDialog(this, NEW_GAME,
                        NEW_GAME, JOptionPane.INFORMATION_MESSAGE);
+                notifyObserverOfMusicChange();
             }
         });
 
@@ -167,8 +166,8 @@ public class MenuBar extends JPanel {
                     "Next Piece Panel Background Color", Color.BLACK));
         });
 
-        myDebug.addActionListener(e -> {
-            notifyObserverOfDebugChange(myDebug.getState());
+        myMusic.addActionListener(e -> {
+            notifyObserverOfMusicChange();
         });
     }
 
@@ -180,8 +179,8 @@ public class MenuBar extends JPanel {
         myPCS.firePropertyChange(PROPERTY_CHANGE_NEXT_COLOR, null, theColor);
     }
 
-    public void notifyObserverOfDebugChange(final boolean theValue) {
-        myPCS.firePropertyChange(PROPERTY_CHANGE_DEBUG, null, theValue);
+    public void notifyObserverOfMusicChange() {
+        myPCS.firePropertyChange(PROPERTY_CHANGE_MUSIC, null, myMusic.getState());
     }
 
     public void addPropertyChangeListener(final PropertyChangeListener theListener) {

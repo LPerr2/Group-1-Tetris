@@ -1,22 +1,13 @@
 package view;
 import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.PathIterator;
-import java.awt.geom.Point2D;
-import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.io.Serial;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.List;
 import javax.swing.*;
 
 import model.*;
-import model.Point;
 
 /**
  * This class represents a JPanel that displays a "Board Area" label and has a red
@@ -59,7 +50,6 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
     private boolean myGameOver;
 
-    private boolean myDebug;
 
     private final PropertyChangeSupport myPCS;
 
@@ -74,7 +64,6 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
 
         myGameOver = false;
-        myDebug = false;
 
         myPCS = new PropertyChangeSupport(this);
     }
@@ -177,8 +166,6 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
         } else if (MenuBar.PROPERTY_CHANGE_BACK_COLOR.equals(theEvent.getPropertyName())) {
             final Color color = (Color) theEvent.getNewValue();
             this.setBackground(color);
-        } else if (MenuBar.PROPERTY_CHANGE_DEBUG.equals(theEvent.getPropertyName())) {
-            myDebug = (boolean) theEvent.getNewValue();
         }
 
         repaint();
