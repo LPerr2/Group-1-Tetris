@@ -40,10 +40,10 @@ public class TetrisFrame extends JFrame implements PropertyChangeListener {
     private static final int DEFAULT_DELAY = 1000;
 
     /** The default width of the Frame. */
-    private static final int DEFAULT_WIDTH = 425;
+    private static final int DEFAULT_WIDTH = 400;
 
     /** The default width of the Frame. */
-    private static final int DEFAULT_HEIGHT = 560;
+    private static final int DEFAULT_HEIGHT = 550;
 
     /** Default serial version UID. */
     @Serial
