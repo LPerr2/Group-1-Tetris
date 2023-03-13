@@ -256,6 +256,7 @@ public class Board implements Boardable {
 
         notifyObserversOfBoardChange();
         notifyObserversOfCurrPieceChange();
+        notifyObserversOfGameEnd();
     }
 
     /**

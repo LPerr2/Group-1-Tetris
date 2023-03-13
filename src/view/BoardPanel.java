@@ -53,6 +53,9 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
     private final PropertyChangeSupport myPCS;
 
+    private JLabel myGameOverMessage = new JLabel("<html>Game<br> Over</html>"
+            , SwingConstants.CENTER);
+
     /**
      * Constructor for the TetrisBoard class that sets up the panel with a red
      * background color,
@@ -66,6 +69,11 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
         myGameOver = false;
 
         myPCS = new PropertyChangeSupport(this);
+
+        myGameOverMessage.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 25));
+        myGameOverMessage.setOpaque(true);
+        myGameOverMessage.setBackground(Color.LIGHT_GRAY);
+        myGameOverMessage.setPreferredSize(new Dimension(10 * BLOCK_SIZE, 4 * BLOCK_SIZE));
     }
 
     /**
@@ -74,6 +82,10 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
     public void initializePanel() {
         this.setBackground(Color.ORANGE);
         setPreferredSize(SIZE);
+
+        this.add(myGameOverMessage);
+        myGameOverMessage.setVisible(false);
+
     }
     /**
      //     * Draws the Tetris board with gridlines and blocks.
@@ -116,6 +128,8 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
         }
 
+
+
         g2d.setColor(Color.BLUE);
         if (myBoardData != null) {
             int row1 = 0;
@@ -147,8 +161,16 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
 
     }
 
-    private void drawMessage(final String theMessage) {
-
+    private void displayMessage() {
+        if (myGameOver) {
+            //this.add(myGameOverMessage);
+            myGameOverMessage.setVisible(true);
+            this.revalidate();
+        } else {
+            //this.remove(myGameOverMessage);
+            myGameOverMessage.setVisible(false);
+            this.revalidate();
+        }
     }
 
     public void addPropertyChangeListener(final PropertyChangeListener theListener) {
@@ -163,11 +185,13 @@ public class BoardPanel extends JPanel implements PropertyChangeListener {
             myBoardData = (List<Block[]>) theEvent.getNewValue();
         } else if (Board.PROPERTY_CHANGE_GAME.equals(theEvent.getPropertyName())) {
             myGameOver = (boolean) theEvent.getNewValue();
+            displayMessage();
         } else if (MenuBar.PROPERTY_CHANGE_BACK_COLOR.equals(theEvent.getPropertyName())) {
             final Color color = (Color) theEvent.getNewValue();
             this.setBackground(color);
         }
 
+        revalidate();
         repaint();
     }
 }
