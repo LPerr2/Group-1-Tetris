@@ -18,9 +18,9 @@ public interface Boardable {
      *
      * @return Dimension of the board.
      */
-    Dimension getBoardDimensions();
+    //Dimension getBoardDimensions();
 
-    Point getPieceLocation();
+    //Point getPieceLocation();
 
     /**
      * Get the width of the board.

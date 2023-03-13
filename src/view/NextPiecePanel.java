@@ -1,8 +1,6 @@
 package view;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Graphics;
+import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
@@ -12,6 +10,7 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import model.Board;
 import model.Point;
+import model.Rotation;
 import model.TetrisPiece;
 
 /**
@@ -24,7 +23,7 @@ import model.TetrisPiece;
  *         Shuaib Ali
  * @version Winter 2023
  */
-public class NextPiecePanel extends JPanel implements Observer, PropertyChangeListener {
+public class NextPiecePanel extends JPanel implements PropertyChangeListener {
 
     /** Default serial version UID. */
     @Serial
@@ -55,6 +54,7 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
      * Constructor to initialize the panel.
      */
     public NextPiecePanel() {
+        super();
         initializePanel();
     }
 
@@ -77,48 +77,51 @@ public class NextPiecePanel extends JPanel implements Observer, PropertyChangeLi
     @Override
     protected void paintComponent(final Graphics theG) {
         super.paintComponent(theG);
-        final Color blue = Color.BLUE;
-        final Color pink = Color.PINK;
+
+        Graphics2D g2d = (Graphics2D) theG;
+
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+
+        g2d.setStroke(new BasicStroke((float) 0.5));
+        g2d.setColor(Color.CYAN);
+
 
         if (myNextPiece != null) {
-            for (Point p:myNextPiece.getPoints()) {
-                final int x = (p.x() * BLOCK_SIZE) + ((PANEL_WIDTH / 2) - MOVE_X);
-                final int y = ((BLOCK_SIZE * myNextPiece.getHeight()) - (BLOCK_SIZE * p.y()))
-                            + ((PANEL_HEIGHT / 2) - MOVE_Y);
-                final Color color = switch (myNextPiece.toString()) {
-                    case "I" -> blue;
-                    case "O" -> null;
-                    default -> pink;
-                };
-                theG.setColor(color);
-                theG.fillRect(x, y, BLOCK_SIZE, BLOCK_SIZE);
-                theG.setColor(Color.WHITE);
-                theG.drawRect(x, y, BLOCK_SIZE, BLOCK_SIZE);
+            final int offsetX = 2;
+            final int offsetY = 1;
+
+            for (final int[] square : myNextPiece.getPointsByRotation(Rotation.NONE)) {
+                final int x = square[0];
+                final int y = square[1];
+
+                //Draw the actual Piece
+                g2d.setColor(Color.magenta);
+                g2d.fill3DRect((x + offsetX) * BLOCK_SIZE,
+                        (y + offsetY) * BLOCK_SIZE,
+                        BLOCK_SIZE, BLOCK_SIZE, true);
+
+                //Draw the black outline
+                g2d.setColor(Color.BLACK);
+                g2d.setStroke(new BasicStroke((float) 1));
+                g2d.drawRect((x + offsetX) * BLOCK_SIZE,
+                        (y + offsetY) * BLOCK_SIZE,
+                        BLOCK_SIZE, BLOCK_SIZE);
+
             }
+
         }
     }
 
     @Override
-    public void update(final Observable theObject, final Object theArg) {
-        if (theArg instanceof TetrisPiece) {
-            myNextPiece = (TetrisPiece) theArg;
+    public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (Board.PROPERTY_CHANGE_NEXT.equals(theEvent.getPropertyName())) {
+            myNextPiece = (TetrisPiece) theEvent.getNewValue();
+        } else if (MenuBar.PROPERTY_CHANGE_NEXT_COLOR.equals(theEvent.getPropertyName())) {
+            final Color color = (Color) theEvent.getNewValue();
+            this.setBackground(color);
         }
-    }
-
-    @Override
-    public void propertyChange(final PropertyChangeEvent theEvt) {
-        if (Board.PROPERTY_PIECE_LOCATION.equals(theEvt.getPropertyName())) {
-            final TetrisPiece piece = (TetrisPiece) theEvt.getNewValue();
-
-        }
-    }
-
-    /**
-     * Adds the instantiated object of this class to the list of PropertyChangeListeners
-     * in the Board object.
-     */
-    public void pclUpdate() {
-
+        repaint();
     }
 
 }
