@@ -5,6 +5,7 @@
     <scanScope>JavaOnly</scanScope>
     <option name="thirdPartyClasspath" />
     <option name="activeLocationIds">
+      <option value="42262590-198c-4f59-94a4-02d5c82a1e9b" />
       <option value="e1d76bf4-efd5-48e8-8b74-f374bb6372dd" />
     </option>
     <option name="locations">

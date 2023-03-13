@@ -24,3 +24,13 @@
 ### Sprint 2 Comments
 - There is warning wherever Observable is used saying that it is deprecated. We were not sure what to do with this warning so we left it alone.
 - We did not have time to fully implement PropertyChangeListener. We will need to work this part out before the next submission.
+## Sprint 3 Contribution
+- Harman Singh - 
+- Lucas Perry - 
+- Windie Le - Implemented the music to play when starting a new game.
+- Shuaib Ali - 
+### Sprint 3 Meetings
+- [Google Doc](https://docs.google.com/document/d/1VT7gbQ-uhWxGfeTbzxn50XZv6Bnt9N06wZGslU6hYPs/edit?usp=sharing)
+### Sprint 3 Comments
+- To play: run from Application.java and then start a new game.
+- 
