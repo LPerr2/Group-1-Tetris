@@ -65,6 +65,10 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
         this.add(label);
     }
 
+    /**
+     * Repaints the components of this panels GUI.
+     * @param theG the <code>Graphics</code> object to protect
+     */
     @Override
     protected void paintComponent(final Graphics theG) {
         super.paintComponent(theG);
@@ -104,6 +108,11 @@ public class NextPiecePanel extends JPanel implements PropertyChangeListener {
         }
     }
 
+    /**
+     * Handles PropertyChangeEvents.
+     * @param theEvent A PropertyChangeEvent object describing the event source
+     *          and the property that has changed.
+     */
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (Board.PROPERTY_CHANGE_NEXT.equals(theEvent.getPropertyName())) {

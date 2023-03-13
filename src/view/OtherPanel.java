@@ -6,6 +6,7 @@ import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.io.Serial;
 import javax.swing.Box;
 import javax.swing.JLabel;
@@ -73,6 +74,11 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     private final JLabel myPointsCountLabel;
 
     /**
+     * The Property Change Support.
+     */
+    private final PropertyChangeSupport myPCS;
+
+    /**
      * Constructor for the OtherInformation class that sets up the panel with
      * a green background color,
      * a specific size and position, and adds an "Info Area" label to it.
@@ -80,6 +86,8 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     public OtherPanel() {
 
         super();
+
+        myPCS = new PropertyChangeSupport(this);
 
         myLevelLabel = new JLabel("LEVEL");
 
@@ -114,7 +122,11 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
         myPointsCountLabel.setText(Integer.toString(myPoints));
         this.add(myPointsCountLabel);
 
-        final String[] controls = {"--- CONTROLS ---", "Rotate: w", "Move Left: a", "Move Right: d", "Move Down: s", "Drop: Space Key", "Pause: P"};
+        final String[] controls = {"--- CONTROLS ---",
+            "Rotate: Q/E", "Move Left: A", "Move Right: D",
+            "Move Down: S", "Drop: Space", "Pause: P",
+            "More Controls: F1"
+        };
 
         final JPanel controlsPanel = new JPanel(new GridLayout(controls.length, 1));
 
@@ -141,32 +153,43 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     }
 
     /**
-     * Updates the statistics.
+     * Updates the player's statistics.
      */
     private void updateStats() {
-        final int fourRowsLeft = 4;
-        final int fortyLeftPoints = 40;
-        final int threeRowsLeft = 3;
-        final int hundredLeftPoints = 100;
-        final int twoRowsLeft = 2;
-        final int threeHundredLeftPoints = 300;
-        final int oneRowLeft = 1;
-        final int twelveHundredLeftPoints = 1200;
         myLevelCount = 1 + (myRowsCounter / LEVEL_SCALE);
 
         myRowsLeft = myRowsCounter - (myLevelCount * LEVEL_SCALE);
 
-        if (myRowsLeft == fourRowsLeft) {
-            myPoints += fortyLeftPoints * myLevelCount;
-        } else if (myRowsLeft == threeRowsLeft) {
-            myPoints += hundredLeftPoints * myLevelCount;
-        } else if (myRowsLeft == twoRowsLeft) {
-            myPoints += threeHundredLeftPoints * myLevelCount;
-        } else if (myRowsLeft == oneRowLeft) {
-            myPoints += twelveHundredLeftPoints * myLevelCount;
+        if (myRowsLeft == 4) {
+            myPoints += 40 * myLevelCount;
+        } else if (myRowsLeft == 3) {
+            myPoints += 100 * myLevelCount;
+        } else if (myRowsLeft == 2) {
+            myPoints += 300 * myLevelCount;
+        } else if (myRowsLeft == 1) {
+            myPoints += 1200 * myLevelCount;
         }
 
         updateLabels();
+        notifyObserversOfLevelChange();
+    }
+
+    /**
+     * Adds PropertyChangeListener to this object.
+     * @param theListener  the PropertyChangeListener to be added
+     *
+     */
+    public void addPropertyChangeListener(final PropertyChangeListener theListener) {
+        myPCS.addPropertyChangeListener(theListener);
+    }
+
+    /**
+     * Notifies listeners of changes to the level.
+     */
+    public void notifyObserversOfLevelChange() {
+        if (myLevelCount > 1) {
+            myPCS.firePropertyChange(PROPERTY_CHANGE_LEVEL, null, myLevelCount);
+        }
     }
 
     /**
@@ -180,18 +203,18 @@ public class OtherPanel extends JPanel implements PropertyChangeListener {
     }
 
     /**
-     * Overrides and changes based on row properties.
+     * Handles property change events.
      * @param theEvent A PropertyChangeEvent object describing the event source
      *          and the property that has changed.
      */
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
-        final int property = 4;
+        final int pointsPerFreeze = 4;
         if (Board.PROPERTY_CHANGE_ROW.equals(theEvent.getPropertyName())) {
             myRowsCounter++;
             myRowsLeft--;
         } else if (Board.PROPERTY_CHANGE_FREEZE.equals(theEvent.getPropertyName())) {
-            myPoints += property;
+            myPoints += pointsPerFreeze;
         }
         repaint();
     }
